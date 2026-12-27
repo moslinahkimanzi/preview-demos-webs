@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>List of Real Estate Companies in Kenya – Premium Property Preview</title>
+<style>
+    *{box-sizing:border-box;margin:0;padding:0;}
+    body{
+        font-family:Arial,Helvetica,sans-serif;
+        background:#f4f4f4;
+        color:#333;
+        line-height:1.6;
+    }
+    .container{
+        max-width:800px;
+        margin:0 auto;
+        padding:20px;
+    }
+    header{
+        background:#006400;
+        color:#fff;
+        text-align:center;
+        padding:40px 20px;
+    }
+    header h1{
+        font-size:2.2rem;
+        margin-bottom:10px;
+    }
+    header p{
+        font-size:1rem;
+        opacity:0.9;
+    }
+    .intro{
+        margin:30px 0;
+        font-size:1.1rem;
+    }
+    .calculator{
+        background:#fff;
+        padding:30px;
+        border-radius:8px;
+        box-shadow:0 2px 8px rgba(0,0,0,0.1);
+    }
+    .calculator h2{
+        margin-bottom:20px;
+        color:#006400;
+    }
+    .calculator label{
+        display:block;
+        margin-top:15px;
+        font-weight:600;
+    }
+    .calculator input{
+        width:100%;
+        padding:10px;
+        margin-top:5px;
+        border:1px solid #ccc;
+        border-radius:4px;
+        font-size:1rem;
+    }
+    .result{
+        margin-top:20px;
+        padding:15px;
+        background:#e8f5e9;
+        border-radius:6px;
+        font-size:1.2rem;
+        font-weight:bold;
+        text-align:center;
+        color:#2e7d32;
+    }
+    .cta{
+        display:inline-block;
+        margin-top:30px;
+        padding:15px 30px;
+        background:#ff6600;
+        color:#fff;
+        text-decoration:none;
+        font-size:1.1rem;
+        font-weight:bold;
+        border-radius:5px;
+        transition:background 0.3s;
+    }
+    .cta:hover{
+        background:#e65c00;
+    }
+    @media (max-width:600px){
+        header h1{font-size:1.8rem;}
+        .calculator{padding:20px;}
+    }
+</style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <h1>List of Real Estate Companies in Kenya</h1>
+        <p>Premium Property Preview & AI Workflow Demo</p>
+    </header>
+
+    <section class="intro">
+        <p>Explore a sleek, high‑converting real‑estate application interface. Use the interactive calculator below to estimate monthly payments for any property in Kenya, then unlock the full verified package.</p>
+    </section>
+
+    <section class="calculator">
+        <h2>Live Payment Calculator</h2>
+        <label for="price">Property Price (KES)</label>
+        <input type="number" id="price" placeholder="e.g., 5000000" min="0">
+
+        <label for="downpayment">Downpayment %</label>
+        <input type="number" id="downpayment" placeholder="e.g., 20" min="0" max="100">
+
+        <label for="term">Loan Term (months)</label>
+        <input type="number" id="term" placeholder="e.g., 120" min="1">
+
+        <label for="rate">Annual Interest Rate (%)</label>
+        <input type="number" id="rate" placeholder="e.g., 10" min="0" step="0.1">
+
+        <div class="result" id="result">Monthly Payment: –</div>
+    </section>
+
+    <a href="https://paystack.com" class="cta" target="_blank" rel="noopener">
+        Unlock Full Verified Package — $500 USD
+    </a>
+</div>
+
+<script>
+    const priceInput = document.getElementById('price');
+    const downInput = document.getElementById('downpayment');
+    const termInput = document.getElementById('term');
+    const rateInput = document.getElementById('rate');
+    const resultDiv = document.getElementById('result');
+
+    function calculate() {
+        const price = parseFloat(priceInput.value) || 0;
+        const downPct = parseFloat(downInput.value) || 0;
+        const term = parseFloat(termInput.value) || 0;
+        const annualRate = parseFloat(rateInput.value) || 0;
+
+        if (price <= 0 || downPct < 0 || downPct > 100 || term <= 0 || annualRate < 0) {
+            resultDiv.textContent = 'Please enter valid numbers.';
+            return;
+        }
+
+        const downPayment = price * (downPct / 100);
+        const loanAmount = price - downPayment;
+        const monthlyRate = (annualRate / 100) / 12;
+        const n = term;
+
+        if (loanAmount <= 0) {
+            resultDiv.textContent = 'Monthly Payment: 0 (paid in full)';
+            return;
+        }
+
+        // Amortization formula
+        const monthlyPayment = (loanAmount * monthlyRate * Math.pow(1 + monthlyRate, n)) /
+                               (Math.pow(1 + monthlyRate, n) - 1);
+
+        resultDiv.textContent = `Monthly Payment: KES ${monthlyPayment.toLocaleString(undefined, {minimumFractionDigits:2, maximumFractionDigits:2})}`;
+    }
+
+    priceInput.addEventListener('input', calculate);
+    downInput.addEventListener('input', calculate);
+    termInput.addEventListener('input', calculate);
+    rateInput.addEventListener('input', calculate);
+</script>
+</body>
+</html>

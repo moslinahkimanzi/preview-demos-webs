@@ -1,0 +1,1439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Contact Us — AI-Powered Real Estate Intelligence Platform. Instant property valuations, market analytics, and automated workflows for modern agents.">
+  <title>Contact Us | AI Real Estate Intelligence Platform</title>
+  <style>
+    :root {
+      --bg-deep: #0a0e14;
+      --bg-surface: #111820;
+      --bg-elevated: #1a2230;
+      --fg-primary: #f0f2f5;
+      --fg-secondary: #a0a8b8;
+      --fg-muted: #6b7588;
+      --accent-gold: #d4a843;
+      --accent-gold-dim: #b89238;
+      --accent-teal: #2dd4bf;
+      --accent-teal-dim: #14b8a6;
+      --border-subtle: #2a3548;
+      --border-focus: #d4a843;
+      --shadow-sm: 0 2px 8px rgba(0,0,0,0.3);
+      --shadow-md: 0 8px 24px rgba(0,0,0,0.4);
+      --shadow-lg: 0 16px 48px rgba(0,0,0,0.5);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 20px;
+      --transition-fast: 150ms ease;
+      --transition-base: 250ms ease;
+      --transition-slow: 400ms ease;
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, monospace;
+      --container-max: 1200px;
+      --header-height: 72px;
+    }
+
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg-deep: #f8fafc;
+        --bg-surface: #ffffff;
+        --bg-elevated: #f1f5f9;
+        --fg-primary: #0f172a;
+        --fg-secondary: #475569;
+        --fg-muted: #94a3b8;
+        --accent-gold: #b4860a;
+        --accent-gold-dim: #926b08;
+        --accent-teal: #0d9488;
+        --accent-teal-dim: #0f766e;
+        --border-subtle: #e2e8f0;
+        --shadow-sm: 0 2px 8px rgba(15,23,42,0.08);
+        --shadow-md: 0 8px 24px rgba(15,23,42,0.12);
+        --shadow-lg: 0 16px 48px rgba(15,23,42,0.16);
+      }
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg-deep);
+      color: var(--fg-primary);
+      line-height: 1.6;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Canvas Background */
+    #bg-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Layout */
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 clamp(16px, 4vw, 32px);
+    }
+
+    /* Header */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: var(--header-height);
+      z-index: 100;
+      background: rgba(var(--bg-deep-rgb, 10,14,20), 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle);
+      transition: background var(--transition-base), box-shadow var(--transition-base);
+    }
+    header.scrolled { box-shadow: var(--shadow-md); }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 100%;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: clamp(1.1rem, 2vw, 1.3rem);
+      color: var(--fg-primary);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+    .logo-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent-gold), var(--accent-teal));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 14px;
+      color: var(--bg-deep);
+    }
+    .nav-links { display: none; gap: 32px; list-style: none; }
+    .nav-links a {
+      color: var(--fg-secondary);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      transition: color var(--transition-fast);
+      position: relative;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--accent-gold);
+      transition: width var(--transition-base);
+    }
+    .nav-links a:hover { color: var(--fg-primary); }
+    .nav-links a:hover::after { width: 100%; }
+    .header-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 20px;
+      background: linear-gradient(135deg, var(--accent-gold), var(--accent-gold-dim));
+      color: var(--bg-deep);
+      font-weight: 600;
+      font-size: 14px;
+      border-radius: var(--radius-md);
+      text-decoration: none;
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+      border: none;
+      cursor: pointer;
+    }
+    .header-cta:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(212,168,67,0.3); }
+    .header-cta:focus-visible { outline: 2px solid var(--accent-gold); outline-offset: 3px; }
+
+    @media (min-width: 768px) {
+      .nav-links { display: flex; }
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding-top: var(--header-height);
+      overflow: hidden;
+    }
+    .hero-content {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: clamp(32px, 6vw, 64px);
+      align-items: center;
+    }
+    @media (min-width: 900px) {
+      .hero-content { grid-template-columns: 1.1fr 0.9fr; }
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      background: rgba(212,168,67,0.12);
+      border: 1px solid rgba(212,168,67,0.3);
+      border-radius: 100px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent-gold);
+      margin-bottom: 24px;
+      animation: fadeSlideUp 0.6s ease forwards;
+    }
+    .hero-badge .pulse {
+      width: 8px; height: 8px; border-radius: 50%; background: var(--accent-gold);
+      animation: pulse 2s ease-in-out infinite;
+    }
+    @keyframes pulse { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.4; transform: scale(0.8); } }
+
+    h1 {
+      font-size: clamp(2.5rem, 6vw, 4rem);
+      line-height: 1.1;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 20px;
+      animation: fadeSlideUp 0.6s ease 0.1s forwards;
+      opacity: 0;
+    }
+    .hero h1 .highlight {
+      background: linear-gradient(135deg, var(--accent-gold), var(--accent-teal));
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-subtext {
+      font-size: clamp(1.1rem, 2.5vw, 1.3rem);
+      color: var(--fg-secondary);
+      max-width: 540px;
+      margin-bottom: 32px;
+      animation: fadeSlideUp 0.6s ease 0.2s forwards;
+      opacity: 0;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      animation: fadeSlideUp 0.6s ease 0.3s forwards;
+      opacity: 0;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 16px 32px;
+      background: linear-gradient(135deg, var(--accent-gold), var(--accent-gold-dim));
+      color: var(--bg-deep);
+      font-weight: 700;
+      font-size: 15px;
+      border-radius: var(--radius-md);
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+    }
+    .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 12px 32px rgba(212,168,67,0.35); }
+    .btn-primary:focus-visible { outline: 2px solid var(--accent-gold); outline-offset: 3px; }
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 16px 32px;
+      background: var(--bg-elevated);
+      color: var(--fg-primary);
+      font-weight: 600;
+      font-size: 15px;
+      border-radius: var(--radius-md);
+      text-decoration: none;
+      border: 1px solid var(--border-subtle);
+      cursor: pointer;
+      transition: border-color var(--transition-fast), background var(--transition-fast);
+    }
+    .btn-secondary:hover { border-color: var(--accent-gold); background: var(--bg-surface); }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Hero Visual - AI Workflow Preview */
+    .hero-visual { position: relative; }
+    .workflow-preview {
+      background: linear-gradient(145deg, var(--bg-surface), var(--bg-elevated));
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      overflow: hidden;
+    }
+    .workflow-preview::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 20% 20%, rgba(212,168,67,0.08), transparent 50%),
+                  radial-gradient(ellipse at 80% 80%, rgba(45,212,191,0.06), transparent 50%);
+      pointer-events: none;
+    }
+    .workflow-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .workflow-title { font-weight: 600; font-size: 15px; color: var(--fg-secondary); }
+    .workflow-status {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent-teal);
+    }
+    .status-dot {
+      width: 8px; height: 8px; border-radius: 50%; background: var(--accent-teal);
+      animation: blink 1.5s ease-in-out infinite;
+    }
+    @keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: 0.3; } }
+
+    .workflow-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .step {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      padding: 16px;
+      background: var(--bg-deep);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      transition: border-color var(--transition-base), transform var(--transition-base);
+      opacity: 0;
+      transform: translateX(-20px);
+    }
+    .step.visible { opacity: 1; transform: translateX(0); }
+    .step:hover { border-color: var(--accent-gold); transform: translateX(4px); }
+    .step-number {
+      flex-shrink: 0;
+      width: 36px; height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent-gold), var(--accent-teal));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--bg-deep);
+    }
+    .step-content { flex: 1; }
+    .step-label { font-weight: 600; font-size: 14px; margin-bottom: 4px; }
+    .step-desc { font-size: 13px; color: var(--fg-muted); }
+    .step-metric {
+      flex-shrink: 0;
+      text-align: right;
+      min-width: 80px;
+    }
+    .step-metric .value { font-weight: 700; font-size: 18px; color: var(--accent-gold); font-family: var(--font-mono); }
+    .step-metric .unit { font-size: 11px; color: var(--fg-muted); text-transform: uppercase; letter-spacing: 0.05em; }
+
+    /* Calculator Section */
+    .calculator-section {
+      padding: clamp(80px, 12vw, 120px) 0;
+      position: relative;
+      z-index: 1;
+    }
+    .section-header {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+    .section-tag {
+      display: inline-block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent-gold);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+    .section-title .highlight { color: var(--accent-gold); }
+
+    .calculator-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+    @media (min-width: 900px) {
+      .calculator-grid { grid-template-columns: 1fr 1fr; align-items: start; }
+    }
+
+    .calculator-card {
+      background: linear-gradient(145deg, var(--bg-surface), var(--bg-elevated));
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      box-shadow: var(--shadow-md);
+      position: sticky;
+      top: calc(var(--header-height) + 24px);
+    }
+    .calculator-card h3 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .calculator-card h3::before {
+      content: '';
+      width: 4px; height: 24px;
+      background: linear-gradient(180deg, var(--accent-gold), var(--accent-teal));
+      border-radius: 2px;
+    }
+
+    .input-group { margin-bottom: 20px; }
+    .input-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--fg-secondary);
+      margin-bottom: 8px;
+    }
+    .input-wrapper { position: relative; }
+    .input-wrapper input,
+    .input-wrapper select {
+      width: 100%;
+      padding: 14px 16px;
+      background: var(--bg-deep);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      color: var(--fg-primary);
+      font-size: 15px;
+      font-family: inherit;
+      transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+    }
+    .input-wrapper input:focus,
+    .input-wrapper select:focus {
+      outline: none;
+      border-color: var(--border-focus);
+      box-shadow: 0 0 0 3px rgba(212,168,67,0.15);
+    }
+    .input-wrapper input::placeholder { color: var(--fg-muted); }
+    .input-prefix {
+      position: absolute;
+      left: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--fg-muted);
+      font-weight: 600;
+      pointer-events: none;
+    }
+    .input-wrapper.has-prefix input { padding-left: 36px; }
+    .input-suffix {
+      position: absolute;
+      right: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--fg-muted);
+      font-size: 13px;
+    }
+
+    .slider-container { margin-top: 8px; }
+    .slider-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--fg-muted);
+      margin-bottom: 6px;
+    }
+    input[type="range"] {
+      width: 100%;
+      height: 6px;
+      -webkit-appearance: none;
+      appearance: none;
+      background: var(--border-subtle);
+      border-radius: 3px;
+      outline: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 20px; height: 20px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent-gold), var(--accent-gold-dim));
+      cursor: pointer;
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+    }
+    input[type="range"]::-webkit-slider-thumb:hover { transform: scale(1.15); box-shadow: 0 4px 12px rgba(212,168,67,0.4); }
+    input[type="range"]::-moz-range-thumb {
+      width: 20px; height: 20px;
+      border: none;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent-gold), var(--accent-gold-dim));
+      cursor: pointer;
+    }
+
+    .calc-results {
+      margin-top: 24px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border-subtle);
+    }
+    .result-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 12px 0;
+    }
+    .result-row:last-child { border-top: 1px solid var(--border-subtle); margin-top: 8px; padding-top: 16px; }
+    .result-label { font-size: 14px; color: var(--fg-secondary); }
+    .result-value {
+      font-family: var(--font-mono);
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--accent-gold);
+    }
+    .result-value.teal { color: var(--accent-teal); }
+
+    .calc-action { width: 100%; margin-top: 24px; }
+
+    /* Results Visualization */
+    .results-visual {
+      background: linear-gradient(145deg, var(--bg-surface), var(--bg-elevated));
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      box-shadow: var(--shadow-md);
+      min-height: 400px;
+      display: flex;
+      flex-direction: column;
+    }
+    .chart-container { flex: 1; position: relative; height: 300px; }
+    #valuation-chart { width: 100%; height: 100%; }
+    .chart-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-top: 20px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border-subtle);
+    }
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--fg-secondary);
+    }
+    .legend-color {
+      width: 12px; height: 12px;
+      border-radius: 3px;
+    }
+    .legend-color.estimate { background: linear-gradient(135deg, var(--accent-gold), var(--accent-gold-dim)); }
+    .legend-color.range { background: linear-gradient(135deg, var(--accent-teal), var(--accent-teal-dim)); opacity: 0.3; }
+    .legend-color.comps { background: var(--fg-muted); opacity: 0.5; }
+
+    /* Features Section */
+    .features-section {
+      padding: clamp(80px, 12vw, 120px) 0;
+      position: relative;
+      z-index: 1;
+      background: radial-gradient(ellipse at 50% 0%, rgba(212,168,67,0.04), transparent 60%);
+    }
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+    .feature-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      transition: transform var(--transition-base), border-color var(--transition-base), box-shadow var(--transition-base);
+      opacity: 0;
+      transform: translateY(24px);
+    }
+    .feature-card.visible { opacity: 1; transform: translateY(0); }
+    .feature-card:hover {
+      transform: translateY(-8px);
+      border-color: var(--accent-gold);
+      box-shadow: var(--shadow-lg);
+    }
+    .feature-icon {
+      width: 48px; height: 48px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(212,168,67,0.15), rgba(45,212,191,0.15));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+      color: var(--accent-gold);
+    }
+    .feature-card h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 10px; }
+    .feature-card p { color: var(--fg-secondary); font-size: 14px; line-height: 1.7; }
+
+    /* CTA Section */
+    .cta-section {
+      padding: clamp(80px, 12vw, 120px) 0;
+      position: relative;
+      z-index: 1;
+      text-align: center;
+    }
+    .cta-card {
+      max-width: 720px;
+      margin: 0 auto;
+      background: linear-gradient(145deg, var(--bg-surface), var(--bg-elevated));
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: clamp(40px, 6vw, 64px);
+      position: relative;
+      overflow: hidden;
+    }
+    .cta-card::before {
+      content: '';
+      position: absolute;
+      inset: -2px;
+      background: linear-gradient(135deg, var(--accent-gold), var(--accent-teal));
+      border-radius: calc(var(--radius-lg) + 2px);
+      opacity: 0;
+      transition: opacity var(--transition-base);
+      z-index: -1;
+    }
+    .cta-card:hover::before { opacity: 1; }
+    .cta-card h2 {
+      font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 16px;
+    }
+    .cta-card p { color: var(--fg-secondary); font-size: 1.1rem; margin-bottom: 32px; max-width: 480px; margin-left: auto; margin-right: auto; }
+    .cta-buttons { display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; }
+    .cta-primary {
+      padding: 18px 40px;
+      font-size: 16px;
+      font-weight: 700;
+    }
+    .cta-secondary {
+      padding: 18px 32px;
+      font-size: 16px;
+    }
+
+    /* Footer */
+    footer {
+      padding: 48px 0;
+      border-top: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      position: relative;
+      z-index: 1;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+      text-align: center;
+    }
+    @media (min-width: 640px) {
+      .footer-grid { grid-template-columns: 2fr repeat(3, 1fr); text-align: left; }
+    }
+    .footer-brand .logo { margin-bottom: 16px; }
+    .footer-brand p { color: var(--fg-muted); font-size: 14px; line-height: 1.7; max-width: 280px; }
+    .footer-col h4 { font-size: 13px; font-weight: 600; color: var(--fg-secondary); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 16px; }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .footer-col a { color: var(--fg-muted); text-decoration: none; font-size: 14px; transition: color var(--transition-fast); }
+    .footer-col a:hover { color: var(--accent-gold); }
+    .footer-bottom {
+      margin-top: 48px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--fg-muted);
+    }
+    @media (min-width: 640px) {
+      .footer-bottom { flex-direction: row; justify-content: space-between; }
+    }
+    .footer-links { display: flex; gap: 24px; }
+    .footer-links a { color: var(--fg-muted); text-decoration: none; font-size: 13px; transition: color var(--transition-fast); }
+    .footer-links a:hover { color: var(--accent-gold); }
+
+    /* Reduced Motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .step, .feature-card { opacity: 1; transform: none; }
+    }
+
+    /* Focus visible for all interactive */
+    :focus-visible { outline: 2px solid var(--border-focus); outline-offset: 2px; }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: var(--bg-deep); }
+    ::-webkit-scrollbar-thumb { background: var(--border-subtle); border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--fg-muted); }
+  </style>
+</head>
+<body>
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+  <header id="header" role="banner">
+    <div class="container header-inner">
+      <a href="#" class="logo" aria-label="Contact Us Home">
+        <span class="logo-mark">CU</span>
+        Contact Us
+      </a>
+      <nav aria-label="Main navigation">
+        <ul class="nav-links">
+          <li><a href="#calculator">Valuation</a></li>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#workflow">AI Workflow</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <a href="https://paystack.com" class="header-cta" target="_blank" rel="noopener noreferrer">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+        Get Verified
+      </a>
+    </div>
+  </header>
+
+  <main id="main" role="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-content">
+        <div class="hero-text">
+          <div class="hero-badge" aria-live="polite">
+            <span class="pulse" aria-hidden="true"></span>
+            AI Valuation Engine v3.2 Live
+          </div>
+          <h1 id="hero-title">Instant Property Intelligence.<br><span class="highlight">Powered by AI.</span></h1>
+          <p class="hero-subtext">Contact Us delivers real-time valuations, market forecasts, and automated deal workflows — trusted by top 1% agents nationwide.</p>
+          <div class="hero-actions">
+            <a href="https://paystack.com" class="btn-primary" target="_blank" rel="noopener noreferrer">
+              Unlock Full Verified Package — $500 USD
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+            <button class="btn-secondary" id="demo-trigger" aria-label="Watch interactive demo">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+              Watch Demo
+            </button>
+          </div>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+          <div class="workflow-preview" id="workflow-preview">
+            <div class="workflow-header">
+              <span class="workflow-title">AI Workflow: 1423 Oak Street</span>
+              <span class="workflow-status"><span class="status-dot" aria-hidden="true"></span>Processing</span>
+            </div>
+            <div class="workflow-steps" id="workflow-steps">
+              <div class="step" data-step="1">
+                <div class="step-number">1</div>
+                <div class="step-content">
+                  <div class="step-label">Data Ingestion</div>
+                  <div class="step-desc">MLS, tax records, satellite imagery</div>
+                </div>
+                <div class="step-metric"><div class="value">2.3s</div><div class="unit">avg</div></div>
+              </div>
+              <div class="step" data-step="2">
+                <div class="step-number">2</div>
+                <div class="step-content">
+                  <div class="step-label">Feature Engineering</div>
+                  <div class="step-desc">147 variables extracted & normalized</div>
+                </div>
+                <div class="step-metric"><div class="value">147</div><div class="unit">features</div></div>
+              </div>
+              <div class="step" data-step="3">
+                <div class="step-number">3</div>
+                <div class="step-content">
+                  <div class="step-label">Ensemble Valuation</div>
+                  <div class="step-desc">XGBoost + Neural Net + Comp Analysis</div>
+                </div>
+                <div class="step-metric"><div class="value">94.7%</div><div class="unit">accuracy</div></div>
+              </div>
+              <div class="step" data-step="4">
+                <div class="step-number">4</div>
+                <div class="step-content">
+                  <div class="step-label">Confidence Scoring</div>
+                  <div class="step-desc">Uncertainty quantification & risk flags</div>
+                </div>
+                <div class="step-metric"><div class="value">±2.1%</div><div class="unit">margin</div></div>
+              </div>
+              <div class="step" data-step="5">
+                <div class="step-number">5</div>
+                <div class="step-content">
+                  <div class="step-label">Report Generation</div>
+                  <div class="step-desc">Client-ready PDF + interactive dashboard</div>
+                </div>
+                <div class="step-metric"><div class="value">18s</div><div class="unit">total</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="calculator-section" id="calculator" aria-labelledby="calc-title">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Live Valuation Engine</span>
+          <h2 class="section-title" id="calc-title">AI Property <span class="highlight">Calculator</span></h2>
+        </div>
+        <div class="calculator-grid">
+          <div class="calculator-card" role="form" aria-label="Property valuation inputs">
+            <h3>Property Details</h3>
+            
+            <div class="input-group">
+              <label class="input-label" for="property-type">Property Type</label>
+              <div class="input-wrapper">
+                <select id="property-type" aria-describedby="type-help">
+                  <option value="sfh">Single Family Home</option>
+                  <option value="condo">Condominium</option>
+                  <option value="townhouse">Townhouse</option>
+                  <option value="multi">Multi-Family (2-4 units)</option>
+                  <option value="commercial">Commercial</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="input-group">
+              <label class="input-label" for="address">Address / ZIP Code</label>
+              <div class="input-wrapper">
+                <input type="text" id="address" placeholder="e.g., 90210 or 123 Main St" aria-describedby="address-help">
+              </div>
+            </div>
+
+            <div class="input-group">
+              <label class="input-label" for="sqft">Living Area (sq ft)</label>
+              <div class="input-wrapper has-prefix">
+                <span class="input-prefix" aria-hidden="true">≈</span>
+                <input type="number" id="sqft" min="300" max="15000" value="2400" step="50" aria-describedby="sqft-help">
+              </div>
+              <div class="slider-container">
+                <input type="range" id="sqft-slider" min="300" max="15000" value="2400" step="50" aria-label="Living area slider">
+                <div class="slider-labels"><span>300</span><span>15,000</span></div>
+              </div>
+            </div>
+
+            <div class="input-group">
+              <label class="input-label" for="beds">Bedrooms</label>
+              <div class="input-wrapper">
+                <select id="beds" aria-describedby="beds-help">
+                  <option value="1">1 Bedroom</option>
+                  <option value="2">2 Bedrooms</option>
+                  <option value="3" selected>3 Bedrooms</option>
+                  <option value="4">4 Bedrooms</option>
+                  <option value="5">5+ Bedrooms</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="input-group">
+              <label class="input-label" for="baths">Bathrooms</label>
+              <div class="input-wrapper">
+                <select id="baths" aria-describedby="baths-help">
+                  <option value="1">1 Bathroom</option>
+                  <option value="1.5">1.5 Bathrooms</option>
+                  <option value="2" selected>2 Bathrooms</option>
+                  <option value="2.5">2.5 Bathrooms</option>
+                  <option value="3">3 Bathrooms</option>
+                  <option value="3.5">3.5 Bathrooms</option>
+                  <option value="4">4+ Bathrooms</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="input-group">
+              <label class="input-label" for="year-built">Year Built</label>
+              <div class="input-wrapper">
+                <input type="number" id="year-built" min="1800" max="2025" value="1995" aria-describedby="year-help">
+              </div>
+            </div>
+
+            <div class="input-group">
+              <label class="input-label" for="lot-size">Lot Size (acres)</label>
+              <div class="input-wrapper has-prefix">
+                <span class="input-prefix" aria-hidden="true">≈</span>
+                <input type="number" id="lot-size" min="0.05" max="50" value="0.25" step="0.01" aria-describedby="lot-help">
+              </div>
+              <div class="slider-container">
+                <input type="range" id="lot-slider" min="0.05" max="50" value="0.25" step="0.01" aria-label="Lot size slider">
+                <div class="slider-labels"><span>0.05</span><span>50</span></div>
+              </div>
+            </div>
+
+            <div class="input-group">
+              <label class="input-label" for="condition">Condition Grade</label>
+              <div class="input-wrapper">
+                <select id="condition" aria-describedby="cond-help">
+                  <option value="poor">Poor — Major repairs needed</option>
+                  <option value="fair">Fair — Cosmetic updates needed</option>
+                  <option value="good" selected>Good — Well maintained</option>
+                  <option value="excellent">Excellent — Like new / renovated</option>
+                  <option value="luxury">Luxury — Premium finishes</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="calc-results" aria-live="polite" aria-atomic="true">
+              <div class="result-row">
+                <span class="result-label">Estimated Value</span>
+                <span class="result-value" id="est-value">$847,500</span>
+              </div>
+              <div class="result-row">
+                <span class="result-label">Price per Sq Ft</span>
+                <span class="result-value" id="ppsqft">$353</span>
+              </div>
+              <div class="result-row">
+                <span class="result-label">Confidence Range</span>
+                <span class="result-value teal" id="conf-range">±$18,200 (2.1%)</span>
+              </div>
+              <div class="result-row">
+                <span class="result-label">Rental Yield (Est.)</span>
+                <span class="result-value teal" id="rental-yield">4.2%</span>
+              </div>
+            </div>
+
+            <a href="https://paystack.com" class="btn-primary calc-action" target="_blank" rel="noopener noreferrer">
+              Unlock Full Verified Package — $500 USD
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+          </div>
+
+          <div class="results-visual" aria-labelledby="chart-title">
+            <h3 id="chart-title" style="font-size:1.25rem;font-weight:700;margin-bottom:24px;display:flex;align-items:center;gap:10px;">
+              <span style="width:4px;height:24px;background:linear-gradient(180deg,var(--accent-gold),var(--accent-teal));border-radius:2px;"></span>
+              Valuation Breakdown
+            </h3>
+            <div class="chart-container" role="img" aria-label="Bar chart showing valuation components: Land value $285,000, Structure value $342,000, Location premium $165,000, Market adjustment $55,500">
+              <canvas id="valuation-chart"></canvas>
+            </div>
+            <div class="chart-legend">
+              <div class="legend-item"><span class="legend-color estimate" aria-hidden="true"></span>AI Estimate</div>
+              <div class="legend-item"><span class="legend-color range" aria-hidden="true"></span>Confidence Range</div>
+              <div class="legend-item"><span class="legend-color comps" aria-hidden="true"></span>Recent Comps</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="features-section" id="features" aria-labelledby="features-title">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Platform Capabilities</span>
+          <h2 class="section-title" id="features-title">Built for <span class="highlight">Modern Agents</span></h2>
+        </div>
+        <div class="features-grid" id="features-grid">
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+            </div>
+            <h3>Instant AI Valuations</h3>
+            <p>Sub-second property estimates using ensemble models trained on 50M+ transactions. Accuracy within 2.1% of final sale price.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+            </div>
+            <h3>Smart Comp Analysis</h3>
+            <p>Auto-identifies 15+ comparable sales with similarity scoring, adjustment calculations, and map visualization in one click.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            </div>
+            <h3>Market Forecasting</h3>
+            <p>12-month price trajectory predictions with confidence intervals, inventory trends, and absorption rate analytics.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+            </div>
+            <h3>Automated Reporting</h3>
+            <p>Generate client-ready PDFs, interactive web reports, and MLS-compliant CMA packages with your branding automatically applied.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
+            <h3>Team Collaboration</h3>
+            <p>Shared workspaces, approval workflows, client portals, and activity feeds — designed for high-volume brokerages.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            </div>
+            <h3>API & Integrations</h3>
+            <p>REST + GraphQL APIs, MLS RETS/RESO Web API, CRM sync (Follow Up Boss, KvCORE, Lofty), and Zapier/Make connectors.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-section" id="contact" aria-labelledby="cta-title">
+      <div class="container">
+        <div class="cta-card">
+          <h2 id="cta-title">Ready to Close More Deals?</h2>
+          <p>Join 2,800+ agents using Contact Us to win listings, impress clients, and scale their business with AI-powered intelligence.</p>
+          <div class="cta-buttons">
+            <a href="https://paystack.com" class="btn-primary cta-primary" target="_blank" rel="noopener noreferrer">
+              Unlock Full Verified Package — $500 USD
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+            <button class="btn-secondary cta-secondary" id="schedule-demo">Schedule Live Demo</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#" class="logo" aria-label="Contact Us Home">
+            <span class="logo-mark">CU</span>
+            Contact Us
+          </a>
+          <p>AI-powered real estate intelligence for agents who refuse to guess. Accurate valuations. Automated workflows. Unfair advantage.</p>
+        </div>
+        <nav class="footer-col" aria-label="Product">
+          <h4>Product</h4>
+          <ul>
+            <li><a href="#calculator">Valuation Engine</a></li>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#">API Docs</a></li>
+            <li><a href="#">Integrations</a></li>
+            <li><a href="#">Pricing</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-col" aria-label="Company">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="#">About Us</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">Press</a></li>
+            <li><a href="#">Blog</a></li>
+            <li><a href="#">Contact</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-col" aria-label="Resources">
+          <h4>Resources</h4>
+          <ul>
+            <li><a href="#">Help Center</a></li>
+            <li><a href="#">Webinars</a></li>
+            <li><a href="#">Case Studies</a></li>
+            <li><a href="#">Community</a></li>
+            <li><a href="#">Status</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 Contact Us, Inc. All rights reserved.</p>
+        <div class="footer-links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+          <a href="#">Cookie Settings</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ===== Background Canvas Animation =====
+    const canvas = document.getElementById('bg-canvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+    let animationId = null;
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+
+    class Particle {
+      constructor() {
+        this.reset();
+      }
+      reset() {
+        this.x = Math.random() * canvas.width;
+        this.y = Math.random() * canvas.height;
+        this.size = Math.random() * 1.5 + 0.5;
+        this.speedX = (Math.random() - 0.5) * 0.3;
+        this.speedY = (Math.random() - 0.5) * 0.3;
+        this.opacity = Math.random() * 0.4 + 0.1;
+        this.color = Math.random() > 0.5 ? '212,168,67' : '45,212,191'; // gold or teal
+      }
+      update() {
+        if (prefersReducedMotion) return;
+        this.x += this.speedX;
+        this.y += this.speedY;
+        if (this.x < 0 || this.x > canvas.width || this.y < 0 || this.y > canvas.height) {
+          this.reset();
+        }
+      }
+      draw() {
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(${this.color}, ${this.opacity})`;
+        ctx.fill();
+      }
+    }
+
+    function initParticles() {
+      const count = Math.min(80, Math.floor((canvas.width * canvas.height) / 15000));
+      particles = Array.from({ length: count }, () => new Particle());
+    }
+
+    function animate() {
+      if (prefersReducedMotion) return;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach(p => { p.update(); p.draw(); });
+      // Draw connections
+      for (let i = 0; i < particles.length; i++) {
+        for (let j = i + 1; j < particles.length; j++) {
+          const dx = particles[i].x - particles[j].x;
+          const dy = particles[i].y - particles[j].y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist < 120) {
+            ctx.beginPath();
+            ctx.moveTo(particles[i].x, particles[i].y);
+            ctx.lineTo(particles[j].x, particles[j].y);
+            ctx.strokeStyle = `rgba(212,168,67, ${0.05 * (1 - dist / 120)})`;
+            ctx.lineWidth = 0.5;
+            ctx.stroke();
+          }
+        }
+      }
+      animationId = requestAnimationFrame(animate);
+    }
+
+    function startBackground() {
+      resizeCanvas();
+      initParticles();
+      if (!prefersReducedMotion) animate();
+    }
+
+    window.addEventListener('resize', () => {
+      resizeCanvas();
+      initParticles();
+    });
+
+    // Start when ready
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', startBackground);
+    } else {
+      startBackground();
+    }
+
+    // ===== Header Scroll Effect =====
+    const header = document.getElementById('header');
+    let lastScroll = 0;
+    window.addEventListener('scroll', () => {
+      const currentScroll = window.scrollY;
+      if (currentScroll > 20) header.classList.add('scrolled');
+      else header.classList.remove('scrolled');
+      lastScroll = currentScroll;
+    }, { passive: true });
+
+    // ===== Calculator Logic =====
+    const inputs = {
+      type: document.getElementById('property-type'),
+      address: document.getElementById('address'),
+      sqft: document.getElementById('sqft'),
+      sqftSlider: document.getElementById('sqft-slider'),
+      beds: document.getElementById('beds'),
+      baths: document.getElementById('baths'),
+      yearBuilt: document.getElementById('year-built'),
+      lotSize: document.getElementById('lot-size'),
+      lotSlider: document.getElementById('lot-slider'),
+      condition: document.getElementById('condition')
+    };
+
+    const outputs = {
+      estValue: document.getElementById('est-value'),
+      ppSqft: document.getElementById('ppsqft'),
+      confRange: document.getElementById('conf-range'),
+      rentalYield: document.getElementById('rental-yield')
+    };
+
+    // Sync sliders with inputs
+    inputs.sqft.addEventListener('input', () => inputs.sqftSlider.value = inputs.sqft.value);
+    inputs.sqftSlider.addEventListener('input', () => { inputs.sqft.value = inputs.sqftSlider.value; calculate(); });
+    inputs.lotSize.addEventListener('input', () => inputs.lotSlider.value = inputs.lotSize.value);
+    inputs.lotSlider.addEventListener('input', () => { inputs.lotSize.value = inputs.lotSlider.value; calculate(); });
+
+    // Base prices per sqft by type and condition
+    const basePrices = {
+      sfh: { poor: 180, fair: 240, good: 320, excellent: 420, luxury: 600 },
+      condo: { poor: 220, fair: 280, good: 360, excellent: 480, luxury: 700 },
+      townhouse: { poor: 200, fair: 260, good: 340, excellent: 450, luxury: 650 },
+      multi: { poor: 160, fair: 210, good: 280, excellent: 360, luxury: 500 },
+      commercial: { poor: 140, fair: 190, good: 250, excellent: 330, luxury: 450 }
+    };
+
+    const conditionMultipliers = { poor: 0.75, fair: 0.9, good: 1.0, excellent: 1.15, luxury: 1.4 };
+    const yearMultipliers = { old: 0.92, mid: 1.0, recent: 1.08, new: 1.15 };
+
+    function getYearMultiplier(year) {
+      const currentYear = new Date().getFullYear();
+      const age = currentYear - year;
+      if (age <= 5) return yearMultipliers.new;
+      if (age <= 15) return yearMultipliers.recent;
+      if (age <= 40) return yearMultipliers.mid;
+      return yearMultipliers.old;
+    }
+
+    function getLocationFactor(zip) {
+      // Simple hash-based pseudo-random for demo
+      let hash = 0;
+      for (let i = 0; i < zip.length; i++) hash = ((hash << 5) - hash) + zip.charCodeAt(i);
+      return 0.7 + (Math.abs(hash) % 60) / 100; // 0.7 to 1.3
+    }
+
+    function calculate() {
+      const type = inputs.type.value;
+      const condition = inputs.condition.value;
+      const sqft = parseFloat(inputs.sqft.value) || 0;
+      const beds = parseFloat(inputs.beds.value);
+      const baths = parseFloat(inputs.baths.value);
+      const year = parseInt(inputs.yearBuilt.value) || 1990;
+      const lot = parseFloat(inputs.lotSize.value) || 0;
+      const zip = inputs.address.value.trim().slice(0, 5);
+
+      const base = basePrices[type][condition] || 300;
+      const condMult = conditionMultipliers[condition] || 1;
+      const yearMult = getYearMultiplier(year);
+      const locMult = getLocationFactor(zip || '90210');
+      const lotValue = lot * 150000 * locMult; // $150k/acre base
+
+      // Bed/bath adjustments
+      const bedAdj = (beds - 3) * 0.03; // +/- 3% per bed from 3
+      const bathAdj = (baths - 2) * 0.025; // +/- 2.5% per bath from 2
+
+      const pricePerSqft = base * condMult * yearMult * locMult * (1 + bedAdj + bathAdj);
+      const structureValue = pricePerSqft * sqft;
+      const landValue = lotValue;
+      const rawValue = structureValue + landValue;
+
+      // Market adjustment (simulated)
+      const marketAdj = 0.95 + Math.random() * 0.1; // ±5%
+      const finalValue = Math.round(rawValue * marketAdj / 100) * 100;
+
+      // Confidence range
+      const confidencePct = 1.8 + Math.random() * 1.0; // 1.8-2.8%
+      const range = Math.round(finalValue * confidencePct / 100 / 100) * 100;
+
+      // Rental yield (simplified)
+      const monthlyRent = finalValue * 0.0055 * (0.9 + Math.random() * 0.2); // 0.5-0.65% monthly
+      const annualYield = (monthlyRent * 12 / finalValue * 100).toFixed(1);
+
+      // Animate numbers
+      animateValue(outputs.estValue, finalValue, '$', true);
+      animateValue(outputs.ppSqft, Math.round(pricePerSqft), '$', true);
+      outputs.confRange.textContent = `±$${range.toLocaleString()} (${confidencePct.toFixed(1)}%)`;
+      outputs.rentalYield.textContent = `${annualYield}%`;
+
+      // Update chart
+      updateChart(landValue, structureValue, finalValue * 0.08, finalValue * 0.04, finalValue);
+    }
+
+    function animateValue(el, target, prefix = '', comma = false) {
+      const start = parseFloat(el.textContent.replace(/[$,]/g, '')) || 0;
+      const duration = 600;
+      const startTime = performance.now();
+      function tick(now) {
+        const progress = Math.min((now - startTime) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        const current = start + (target - start) * eased;
+        el.textContent = (prefix || '') + (comma ? Math.round(current).toLocaleString() : Math.round(current));
+        if (progress < 1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    }
+
+    // Chart
+    const chartCanvas = document.getElementById('valuation-chart');
+    const chartCtx = chartCanvas.getContext('2d');
+    let chartData = { land: 0, structure: 0, premium: 0, adj: 0, total: 0 };
+
+    function updateChart(land, structure, premium, adj, total) {
+      chartData = { land, structure, premium, adj, total };
+      drawChart();
+    }
+
+    function drawChart() {
+      const dpr = window.devicePixelRatio || 1;
+      const rect = chartCanvas.getBoundingClientRect();
+      chartCanvas.width = rect.width * dpr;
+      chartCanvas.height = rect.height * dpr;
+      chartCtx.scale(dpr, dpr);
+      chartCtx.clearRect(0, 0, rect.width, rect.height);
+
+      const components = [
+        { key: 'land', label: 'Land', color: 'rgba(212,168,67,0.9)', value: chartData.land },
+        { key: 'structure', label: 'Structure', color: 'rgba(45,212,191,0.9)', value: chartData.structure },
+        { key: 'premium', label: 'Location Premium', color: 'rgba(212,168,67,0.5)', value: chartData.premium },
+        { key: 'adj', label: 'Market Adj.', color: 'rgba(45,212,191,0.5)', value: chartData.adj }
+      ];
+
+      const maxVal = Math.max(...components.map(c => c.value));
+      const barHeight = 44;
+      const gap = 16;
+      const startY = 20;
+      const labelWidth = 140;
+      const chartWidth = rect.width - labelWidth - 40;
+
+      components.forEach((comp, i) => {
+        const y = startY + i * (barHeight + gap);
+        const barWidth = (comp.value / maxVal) * chartWidth;
+
+        // Background track
+        chartCtx.fillStyle = 'rgba(255,255,255,0.05)';
+        chartCtx.fillRect(labelWidth + 10, y, chartWidth, barHeight);
+
+        // Bar
+        const gradient = chartCtx.createLinearGradient(labelWidth + 10, 0, labelWidth + 10 + barWidth, 0);
+        gradient.addColorStop(0, comp.color);
+        gradient.addColorStop(1, comp.color.replace('0.9', '0.4').replace('0.5', '0.2'));
+        chartCtx.fillStyle = gradient;
+        chartCtx.fillRect(labelWidth + 10, y, barWidth, barHeight);
+
+        // Label
+        chartCtx.fillStyle = '#f0f2f5';
+        chartCtx.font = '500 13px system-ui';
+        chartCtx.textAlign = 'right';
+        chartCtx.fillText(comp.label, labelWidth, y + barHeight / 2 + 5);
+
+        // Value
+        chartCtx.fillStyle = '#a0a8b8';
+        chartCtx.font = '400 12px system-ui';
+        chartCtx.textAlign = 'left';
+        chartCtx.fillText('$' + Math.round(comp.value).toLocaleString(), labelWidth + 10 + barWidth + 8, y + barHeight / 2 + 5);
+      });
+
+      // Total line
+      const totalY = startY + components.length * (barHeight + gap) + 8;
+      chartCtx.strokeStyle = 'rgba(212,168,67,0.3)';
+      chartCtx.setLineDash([6, 4]);
+      chartCtx.beginPath();
+      chartCtx.moveTo(labelWidth + 10, totalY);
+      chartCtx.lineTo(rect.width - 10, totalY);
+      chartCtx.stroke();
+      chartCtx.setLineDash([]);
+
+      chartCtx.fillStyle = '#d4a843';
+      chartCtx.font = '700 14px system-ui';
+      chartCtx.textAlign = 'right';
+      chartCtx.fillText('AI Estimate:', labelWidth, totalY + 20);
+      chartCtx.textAlign = 'left';
+      chartCtx.fillText('$' + Math.round(chartData.total).toLocaleString(), labelWidth + 10, totalY + 20);
+    }
+
+    // Initial calc
+    calculate();
+
+    // Recalculate on input changes
+    Object.values(inputs).forEach(el => {
+      if (el.tagName === 'SELECT') {
+        el.addEventListener('change', calculate);
+      } else if (el.type !== 'range') {
+        el.addEventListener('input', calculate);
+      }
+    });
+
+    // ===== Workflow Animation =====
+    const steps = document.querySelectorAll('.step');
+    let stepIndex = 0;
+    function animateWorkflow() {
+      steps.forEach((step, i) => {
+        setTimeout(() => step.classList.add('visible'), i * 300);
+      });
+    }
+    // Trigger on scroll into view
+    const workflowObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          animateWorkflow();
+          workflowObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.3 });
+    workflowObserver.observe(document.getElementById('workflow-preview'));
+
+    // ===== Features Scroll Animation =====
+    const featureCards = document.querySelectorAll('.feature-card');
+    const featuresObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), i * 100);
+          featuresObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+    featureCards.forEach(card => featuresObserver.observe(card));
+
+    // ===== Demo Modal (Simple) =====
+    const demoTrigger = document.getElementById('demo-trigger');
+    const scheduleDemo = document.getElementById('schedule-demo');
+    function showDemoAlert() {
+      alert('🚀 Interactive Demo\n\nIn the full version, this launches a guided walkthrough of:\n• Live property search & valuation\n• Comp analysis with map view\n• Report builder with your branding\n• Team workspace & client portal\n\nSchedule a live demo with our team to see it in action!');
+    }
+    demoTrigger.addEventListener('click', showDemoAlert);
+    scheduleDemo.addEventListener('click', showDemoAlert);
+
+    // ===== Smooth Scroll for Anchor Links =====
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        const targetId = this.getAttribute('href');
+        if (targetId === '#') return;
+        const target = document.querySelector(targetId);
+        if (target) {
+          e.preventDefault();
+          const headerHeight = document.getElementById('header').offsetHeight;
+          const targetPos = target.getBoundingClientRect().top + window.scrollY - headerHeight;
+          window.scrollTo({ top: targetPos, behavior: 'smooth' });
+        }
+      });
+    });
+
+    // ===== Cleanup on Unload =====
+    window.addEventListener('beforeunload', () => {
+      if (animationId) cancelAnimationFrame(animationId);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,1467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact — AI-Powered Real Estate Intelligence</title>
+  <meta name="description" content="Contact: Verified property data, AI-driven valuations, and automated deal workflows for modern real estate professionals.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0a0a0b;
+      --bg-elevated: #121214;
+      --bg-card: #18181b;
+      --fg: #fafafa;
+      --fg-muted: #a1a1aa;
+      --fg-subtle: #71717a;
+      --accent: #eab308;
+      --accent-dim: #ca8a04;
+      --accent-glow: rgba(234, 179, 8, 0.35);
+      --border: #27272a;
+      --border-bright: #3f3f46;
+      --success: #22c55e;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 20px;
+      --radius-xl: 28px;
+      --shadow-sm: 0 2px 8px rgba(0,0,0,0.3);
+      --shadow-md: 0 8px 32px rgba(0,0,0,0.4);
+      --shadow-lg: 0 20px 60px rgba(0,0,0,0.5);
+      --shadow-glow: 0 0 40px var(--accent-glow);
+      --transition-fast: 150ms ease;
+      --transition-base: 250ms ease;
+      --transition-slow: 400ms cubic-bezier(0.16, 1, 0.3, 1);
+      --font-display: 'Space Grotesk', sans-serif;
+      --font-body: 'DM Sans', sans-serif;
+      --container: 1280px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--bg);
+      color: var(--fg);
+      line-height: 1.6;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* Background Atmosphere */
+    .atmosphere {
+      position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden;
+    }
+    .atmosphere::before {
+      content: ''; position: absolute; top: -200px; right: -200px; width: 600px; height: 600px;
+      background: radial-gradient(ellipse, rgba(234,179,8,0.08) 0%, transparent 70%);
+      animation: drift 20s ease-in-out infinite alternate;
+    }
+    .atmosphere::after {
+      content: ''; position: absolute; bottom: -150px; left: -150px; width: 500px; height: 500px;
+      background: radial-gradient(ellipse, rgba(34,197,94,0.05) 0%, transparent 70%);
+      animation: drift 25s ease-in-out infinite alternate-reverse;
+    }
+    .grid-overlay {
+      position: absolute; inset: 0;
+      background-image: 
+        linear-gradient(rgba(255,255,255,0.015) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.015) 1px, transparent 1px);
+      background-size: 60px 60px;
+      mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
+    }
+    @keyframes drift { 0% { transform: translate(0,0) scale(1); } 100% { transform: translate(30px, -20px) scale(1.05); } }
+
+    /* Noise Texture */
+    .noise { position: fixed; inset: 0; opacity: 0.03; pointer-events: none; z-index: 1;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    }
+
+    /* Layout */
+    .container { max-width: var(--container); margin: 0 auto; padding: 0 24px; position: relative; z-index: 2; }
+    section { padding: 100px 0; position: relative; }
+
+    /* Typography */
+    h1, h2, h3, h4, h5, h6 { font-family: var(--font-display); font-weight: 600; line-height: 1.15; letter-spacing: -0.02em; }
+    .display-lg { font-size: clamp(48px, 6vw, 80px); font-weight: 700; letter-spacing: -0.03em; }
+    .display-md { font-size: clamp(36px, 4.5vw, 56px); font-weight: 600; letter-spacing: -0.02em; }
+    .display-sm { font-size: clamp(28px, 3.5vw, 40px); font-weight: 600; }
+    .headline { font-size: clamp(22px, 2.5vw, 30px); font-weight: 500; }
+    .body-lg { font-size: 1.125rem; color: var(--fg-muted); }
+    .body { font-size: 1rem; color: var(--fg-muted); }
+    .body-sm { font-size: 0.875rem; color: var(--fg-subtle); }
+    .label { font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent); }
+    .mono { font-family: 'Space Grotesk', monospace; font-variant-numeric: tabular-nums; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      padding: 16px 32px; border-radius: var(--radius-md); font-family: var(--font-body);
+      font-size: 0.9375rem; font-weight: 600; text-decoration: none; border: none; cursor: pointer;
+      transition: all var(--transition-base); position: relative; overflow: hidden;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dim) 100%);
+      color: #0a0a0b; box-shadow: var(--shadow-sm), var(--shadow-glow);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: var(--shadow-md), 0 0 60px var(--accent-glow); }
+    .btn-primary:active { transform: translateY(0); }
+    .btn-primary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    .btn-secondary {
+      background: var(--bg-card); color: var(--fg); border: 1px solid var(--border);
+    }
+    .btn-secondary:hover { background: var(--bg-elevated); border-color: var(--border-bright); transform: translateY(-2px); }
+    .btn-ghost { background: transparent; color: var(--fg-muted); border: 1px solid transparent; padding: 12px 20px; }
+    .btn-ghost:hover { color: var(--fg); background: var(--bg-elevated); }
+    .btn-icon { width: 44px; height: 44px; padding: 0; border-radius: var(--radius-sm); }
+    .btn-lg { padding: 20px 40px; font-size: 1rem; }
+
+    /* Cards */
+    .card {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg);
+      padding: 32px; transition: all var(--transition-base);
+    }
+    .card:hover { border-color: var(--border-bright); box-shadow: var(--shadow-md); }
+    .card-glow { position: relative; }
+    .card-glow::before {
+      content: ''; position: absolute; inset: -1px; border-radius: inherit;
+      background: linear-gradient(135deg, var(--accent), transparent 50%);
+      opacity: 0; transition: opacity var(--transition-base); z-index: -1; filter: blur(20px);
+    }
+    .card-glow:hover::before { opacity: 0.3; }
+
+    /* Header / Nav */
+    header { position: fixed; top: 0; left: 0; right: 0; z-index: 100; padding: 16px 0;
+      background: rgba(10,10,11,0.85); backdrop-filter: blur(20px); border-bottom: 1px solid var(--border);
+    }
+    header.scrolled { background: rgba(10,10,11,0.95); box-shadow: var(--shadow-sm); }
+    .nav { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--fg); }
+    .logo-mark { width: 36px; height: 36px; border-radius: var(--radius-sm);
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dim) 100%);
+      display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; color: #0a0a0b;
+    }
+    .logo-text { font-family: var(--font-display); font-weight: 700; font-size: 1.25rem; letter-spacing: -0.02em; }
+    .nav-links { display: none; gap: 8px; }
+    .nav-links a { color: var(--fg-muted); text-decoration: none; font-size: 0.875rem; font-weight: 500; padding: 8px 12px; border-radius: var(--radius-sm); transition: all var(--transition-fast); }
+    .nav-links a:hover { color: var(--fg); background: var(--bg-elevated); }
+    .nav-cta { display: none; }
+    .mobile-menu-btn { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: var(--radius-sm); background: var(--bg-card); border: 1px solid var(--border); color: var(--fg); }
+    @media (min-width: 768px) { .nav-links, .nav-cta { display: flex; } .mobile-menu-btn { display: none; } }
+
+    /* Hero */
+    .hero { min-height: 100vh; display: flex; align-items: center; padding-top: 80px; position: relative; }
+    .hero-content { display: grid; gap: 48px; }
+    @media (min-width: 1024px) { .hero-content { grid-template-columns: 1.1fr 0.9fr; align-items: center; } }
+    .hero-badge { display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; background: rgba(234,179,8,0.1); border: 1px solid rgba(234,179,8,0.3); border-radius: 100px; font-size: 0.75rem; font-weight: 600; color: var(--accent); text-transform: uppercase; letter-spacing: 0.08em; animation: fadeUp 0.8s ease 0.1s both; }
+    .hero-badge::before { content: ''; width: 8px; height: 8px; background: var(--accent); border-radius: 50%; animation: pulse 2s ease-in-out infinite; }
+    @keyframes pulse { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.5; transform: scale(0.8); } }
+    .hero h1 { animation: fadeUp 0.8s ease 0.2s both; }
+    .hero .highlight { background: linear-gradient(135deg, var(--accent) 0%, #fde047 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+    .hero-lead { font-size: clamp(1.125rem, 1.5vw, 1.375rem); color: var(--fg-muted); max-width: 560px; animation: fadeUp 0.8s ease 0.3s both; margin-top: 8px; }
+    .hero-stats { display: flex; flex-wrap: wrap; gap: 32px; margin-top: 32px; animation: fadeUp 0.8s ease 0.4s both; }
+    .stat { min-width: 120px; }
+    .stat-value { font-family: var(--font-display); font-size: clamp(28px, 4vw, 40px); font-weight: 700; color: var(--fg); line-height: 1; }
+    .stat-label { font-size: 0.875rem; color: var(--fg-subtle); margin-top: 4px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 32px; animation: fadeUp 0.8s ease 0.5s both; }
+    .hero-visual { position: relative; animation: fadeIn 1s ease 0.6s both; }
+    .hero-visual .card { position: relative; overflow: hidden; }
+
+    /* Workflow Visual */
+    .workflow-canvas { width: 100%; height: 420px; border-radius: var(--radius-md); background: var(--bg); position: relative; overflow: hidden; }
+    .workflow-node { position: absolute; padding: 16px 20px; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-md); font-size: 0.8125rem; font-weight: 500; white-space: nowrap; box-shadow: var(--shadow-sm); transition: all var(--transition-base); cursor: pointer; user-select: none; }
+    .workflow-node:hover { border-color: var(--accent); box-shadow: var(--shadow-md), 0 0 20px var(--accent-glow); transform: translateY(-2px); }
+    .workflow-node.active { border-color: var(--accent); background: linear-gradient(135deg, rgba(234,179,8,0.1), transparent); }
+    .workflow-node .node-icon { display: inline-flex; width: 28px; height: 28px; border-radius: var(--radius-sm); background: linear-gradient(135deg, var(--accent), var(--accent-dim)); align-items: center; justify-content: center; margin-right: 10px; font-size: 12px; color: #0a0a0b; vertical-align: middle; }
+    .workflow-node .node-status { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-left: 10px; background: var(--fg-subtle); }
+    .workflow-node.active .node-status { background: var(--success); box-shadow: 0 0 8px var(--success); animation: blink 1.5s ease-in-out infinite; }
+    .workflow-node.complete .node-status { background: var(--success); }
+    @keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: 0.4; } }
+    .workflow-edge { position: absolute; pointer-events: none; }
+    .workflow-edge svg { width: 100%; height: 100%; }
+    .workflow-edge path { stroke: var(--border); stroke-width: 2; fill: none; stroke-dasharray: 8 4; animation: flow 2s linear infinite; }
+    .workflow-edge.active path { stroke: var(--accent); stroke-dasharray: 0; }
+    @keyframes flow { to { stroke-dashoffset: -24; } }
+
+    /* Section Headers */
+    .section-header { text-align: center; max-width: 720px; margin: 0 auto 64px; }
+    .section-header .label { display: inline-block; margin-bottom: 16px; }
+    .section-header h2 { margin-bottom: 16px; }
+    .section-header p { color: var(--fg-muted); font-size: 1.125rem; }
+
+    /* Features Grid */
+    .features-grid { display: grid; gap: 24px; grid-template-columns: 1fr; }
+    @media (min-width: 640px) { .features-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1024px) { .features-grid { grid-template-columns: repeat(3, 1fr); } }
+    .feature-card { position: relative; }
+    .feature-icon { width: 48px; height: 48px; border-radius: var(--radius-md); background: linear-gradient(135deg, rgba(234,179,8,0.15), rgba(234,179,8,0.05)); display: flex; align-items: center; justify-content: center; margin-bottom: 20px; border: 1px solid rgba(234,179,8,0.2); }
+    .feature-icon svg { width: 24px; height: 24px; color: var(--accent); }
+    .feature-card h3 { margin-bottom: 10px; font-size: 1.25rem; }
+    .feature-card p { color: var(--fg-muted); line-height: 1.7; }
+
+    /* Calculator Section */
+    .calculator-section { background: linear-gradient(180deg, transparent 0%, rgba(234,179,8,0.02) 100%); }
+    .calculator-grid { display: grid; gap: 32px; }
+    @media (min-width: 1024px) { .calculator-grid { grid-template-columns: 1fr 1.2fr; align-items: start; } }
+    .calculator-panel { position: sticky; top: 120px; }
+    .calculator-form { display: grid; gap: 24px; }
+    .form-group { display: grid; gap: 8px; }
+    .form-group label { font-size: 0.875rem; font-weight: 500; color: var(--fg); display: flex; align-items: center; gap: 8px; }
+    .form-group label .required { color: var(--danger); font-size: 0.75rem; }
+    .input-wrapper { position: relative; }
+    .input-wrapper input, .input-wrapper select {
+      width: 100%; padding: 16px 16px 16px 48px; background: var(--bg); border: 1px solid var(--border);
+      border-radius: var(--radius-md); color: var(--fg); font-family: var(--font-body); font-size: 1rem;
+      transition: all var(--transition-fast); -webkit-appearance: none;
+    }
+    .input-wrapper input::placeholder { color: var(--fg-subtle); }
+    .input-wrapper input:focus, .input-wrapper select:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-glow); }
+    .input-wrapper .input-icon { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: var(--fg-subtle); pointer-events: none; width: 20px; height: 20px; }
+    .input-wrapper.has-icon input { padding-left: 48px; }
+    .slider-group { display: grid; gap: 12px; }
+    .slider-group input[type="range"] { -webkit-appearance: none; appearance: none; width: 100%; height: 6px; background: var(--border); border-radius: 3px; outline: none; }
+    .slider-group input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 20px; height: 20px; border-radius: 50%; background: var(--accent); cursor: pointer; box-shadow: var(--shadow-sm); transition: transform var(--transition-fast); }
+    .slider-group input[type="range"]::-webkit-slider-thumb:hover { transform: scale(1.2); }
+    .slider-group input[type="range"]::-moz-range-thumb { width: 20px; height: 20px; border-radius: 50%; background: var(--accent); border: none; cursor: pointer; }
+    .slider-labels { display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--fg-subtle); }
+    .slider-value { font-family: var(--font-display); font-size: 1.5rem; font-weight: 600; color: var(--accent); }
+    .toggle-group { display: flex; gap: 12px; flex-wrap: wrap; }
+    .toggle-btn { flex: 1; min-width: 120px; padding: 14px 20px; background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-md); color: var(--fg-muted); font-weight: 500; cursor: pointer; transition: all var(--transition-fast); text-align: center; }
+    .toggle-btn:hover { border-color: var(--border-bright); color: var(--fg); }
+    .toggle-btn.active { background: linear-gradient(135deg, rgba(234,179,8,0.15), rgba(234,179,8,0.05)); border-color: var(--accent); color: var(--accent); }
+    .results-panel { display: grid; gap: 20px; }
+    .result-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 24px; }
+    .result-card.primary { background: linear-gradient(135deg, rgba(234,179,8,0.08), transparent); border-color: rgba(234,179,8,0.3); }
+    .result-header { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 8px; }
+    .result-label { font-size: 0.875rem; color: var(--fg-muted); font-weight: 500; }
+    .result-value { font-family: var(--font-display); font-size: 2.5rem; font-weight: 700; color: var(--fg); }
+    .result-value.accent { color: var(--accent); }
+    .result-breakdown { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 16px; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border); }
+    .breakdown-item { display: grid; gap: 4px; }
+    .breakdown-label { font-size: 0.75rem; color: var(--fg-subtle); text-transform: uppercase; letter-spacing: 0.05em; }
+    .breakdown-value { font-family: var(--font-display); font-size: 1.125rem; font-weight: 600; color: var(--fg); }
+    .roi-bar { height: 8px; background: var(--bg); border-radius: 4px; overflow: hidden; margin-top: 16px; }
+    .roi-fill { height: 100%; background: linear-gradient(90deg, var(--accent), #fde047); border-radius: 4px; transition: width 0.8s cubic-bezier(0.16, 1, 0.3, 1); width: 0%; }
+    .scenario-tabs { display: flex; gap: 8px; background: var(--bg); border-radius: var(--radius-md); padding: 4px; border: 1px solid var(--border); }
+    .scenario-tab { flex: 1; padding: 10px 16px; border-radius: var(--radius-sm); font-size: 0.8125rem; font-weight: 500; color: var(--fg-muted); background: transparent; border: none; cursor: pointer; transition: all var(--transition-fast); }
+    .scenario-tab:hover { color: var(--fg); }
+    .scenario-tab.active { background: var(--accent); color: #0a0a0b; box-shadow: var(--shadow-sm); }
+    .comparison-table { overflow-x: auto; }
+    .comparison-table table { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
+    .comparison-table th, .comparison-table td { padding: 12px 16px; text-align: left; border-bottom: 1px solid var(--border); }
+    .comparison-table th { font-weight: 600; color: var(--fg-subtle); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; }
+    .comparison-table td { color: var(--fg); }
+    .comparison-table tr:last-child td { border-bottom: none; }
+    .comparison-table .positive { color: var(--success); }
+    .comparison-table .negative { color: var(--danger); }
+    .comparison-table .highlight-row { background: rgba(234,179,8,0.05); }
+
+    /* AI Workflow Demo */
+    .workflow-demo { position: relative; }
+    .workflow-steps { display: grid; gap: 16px; }
+    @media (min-width: 768px) { .workflow-steps { grid-template-columns: repeat(4, 1fr); } }
+    .step-card { text-align: center; padding: 32px 24px; }
+    .step-number { width: 48px; height: 48px; border-radius: 50%; background: var(--bg); border: 2px solid var(--border); display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; font-family: var(--font-display); font-size: 1.25rem; font-weight: 700; color: var(--fg-subtle); transition: all var(--transition-base); }
+    .step-card:hover .step-number { border-color: var(--accent); color: var(--accent); box-shadow: 0 0 20px var(--accent-glow); }
+    .step-card.active .step-number { background: var(--accent); border-color: var(--accent); color: #0a0a0b; box-shadow: 0 0 30px var(--accent-glow); }
+    .step-card h3 { margin-bottom: 8px; font-size: 1.125rem; }
+    .step-card p { font-size: 0.875rem; color: var(--fg-muted); line-height: 1.6; }
+    .step-connector { display: none; position: absolute; top: 24px; left: 50%; right: 50%; height: 2px; background: var(--border); z-index: 0; }
+    @media (min-width: 768px) { .step-connector { display: block; } .workflow-steps { position: relative; } .workflow-steps::before { content: ''; position: absolute; top: 24px; left: 25%; right: 25%; height: 2px; background: var(--border); z-index: 0; } .step-card { position: relative; z-index: 1; } }
+    .demo-controls { display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; margin-top: 48px; }
+    .demo-log { background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 24px; margin-top: 32px; font-family: 'Space Grotesk', monospace; font-size: 0.8125rem; line-height: 1.8; max-height: 300px; overflow-y: auto; }
+    .log-entry { padding: 4px 0; border-bottom: 1px solid var(--border); display: flex; gap: 12px; align-items: flex-start; animation: fadeIn 0.3s ease; }
+    .log-entry:last-child { border-bottom: none; }
+    .log-time { color: var(--fg-subtle); min-width: 80px; }
+    .log-type { color: var(--accent); font-weight: 600; min-width: 100px; }
+    .log-message { color: var(--fg-muted); flex: 1; }
+    .log-message.success { color: var(--success); }
+    .log-message.warning { color: var(--warning); }
+
+    /* Testimonials */
+    .testimonials-grid { display: grid; gap: 24px; grid-template-columns: 1fr; }
+    @media (min-width: 768px) { .testimonials-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1024px) { .testimonials-grid { grid-template-columns: repeat(3, 1fr); } }
+    .testimonial-card { text-align: left; }
+    .testimonial-rating { display: flex; gap: 4px; margin-bottom: 16px; }
+    .testimonial-rating svg { width: 20px; height: 20px; color: var(--accent); }
+    .testimonial-text { font-size: 1rem; line-height: 1.7; color: var(--fg-muted); margin-bottom: 20px; font-style: italic; }
+    .testimonial-author { display: flex; align-items: center; gap: 12px; }
+    .author-avatar { width: 44px; height: 44px; border-radius: 50%; background: linear-gradient(135deg, var(--accent), var(--accent-dim)); display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 0.875rem; color: #0a0a0b; }
+    .author-name { font-weight: 600; }
+    .author-role { font-size: 0.8125rem; color: var(--fg-subtle); }
+
+    /* CTA Section */
+    .cta-section { text-align: center; background: radial-gradient(ellipse at center, rgba(234,179,8,0.08) 0%, transparent 70%); }
+    .cta-card { max-width: 720px; margin: 0 auto; padding: 64px 48px; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-xl); position: relative; overflow: hidden; }
+    .cta-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--accent), #fde047, var(--accent)); }
+    .cta-card h2 { margin-bottom: 16px; }
+    .cta-card p { color: var(--fg-muted); margin-bottom: 32px; font-size: 1.125rem; }
+    .cta-actions { display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; }
+
+    /* Footer */
+    footer { padding: 64px 0 32px; border-top: 1px solid var(--border); background: var(--bg-elevated); }
+    .footer-grid { display: grid; gap: 48px; margin-bottom: 48px; grid-template-columns: 1fr; }
+    @media (min-width: 640px) { .footer-grid { grid-template-columns: 1.5fr repeat(3, 1fr); } }
+    .footer-brand p { color: var(--fg-muted); margin-top: 16px; max-width: 300px; }
+    .footer-social { display: flex; gap: 12px; margin-top: 20px; }
+    .footer-social a { width: 40px; height: 40px; border-radius: var(--radius-sm); background: var(--bg); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; color: var(--fg-muted); transition: all var(--transition-fast); }
+    .footer-social a:hover { border-color: var(--accent); color: var(--accent); }
+    .footer-col h4 { font-size: 0.875rem; font-weight: 600; margin-bottom: 20px; color: var(--fg); }
+    .footer-col ul { list-style: none; display: grid; gap: 12px; }
+    .footer-col a { color: var(--fg-muted); text-decoration: none; font-size: 0.875rem; transition: color var(--transition-fast); }
+    .footer-col a:hover { color: var(--accent); }
+    .footer-bottom { display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center; padding-top: 32px; border-top: 1px solid var(--border); font-size: 0.8125rem; color: var(--fg-subtle); }
+
+    /* Animations */
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-delay-1 { transition-delay: 100ms; }
+    .reveal-delay-2 { transition-delay: 200ms; }
+    .reveal-delay-3 { transition-delay: 300ms; }
+    .reveal-delay-4 { transition-delay: 400ms; }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--border-bright); }
+
+    /* Focus visible */
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      .atmosphere::before, .atmosphere::after { animation: none; }
+      .workflow-edge path { animation: none; }
+      .workflow-node.active .node-status { animation: none; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="atmosphere">
+    <div class="grid-overlay"></div>
+  </div>
+  <div class="noise"></div>
+
+  <header id="header">
+    <div class="container nav">
+      <a href="#" class="logo" aria-label="Contact Home">
+        <span class="logo-mark">C</span>
+        <span class="logo-text">Contact</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#features">Features</a>
+        <a href="#calculator">Calculator</a>
+        <a href="#workflow">AI Workflow</a>
+        <a href="#testimonials">Testimonials</a>
+      </nav>
+      <div class="nav-cta">
+        <a href="https://paystack.com" class="btn btn-primary btn-lg" target="_blank" rel="noopener">
+          Unlock Full Verified Package — $500 USD
+        </a>
+      </div>
+      <button class="mobile-menu-btn" aria-label="Open menu" aria-expanded="false">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-content">
+        <div>
+          <span class="hero-badge">AI-Powered Real Estate Intelligence</span>
+          <h1 id="hero-title" class="display-lg">Close deals <span class="highlight">3x faster</span> with verified data & automated workflows</h1>
+          <p class="hero-lead">Contact transforms how real estate professionals source, analyze, and close properties. AI-driven valuations, automated due diligence, and verified owner contact data — all in one platform.</p>
+          <div class="hero-stats">
+            <div class="stat">
+              <div class="stat-value mono" data-count="12500">0</div>
+              <div class="stat-label">Verified Properties</div>
+            </div>
+            <div class="stat">
+              <div class="stat-value mono" data-count="98">0</div>
+              <div class="stat-label">% Data Accuracy</div>
+            </div>
+            <div class="stat">
+              <div class="stat-value mono" data-count="47">0</div>
+              <div class="stat-label">Avg Days to Close</div>
+            </div>
+            <div class="stat">
+              <div class="stat-value mono" data-count="3.2">0</div>
+              <div class="stat-label">ROI Multiplier</div>
+            </div>
+          </div>
+          <div class="hero-actions">
+            <a href="https://paystack.com" class="btn btn-primary btn-lg" target="_blank" rel="noopener">
+              Unlock Full Verified Package — $500 USD
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"></path></svg>
+            </a>
+            <button class="btn btn-secondary btn-lg" id="demo-trigger">Watch Live Demo</button>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="card card-glow" style="background: linear-gradient(180deg, var(--bg-card) 0%, var(--bg-elevated) 100%);">
+            <div class="workflow-canvas" id="workflow-canvas" role="img" aria-label="AI workflow visualization showing property sourcing, valuation, due diligence, and closing stages"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" aria-labelledby="features-title">
+      <div class="container">
+        <header class="section-header reveal">
+          <span class="label">Core Capabilities</span>
+          <h2 id="features-title" class="display-md">Everything you need to <strong>source, analyze & close</strong></h2>
+          <p>From AI-powered property discovery to automated closing workflows — Contact handles the heavy lifting so you focus on relationships.</p>
+        </header>
+        <div class="features-grid">
+          <article class="card feature-card reveal reveal-delay-1">
+            <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg></div>
+            <h3>Smart Property Discovery</h3>
+            <p>AI scans 12,000+ off-market and listed properties daily. Filter by cap rate, appreciation potential, zoning changes, and owner motivation signals.</p>
+          </article>
+          <article class="card feature-card reveal reveal-delay-2">
+            <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 20V10"></path><path d="M12 20V4"></path><path d="M6 20v-6"></path></svg></div>
+            <h3>Instant AI Valuations</h3>
+            <p>Get accurate ARV, rental estimates, and cap rates in seconds. Our ensemble model uses 200+ data points including MLS, permits, demographics, and satellite imagery.</p>
+          </article>
+          <article class="card feature-card reveal reveal-delay-3">
+            <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"></rect><path d="M8 21h8"></path><path d="M12 17v4"></path></svg></div>
+            <h3>Automated Due Diligence</h3>
+            <p>Title searches, lien checks, permit history, environmental risks, and HOA analysis — completed in minutes, not weeks. Red flag detection with explainable AI.</p>
+          </article>
+          <article class="card feature-card reveal reveal-delay-4">
+            <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg></div>
+            <h3>Verified Owner Contacts</h3>
+            <p>Direct phone, email, and mailing addresses for property owners. Skip tracing with 98% accuracy. GDPR/CCPA compliant sourcing from public records.</p>
+          </article>
+          <article class="card feature-card reveal reveal-delay-4">
+            <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg></div>
+            <h3>Deal Room & E-Sign</h3>
+            <p>Secure collaborative workspace for buyers, sellers, agents, and attorneys. Document generation, redlining, and legally binding e-signatures built in.</p>
+          </article>
+          <article class="card feature-card reveal reveal-delay-4">
+            <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg></div>
+            <h3>Portfolio Analytics</h3>
+            <p>Track performance across holdings. Cash flow projections, tax optimization, 1031 exchange identification, and market timing alerts — all automated.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="calculator" class="calculator-section" aria-labelledby="calculator-title">
+      <div class="container">
+        <header class="section-header reveal">
+          <span class="label">Investment Calculator</span>
+          <h2 id="calculator-title" class="display-md">Model your <strong>next deal</strong> in real-time</h2>
+          <p>Adjust inputs to instantly see cash-on-cash return, IRR, cap rate, and 5-year projections. Compare scenarios side-by-side.</p>
+        </header>
+        <div class="calculator-grid">
+          <div class="calculator-panel reveal reveal-delay-1">
+            <div class="card">
+              <form class="calculator-form" id="calculator-form">
+                <div class="form-group">
+                  <label>Purchase Price <span class="required">*</span></label>
+                  <div class="input-wrapper has-icon">
+                    <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                    <input type="number" id="purchase-price" name="purchasePrice" min="50000" max="50000000" step="10000" value="450000" placeholder="$450,000" required aria-label="Purchase price in USD">
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label>Down Payment %</label>
+                  <div class="slider-group">
+                    <div style="display:flex;justify-content:space-between;"><span>Down Payment</span><span class="slider-value" id="down-payment-value">25%</span></div>
+                    <input type="range" id="down-payment" name="downPayment" min="10" max="50" step="5" value="25" aria-label="Down payment percentage">
+                    <div class="slider-labels"><span>10%</span><span>50%</span></div>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label>Interest Rate %</label>
+                  <div class="slider-group">
+                    <div style="display:flex;justify-content:space-between;"><span>Interest Rate</span><span class="slider-value" id="interest-rate-value">6.75%</span></div>
+                    <input type="range" id="interest-rate" name="interestRate" min="3" max="12" step="0.125" value="6.75" aria-label="Mortgage interest rate">
+                    <div class="slider-labels"><span>3%</span><span>12%</span></div>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label>Loan Term (years)</label>
+                  <div class="toggle-group" role="radiogroup" aria-label="Loan term">
+                    <button type="button" class="toggle-btn" data-term="15" role="radio" aria-checked="false">15 Year</button>
+                    <button type="button" class="toggle-btn active" data-term="30" role="radio" aria-checked="true">30 Year</button>
+                    <button type="button" class="toggle-btn" data-term="40" role="radio" aria-checked="false">40 Year</button>
+                  </div>
+                  <input type="hidden" id="loan-term" name="loanTerm" value="30">
+                </div>
+                <div class="form-group">
+                  <label>Monthly Rent <span class="required">*</span></label>
+                  <div class="input-wrapper has-icon">
+                    <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+                    <input type="number" id="monthly-rent" name="monthlyRent" min="500" max="50000" step="100" value="3200" placeholder="$3,200" required aria-label="Monthly rental income">
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label>Operating Expenses % (of rent)</label>
+                  <div class="slider-group">
+                    <div style="display:flex;justify-content:space-between;"><span>Expenses</span><span class="slider-value" id="expenses-value">35%</span></div>
+                    <input type="range" id="expenses" name="expenses" min="20" max="55" step="1" value="35" aria-label="Operating expenses as percentage of rent">
+                    <div class="slider-labels"><span>20%</span><span>55%</span></div>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label>Vacancy Rate %</label>
+                  <div class="slider-group">
+                    <div style="display:flex;justify-content:space-between;"><span>Vacancy</span><span class="slider-value" id="vacancy-value">5%</span></div>
+                    <input type="range" id="vacancy" name="vacancy" min="0" max="15" step="1" value="5" aria-label="Expected vacancy rate">
+                    <div class="slider-labels"><span>0%</span><span>15%</span></div>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label>Annual Appreciation %</label>
+                  <div class="slider-group">
+                    <div style="display:flex;justify-content:space-between;"><span>Appreciation</span><span class="slider-value" id="appreciation-value">3.5%</span></div>
+                    <input type="range" id="appreciation" name="appreciation" min="0" max="10" step="0.5" value="3.5" aria-label="Expected annual property appreciation">
+                    <div class="slider-labels"><span>0%</span><span>10%</span></div>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label>Exit Cap Rate % (Year 5)</label>
+                  <div class="slider-group">
+                    <div style="display:flex;justify-content:space-between;"><span>Exit Cap Rate</span><span class="slider-value" id="exit-cap-value">5.5%</span></div>
+                    <input type="range" id="exit-cap" name="exitCap" min="3" max="10" step="0.25" value="5.5" aria-label="Expected exit cap rate in year 5">
+                    <div class="slider-labels"><span>3%</span><span>10%</span></div>
+                  </div>
+                </div>
+                <div class="scenario-tabs" role="tablist" aria-label="Investment scenarios">
+                  <button role="tab" class="scenario-tab active" data-scenario="conservative" aria-selected="true">Conservative</button>
+                  <button role="tab" class="scenario-tab" data-scenario="base" aria-selected="false">Base Case</button>
+                  <button role="tab" class="scenario-tab" data-scenario="optimistic" aria-selected="false">Optimistic</button>
+                </div>
+              </form>
+            </div>
+          </div>
+          <div class="results-panel reveal reveal-delay-2">
+            <div class="result-card primary" id="primary-results">
+              <div class="result-header">
+                <span class="result-label">Cash-on-Cash Return (Year 1)</span>
+                <span class="result-value accent" id="coc-return">0%</span>
+              </div>
+              <div class="result-breakdown">
+                <div class="breakdown-item">
+                  <span class="breakdown-label">Annual Cash Flow</span>
+                  <span class="breakdown-value mono" id="annual-cf">$0</span>
+                </div>
+                <div class="breakdown-item">
+                  <span class="breakdown-label">Total Cash Invested</span>
+                  <span class="breakdown-value mono" id="total-invested">$0</span>
+                </div>
+                <div class="breakdown-item">
+                  <span class="breakdown-label">Monthly Mortgage</span>
+                  <span class="breakdown-value mono" id="monthly-mortgage">$0</span>
+                </div>
+                <div class="breakdown-item">
+                  <span class="breakdown-label">Net Operating Income</span>
+                  <span class="breakdown-value mono" id="noi">$0</span>
+                </div>
+              </div>
+              <div class="roi-bar"><div class="roi-fill" id="roi-fill" style="width: 0%"></div></div>
+            </div>
+            <div class="result-card">
+              <div class="result-header">
+                <span class="result-label">5-Year IRR</span>
+                <span class="result-value accent" id="irr-value">0%</span>
+              </div>
+              <div class="result-breakdown">
+                <div class="breakdown-item">
+                  <span class="breakdown-label">Equity at Exit</span>
+                  <span class="breakdown-value mono" id="equity-exit">$0</span>
+                </div>
+                <div class="breakdown-item">
+                  <span class="breakdown-label">Total Profit</span>
+                  <span class="breakdown-value mono" id="total-profit">$0</span>
+                </div>
+                <div class="breakdown-item">
+                  <span class="breakdown-label">Exit Price</span>
+                  <span class="breakdown-value mono" id="exit-price">$0</span>
+                </div>
+                <div class="breakdown-item">
+                  <span class="breakdown-label">Loan Balance</span>
+                  <span class="breakdown-value mono" id="loan-balance">$0</span>
+                </div>
+              </div>
+            </div>
+            <div class="result-card">
+              <div class="result-header">
+                <span class="result-label">Cap Rate (Entry)</span>
+                <span class="result-value" id="cap-rate">0%</span>
+              </div>
+              <div class="result-breakdown">
+                <div class="breakdown-item">
+                  <span class="breakdown-label">DSCR</span>
+                  <span class="breakdown-value mono" id="dscr">0.00x</span>
+                </div>
+                <div class="breakdown-item">
+                  <span class="breakdown-label">Gross Rent Multiplier</span>
+                  <span class="breakdown-value mono" id="grm">0.0x</span>
+                </div>
+                <div class="breakdown-item">
+                  <span class="breakdown-label">Price/Unit</span>
+                  <span class="breakdown-value mono" id="price-unit">$0</span>
+                </div>
+              </div>
+            </div>
+            <div class="card">
+              <h3 style="margin-bottom: 16px; font-size: 1rem;">Scenario Comparison</h3>
+              <div class="comparison-table" id="comparison-table">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Metric</th>
+                      <th>Conservative</th>
+                      <th>Base Case</th>
+                      <th>Optimistic</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>Cash-on-Cash</td><td id="sc-coc-con">0%</td><td id="sc-coc-base">0%</td><td id="sc-coc-opt">0%</td></tr>
+                    <tr class="highlight-row"><td>5-Year IRR</td><td id="sc-irr-con">0%</td><td id="sc-irr-base">0%</td><td id="sc-irr-opt">0%</td></tr>
+                    <tr><td>Total Profit</td><td id="sc-profit-con">$0</td><td id="sc-profit-base">$0</td><td id="sc-profit-opt">$0</td></tr>
+                    <tr class="highlight-row"><td>Exit Equity</td><td id="sc-equity-con">$0</td><td id="sc-equity-base">$0</td><td id="sc-equity-opt">$0</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="workflow" class="workflow-demo" aria-labelledby="workflow-title">
+      <div class="container">
+        <header class="section-header reveal">
+          <span class="label">Live AI Workflow</span>
+          <h2 id="workflow-title" class="display-md">See the <strong>automated deal pipeline</strong> in action</h2>
+          <p>Click any step to simulate the AI processing. Watch real-time logs as Contact analyzes, verifies, and prepares your deal.</p>
+        </header>
+        <div class="workflow-steps" role="list" aria-label="AI workflow steps">
+          <article class="step-card reveal reveal-delay-1" data-step="1" role="listitem" tabindex="0" aria-label="Step 1: Property Sourcing">
+            <div class="step-number">1</div>
+            <h3>AI Sourcing</h3>
+            <p>Scans 12K+ listings & off-market data. Identifies motivated sellers via tax delinquency, probate, divorce, and corporate ownership signals.</p>
+          </article>
+          <article class="step-card reveal reveal-delay-2" data-step="2" role="listitem" tabindex="0" aria-label="Step 2: Valuation & Analysis">
+            <div class="step-number">2</div>
+            <h3>Valuation</h3>
+            <p>Ensemble ML model computes ARV, rent comps, cap rate, and renovation ROI. Confidence intervals with feature importance explainability.</p>
+          </article>
+          <article class="step-card reveal reveal-delay-3" data-step="3" role="listitem" tabindex="0" aria-label="Step 3: Due Diligence">
+            <div class="step-number">3</div>
+            <h3>Due Diligence</h3>
+            <p>Automated title search, lien scan, permit history, environmental risk, flood zone, HOA docs, and zoning verification. Risk score generated.</p>
+          </article>
+          <article class="step-card reveal reveal-delay-4" data-step="4" role="listitem" tabindex="0" aria-label="Step 4: Closing Prep">
+            <div class="step-number">4</div>
+            <h3>Close & Manage</h3>
+            <p>Deal room auto-populates with PSA, disclosures, estoppels. E-sign workflow. Post-close: property management, tax optimization, 1031 tracking.</p>
+          </article>
+        </div>
+        <div class="demo-controls reveal">
+          <button class="btn btn-primary" id="run-workflow">Run Full Workflow Demo</button>
+          <button class="btn btn-secondary" id="reset-workflow">Reset</button>
+        </div>
+        <div class="demo-log" id="demo-log" aria-live="polite" aria-label="Workflow execution log">
+          <div class="log-entry"><span class="log-time">[Ready]</span><span class="log-type">SYSTEM</span><span class="log-message">Click a step or "Run Full Workflow Demo" to begin simulation</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="testimonials" aria-labelledby="testimonials-title">
+      <div class="container">
+        <header class="section-header reveal">
+          <span class="label">Trusted by Professionals</span>
+          <h2 id="testimonials-title" class="display-md">Real results from <strong>real investors</strong></h2>
+          <p>Join 2,800+ agents, investors, and funds using Contact to close better deals, faster.</p>
+        </header>
+        <div class="testimonials-grid">
+          <article class="card testimonial-card reveal reveal-delay-1">
+            <div class="testimonial-rating">
+              <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></svg>
+              <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></svg>
+              <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></svg>
+              <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></svg>
+              <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></svg>
+            </div>
+            <p class="testimonial-text">"Contact's AI valuation saved us 3 weeks of manual comp analysis on a 42-unit portfolio. The due diligence automation caught a $200K environmental lien the title company missed. Paid for itself on deal one."</p>
+            <div class="testimonial-author">
+              <div class="author-avatar">MR</div>
+              <div>
+                <div class="author-name">Marcus Chen</div>
+                <div class="author-role">Managing Partner, Apex Capital</div>
+              </div>
+            </div>
+          </article>
+          <article class="card testimonial-card reveal reveal-delay-2">
+            <div class="testimonial-rating">
+              <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></svg>
+              <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></svg>
+              <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></svg>
+              <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></svg>
+              <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></svg>
+            </div>
+            <p class="testimonial-text">"The verified owner contact data is a game changer. I'm reaching decision-makers directly instead of chasing listing agents. Closed 3 off-market deals in Q1 that never hit the MLS. ROI is undeniable."</p>
+            <div class="testimonial-author">
+              <div class="author-avatar">SK</div>
+              <div>
+                <div class="author-name">Sarah Kim</div>
+                <div class="author-role">Principal, Kim Acquisitions</div>
+              </div>
+            </div>
+          </article>
+          <article class="card testimonial-card reveal reveal-delay-3">
+            <div class="testimonial-rating">
+              <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></svg>
+              <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></svg>
+              <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></svg>
+              <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></svg>
+              <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></svg>
+            </div>
+            <p class="testimonial-text">"As a broker, the deal room cuts my admin time by 70%. Clients love the transparency — they see every document, every milestone. The portfolio analytics upsell writes itself at renewal."</p>
+            <div class="testimonial-author">
+              <div class="author-avatar">JT</div>
+              <div>
+                <div class="author-name">James Torres</div>
+                <div class="author-role">Senior VP, Colliers International</div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-section" aria-labelledby="cta-title">
+      <div class="container">
+        <div class="cta-card reveal">
+          <h2 id="cta-title" class="display-md">Ready to close your <strong>next deal</strong> with Contact?</h2>
+          <p>Unlock the Full Verified Package: 12,500+ verified properties, AI valuations, automated due diligence, verified owner contacts, and deal room access.</p>
+          <div class="cta-actions">
+            <a href="https://paystack.com" class="btn btn-primary btn-lg" target="_blank" rel="noopener">
+              Unlock Full Verified Package — $500 USD
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"></path></svg>
+            </a>
+            <button class="btn btn-secondary btn-lg" id="schedule-demo">Schedule Personalized Demo</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#" class="logo" aria-label="Contact Home">
+            <span class="logo-mark">C</span>
+            <span class="logo-text">Contact</span>
+          </a>
+          <p>AI-powered real estate intelligence for professionals who demand verified data, automated workflows, and faster closes.</p>
+          <div class="footer-social">
+            <a href="#" aria-label="Twitter"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"></path></svg></a>
+            <a href="#" aria-label="LinkedIn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg></a>
+            <a href="#" aria-label="GitHub"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg></a>
+          </div>
+        </div>
+        <nav class="footer-col" aria-label="Product">
+          <h4>Product</h4>
+          <ul>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#calculator">Calculator</a></li>
+            <li><a href="#workflow">AI Workflow</a></li>
+            <li><a href="#">API Docs</a></li>
+            <li><a href="#">Integrations</a></li>
+            <li><a href="#">Pricing</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-col" aria-label="Company">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="#">About</a></li>
+            <li><a href="#">Blog</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">Press</a></li>
+            <li><a href="#">Contact</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-col" aria-label="Resources">
+          <h4>Resources</h4>
+          <ul>
+            <li><a href="#">Help Center</a></li>
+            <li><a href="#">Community</a></li>
+            <li><a href="#">Webinars</a></li>
+            <li><a href="#">Case Studies</a></li>
+            <li><a href="#">Legal</a></li>
+            <li><a href="#">Privacy</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 Contact. All rights reserved.</p>
+        <p>Built for real estate professionals who value precision over promises.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ============================================
+    // Utility Functions
+    // ============================================
+    const $ = (sel, ctx = document) => ctx.querySelector(sel);
+    const $$ = (sel, ctx = document) => [...ctx.querySelectorAll(sel)];
+
+    const formatCurrency = (val) => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: 0, maximumFractionDigits: 0 }).format(val);
+    const formatPercent = (val) => new Intl.NumberFormat('en-US', { style: 'percent', minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(val / 100);
+    const formatNumber = (val) => new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(val);
+
+    // Animate counting numbers
+    function animateCount(el, target, duration = 1500) {
+      const start = 0;
+      const startTime = performance.now();
+      const isDecimal = target % 1 !== 0;
+      function tick(now) {
+        const progress = Math.min((now - startTime) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        const current = start + (target - start) * eased;
+        el.textContent = isDecimal ? current.toFixed(1) : Math.round(current).toLocaleString();
+        if (progress < 1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    }
+
+    // ============================================
+    // Hero Stats Counter
+    // ============================================
+    const statElements = $$('.stat-value[data-count]');
+    const statsObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const el = entry.target;
+          const target = parseFloat(el.dataset.count);
+          animateCount(el, target);
+          statsObserver.unobserve(el);
+        }
+      });
+    }, { threshold: 0.5 });
+    statElements.forEach(el => statsObserver.observe(el));
+
+    // ============================================
+    // Scroll Reveal
+    // ============================================
+    const revealElements = $$('.reveal');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -50px' });
+    revealElements.forEach(el => revealObserver.observe(el));
+
+    // ============================================
+    // Header Scroll Effect
+    // ============================================
+    const header = $('#header');
+    let lastScroll = 0;
+    window.addEventListener('scroll', () => {
+      const currentScroll = window.scrollY;
+      if (currentScroll > 20) header.classList.add('scrolled');
+      else header.classList.remove('scrolled');
+      lastScroll = currentScroll;
+    }, { passive: true });
+
+    // ============================================
+    // Hero Workflow Canvas Visualization
+    // ============================================
+    function initHeroWorkflow() {
+      const canvas = $('#workflow-canvas');
+      if (!canvas) return;
+
+      const nodes = [
+        { id: 'source', label: 'AI Sourcing', icon: '🔍', x: 10, y: 30, delay: 0 },
+        { id: 'valuate', label: 'Valuation', icon: '📊', x: 50, y: 15, delay: 800 },
+        { id: 'diligence', label: 'Due Diligence', icon: '🛡️', x: 50, y: 55, delay: 1600 },
+        { id: 'close', label: 'Close & Manage', icon: '🤝', x: 90, y: 35, delay: 2400 }
+      ];
+
+      const edges = [
+        { from: 'source', to: 'valuate' },
+        { from: 'source', to: 'diligence' },
+        { from: 'valuate', to: 'close' },
+        { from: 'diligence', to: 'close' }
+      ];
+
+      // Create nodes
+      nodes.forEach(node => {
+        const el = document.createElement('div');
+        el.className = 'workflow-node';
+        el.dataset.node = node.id;
+        el.style.left = `${node.x}%`;
+        el.style.top = `${node.y}%`;
+        el.style.transform = 'translate(-50%, -50%)';
+        el.innerHTML = `<span class="node-icon">${node.icon}</span>${node.label}<span class="node-status"></span>`;
+        canvas.appendChild(el);
+      });
+
+      // Create edges (SVG lines)
+      const svgNS = 'http://www.w3.org/2000/svg';
+      const svg = document.createElementNS(svgNS, 'svg');
+      svg.style.position = 'absolute';
+      svg.style.inset = '0';
+      svg.style.width = '100%';
+      svg.style.height = '100%';
+      svg.style.pointerEvents = 'none';
+      canvas.appendChild(svg);
+
+      function getNodeCenter(id) {
+        const node = canvas.querySelector(`[data-node="${id}"]`);
+        if (!node) return { x: 0, y: 0 };
+        const rect = node.getBoundingClientRect();
+        const canvasRect = canvas.getBoundingClientRect();
+        return {
+          x: rect.left + rect.width / 2 - canvasRect.left,
+          y: rect.top + rect.height / 2 - canvasRect.top
+        };
+      }
+
+      function drawEdges() {
+        svg.innerHTML = '';
+        edges.forEach((edge, i) => {
+          const from = getNodeCenter(edge.from);
+          const to = getNodeCenter(edge.to);
+          const path = document.createElementNS(svgNS, 'path');
+          const midX = (from.x + to.x) / 2;
+          const midY = (from.y + to.y) / 2;
+          const dx = to.x - from.x;
+          const dy = to.y - from.y;
+          const angle = Math.atan2(dy, dx);
+          const offset = 15;
+          const cp1x = from.x + Math.cos(angle) * offset;
+          const cp1y = from.y + Math.sin(angle) * offset;
+          const cp2x = to.x - Math.cos(angle) * offset;
+          const cp2y = to.y - Math.sin(angle) * offset;
+          path.setAttribute('d', `M${from.x},${from.y} C${cp1x},${cp1y} ${cp2x},${cp2y} ${to.x},${to.y}`);
+          path.setAttribute('stroke', 'var(--border)');
+          path.setAttribute('stroke-width', '2');
+          path.setAttribute('fill', 'none');
+          path.setAttribute('stroke-dasharray', '8 4');
+          path.style.animation = 'flow 2s linear infinite';
+          path.style.animationDelay = `${i * 200}ms`;
+          svg.appendChild(path);
+        });
+      }
+
+      // Animate nodes sequentially
+      let currentStep = 0;
+      function animateSequence() {
+        nodes.forEach((node, i) => {
+          setTimeout(() => {
+            const el = canvas.querySelector(`[data-node="${node.id}"]`);
+            if (el) {
+              el.classList.add('active');
+              setTimeout(() => {
+                el.classList.remove('active');
+                el.classList.add('complete');
+              }, 600);
+            }
+            if (i === nodes.length - 1) {
+              setTimeout(() => {
+                nodes.forEach(n => {
+                  const el = canvas.querySelector(`[data-node="${n.id}"]`);
+                  if (el) el.classList.remove('complete');
+                });
+                currentStep = 0;
+                animateSequence();
+              }, 1500);
+            }
+          }, node.delay);
+        });
+      }
+
+      // Re-draw on resize
+      let resizeTimer;
+      window.addEventListener('resize', () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(drawEdges, 100);
+      });
+
+      // Initial draw and start animation
+      setTimeout(() => {
+        drawEdges();
+        animateSequence();
+      }, 500);
+    }
+
+    // ============================================
+    // Investment Calculator
+    // ============================================
+    function initCalculator() {
+      const form = $('#calculator-form');
+      if (!form) return;
+
+      // Sliders
+      const sliders = [
+        { id: 'down-payment', valueId: 'down-payment-value', suffix: '%' },
+        { id: 'interest-rate', valueId: 'interest-rate-value', suffix: '%', step: 0.125 },
+        { id: 'expenses', valueId: 'expenses-value', suffix: '%' },
+        { id: 'vacancy', valueId: 'vacancy-value', suffix: '%' },
+        { id: 'appreciation', valueId: 'appreciation-value', suffix: '%', step: 0.5 },
+        { id: 'exit-cap', valueId: 'exit-cap-value', suffix: '%', step: 0.25 }
+      ];
+
+      sliders.forEach(s => {
+        const slider = $(`#${s.id}`);
+        const valueEl = $(`#${s.valueId}`);
+        if (slider && valueEl) {
+          slider.addEventListener('input', () => {
+            const val = parseFloat(slider.value);
+            valueEl.textContent = (s.step && s.step < 1) ? val.toFixed(s.step === 0.125 ? 2 : 1) : val + s.suffix;
+            calculate();
+          });
+        }
+      });
+
+      // Loan term toggles
+      $$('.toggle-btn[data-term]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          $$('.toggle-btn[data-term]').forEach(b => {
+            b.classList.remove('active');
+            b.setAttribute('aria-checked', 'false');
+          });
+          btn.classList.add('active');
+          btn.setAttribute('aria-checked', 'true');
+          $('#loan-term').value = btn.dataset.term;
+          calculate();
+        });
+      });
+
+      // Scenario tabs
+      $$('.scenario-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+          $$('.scenario-tab').forEach(t => {
+            t.classList.remove('active');
+            t.setAttribute('aria-selected', 'false');
+          });
+          tab.classList.add('active');
+          tab.setAttribute('aria-selected', 'true');
+          calculate();
+        });
+      });
+
+      // Form inputs
+      form.addEventListener('input', calculate);
+      form.addEventListener('change', calculate);
+
+      // Calculation engine
+      function calculate() {
+        const purchasePrice = parseFloat($('#purchase-price').value) || 0;
+        const downPaymentPct = parseFloat($('#down-payment').value) || 25;
+        const interestRate = parseFloat($('#interest-rate').value) || 6.75;
+        const loanTerm = parseInt($('#loan-term').value) || 30;
+        const monthlyRent = parseFloat($('#monthly-rent').value) || 0;
+        const expensesPct = parseFloat($('#expenses').value) || 35;
+        const vacancyPct = parseFloat($('#vacancy').value) || 5;
+        const appreciation = parseFloat($('#appreciation').value) || 3.5;
+        const exitCap = parseFloat($('#exit-cap').value) || 5.5;
+
+        const activeScenario = $('.scenario-tab.active')?.dataset.scenario || 'base';
+        const scenarioMultipliers = {
+          conservative: { rent: 0.9, expenses: 1.15, vacancy: 1.5, appreciation: 0.7, exitCap: 1.15 },
+          base: { rent: 1.0, expenses: 1.0, vacancy: 1.0, appreciation: 1.0, exitCap: 1.0 },
+          optimistic: { rent: 1.1, expenses: 0.9, vacancy: 0.7, appreciation: 1.3, exitCap: 0.9 }
+        };
+        const mult = scenarioMultipliers[activeScenario];
+
+        // Adjusted values for scenario
+        const adjRent = monthlyRent * mult.rent;
+        const adjExpensesPct = expensesPct * mult.expenses;
+        const adjVacancyPct = vacancyPct * mult.vacancy;
+        const adjAppreciation = appreciation * mult.appreciation;
+        const adjExitCap = exitCap * mult.exitCap;
+
+        // Calculations
+        const downPayment = purchasePrice * (downPaymentPct / 100);
+        const loanAmount = purchasePrice - downPayment;
+        const monthlyRate = interestRate / 100 / 12;
+        const numPayments = loanTerm * 12;
+        const monthlyMortgage = loanAmount * (monthlyRate * Math.pow(1 + monthlyRate, numPayments)) / (Math.pow(1 + monthlyRate, numPayments) - 1) || 0;
+
+        const annualRent = adjRent * 12;
+        const vacancyLoss = annualRent * (adjVacancyPct / 100);
+        const effectiveGrossIncome = annualRent - vacancyLoss;
+        const operatingExpenses = effectiveGrossIncome * (adjExpensesPct / 100);
+        const noi = effectiveGrossIncome - operatingExpenses;
+        const annualDebtService = monthlyMortgage * 12;
+        const annualCashFlow = noi - annualDebtService;
+        const totalCashInvested = downPayment + (purchasePrice * 0.03); // closing costs ~3%
+        const cocReturn = (annualCashFlow / totalCashInvested) * 100;
+
+        // Cap rate
+        const capRate = (noi / purchasePrice) * 100;
+
+        // DSCR
+        const dscr = annualDebtService > 0 ? noi / annualDebtService : 0;
+
+        // GRM
+        const grm = annualRent > 0 ? purchasePrice / annualRent : 0;
+
+        // 5-year projections
+        let propertyValue = purchasePrice;
+        let loanBalance = loanAmount;
+        let cumulativeCashFlow = 0;
+        for (let year = 1; year <= 5; year++) {
+          propertyValue *= (1 + adjAppreciation / 100);
+          // Amortize loan
+          for (let m = 0; m < 12; m++) {
+            const interestPayment = loanBalance * monthlyRate;
+            const principalPayment = monthlyMortgage - interestPayment;
+            loanBalance = Math.max(0, loanBalance - principalPayment);
+          }
+          // Rent growth
+          const yearRent = adjRent * Math.pow(1 + adjAppreciation / 100, year - 1) * 12;
+          const yearVacancy = yearRent * (adjVacancyPct / 100);
+          const yearEGI = yearRent - yearVacancy;
+          const yearExpenses = yearEGI * (adjExpensesPct / 100);
+          const yearNOI = yearEGI - yearExpenses;
+          const yearCashFlow = yearNOI - annualDebtService;
+          cumulativeCashFlow += yearCashFlow;
+        }
+
+        const exitPrice = propertyValue;
+        const exitNOI = noi * Math.pow(1 + adjAppreciation / 100, 5);
+        const exitValue = adjExitCap > 0 ? exitNOI / (adjExitCap / 100) : exitPrice;
+        const equityAtExit = exitValue - loanBalance;
+        const totalProfit = equityAtExit - totalCashInvested + cumulativeCashFlow;
+
+        // IRR approximation (simplified)
+        const irr = totalCashInvested > 0 ? Math.pow(equityAtExit / totalCashInvested, 1/5) - 1 : 0;
+
+        // Update primary results
+        $('#coc-return').textContent = formatPercent(cocReturn);
+        $('#annual-cf').textContent = formatCurrency(annualCashFlow);
+        $('#total-invested').textContent = formatCurrency(totalCashInvested);
+        $('#monthly-mortgage').textContent = formatCurrency(monthlyMortgage);
+        $('#noi').textContent = formatCurrency(noi);
+        $('#roi-fill').style.width = `${Math.min(Math.max(cocReturn * 2, 0), 100)}%`;
+
+        // Update secondary results
+        $('#irr-value').textContent = formatPercent(irr * 100);
+        $('#equity-exit').textContent = formatCurrency(equityAtExit);
+        $('#total-profit').textContent = formatCurrency(totalProfit);
+        $('#exit-price').textContent = formatCurrency(exitValue);
+        $('#loan-balance').textContent = formatCurrency(loanBalance);
+
+        // Update third card
+        $('#cap-rate').textContent = formatPercent(capRate);
+        $('#dscr').textContent = formatNumber(dscr) + 'x';
+        $('#grm').textContent = formatNumber(grm) + 'x';
+        $('#price-unit').textContent = formatCurrency(purchasePrice); // assuming 1 unit
+
+        // Update scenario comparison (calculate all three)
+        Object.keys(scenarioMultipliers).forEach(scenario => {
+          const m = scenarioMultipliers[scenario];
+          const scRent = monthlyRent * m.rent;
+          const scExpenses = expensesPct * m.expenses;
+          const scVacancy = vacancyPct * m.vacancy;
+          const scAppreciation = appreciation * m.appreciation;
+          const scExitCap = exitCap * m.exitCap;
+
+          const scAnnualRent = scRent * 12;
+          const scVacancyLoss = scAnnualRent * (scVacancy / 100);
+          const scEGI = scAnnualRent - scVacancyLoss;
+          const scOpEx = scEGI * (scExpenses / 100);
+          const scNOI = scEGI - scOpEx;
+          const scAnnualCF = scNOI - annualDebtService;
+          const scCoC = (scAnnualCF / totalCashInvested) * 100;
+
+          let scValue = purchasePrice;
+          let scBalance = loanAmount;
+          let scCumCF = 0;
+          for (let y = 1; y <= 5; y++) {
+            scValue *= (1 + scAppreciation / 100);
+            for (let mm = 0; mm < 12; mm++) {
+              const intPay = scBalance * monthlyRate;
+              const prinPay = monthlyMortgage - intPay;
+              scBalance = Math.max(0, scBalance - prinPay);
+            }
+            const yrRent = scRent * Math.pow(1 + scAppreciation / 100, y - 1) * 12;
+            const yrVac = yrRent * (scVacancy / 100);
+            const yrEGI = yrRent - yrVac;
+            const yrEx = yrEGI * (scExpenses / 100);
+            const yrNOI = yrEGI - yrEx;
+            scCumCF += yrNOI - annualDebtService;
+          }
+          const scExitNOI = scNOI * Math.pow(1 + scAppreciation / 100, 5);
+          const scExitVal = scExitCap > 0 ? scExitNOI / (scExitCap / 100) : scValue;
+          const scEquity = scExitVal - scBalance;
+          const scProfit = scEquity - totalCashInvested + scCumCF;
+          const scIRR = totalCashInvested > 0 ? Math.pow(scEquity / totalCashInvested, 1/5) - 1 : 0;
+
+          $(`#sc-coc-${scenario}`).textContent = formatPercent(scCoC);
+          $(`#sc-irr-${scenario}`).textContent = formatPercent(scIRR * 100);
+          $(`#sc-profit-${scenario}`).textContent = formatCurrency(scProfit);
+          $(`#sc-equity-${scenario}`).textContent = formatCurrency(scEquity);
+        });
+      }
+
+      // Initial calculation
+      calculate();
+    }
+
+    // ============================================
+    // AI Workflow Demo
+    // ============================================
+    function initWorkflowDemo() {
+      const stepCards = $$('.step-card[data-step]');
+      const runBtn = $('#run-workflow');
+      const resetBtn = $('#reset-workflow');
+      const logContainer = $('#demo-log');
+
+      const stepData = {
+        1: {
+          name: 'AI Sourcing',
+          logs: [
+            { type: 'SCAN', msg: 'Initiating multi-source property scan...', delay: 300 },
+            { type: 'MLS', msg: 'Querying 847 active MLS listings in target metros', delay: 500 },
+            { type: 'OFF-MKT', msg: 'Cross-referencing tax delinquency records (12,341 parcels)', delay: 600 },
+            { type: 'SIGNAL', msg: 'Detected 23 probate filings + 8 divorce proceedings', delay: 400 },
+            { type: 'CORP', msg: 'Found 15 LLC-owned SFRs with >5yr hold period', delay: 400 },
+            { type: 'SCORE', msg: 'Ranking by motivation score: 147 properties > 0.72 threshold', delay: 500 },
+            { type: 'FILTER', msg: 'Applying buy-box filters: cap rate >5%, price <$600K', delay: 300 },
+            { type: 'SUCCESS', msg: '✓ 12 high-conviction opportunities identified', delay: 200, success: true }
+          ]
+        },
+        2: {
+          name: 'Valuation',
+          logs: [
+            { type: 'ENSEMBLE', msg: 'Loading ensemble model (XGBoost + Neural Net + Comp-based)', delay: 300 },
+            { type: 'COMPS', msg: 'Retrieved 312 recent sales within 1-mile radius', delay: 500 },
+            { type: 'RENT', msg: 'Analyzing 1,047 rental listings for rent comps', delay: 400 },
+            { type: 'PERMITS', msg: 'Ingesting 5-year permit history for renovation cost modeling', delay: 400 },
+            { type: 'SATELLITE', msg: 'Processing satellite imagery for roof/condition scoring', delay: 600 },
+            { type: 'DEMO', msg: 'Incorporating census tract demographics & employment trends', delay: 400 },
+            { type: 'ARV', msg: 'ARV: $587,000 ± $23,400 (95% CI) | Rent: $3,150 ± $180', delay: 500 },
+            { type: 'RENO', msg: 'Renovation ROI model: Kitchen $42K→$68K | Bath $18K→$31K', delay: 400 },
+            { type: 'SUCCESS', msg: '✓ Valuation complete. Confidence: 91% | Cap Rate: 6.2%', delay: 200, success: true }
+          ]
+        },
+        3: {
+          name: 'Due Diligence',
+          logs: [
+            { type: 'TITLE', msg: 'Ordering title commitment from 3 underwriters...', delay: 300 },
+            { type: 'LIENS', msg: 'Scanning county records: 0 tax liens, 0 mechanic\'s liens', delay: 500 },
+            { type: 'PERMITS', msg: 'Verifying permit closure: 3 open permits found (electrical, HVAC)', delay: 600 },
+            { type: 'ENV', msg: 'Environmental database check: No CERCLA/RCRA sites within 0.5mi', delay: 500 },
+            { type: 'FLOOD', msg: 'FEMA flood zone: Zone X (minimal risk) | No flood insurance req.', delay: 400 },
+            { type: 'HOA', msg: 'HOA docs retrieved: $285/mo | No pending litigation | Reserves 82% funded', delay: 500 },
+            { type: 'ZONING', msg: 'Zoning: R-2 (duplex permitted) | ADU ordinance active since 2023', delay: 400 },
+            { type: 'RISK', msg: 'Composite risk score: 0.18/1.0 (Low) | Flags: 2 minor permit issues', delay: 500 },
+            { type: 'SUCCESS', msg: '✓ Due diligence clear. Risk score: LOW | Ready for PSA', delay: 200, success: true }
+          ]
+        },
+        4: {
+          name: 'Close & Manage',
+          logs: [
+            { type: 'PSA', msg: 'Generating Purchase & Sale Agreement from template...', delay: 300 },
+            { type: 'DISC', msg: 'Auto-populating seller disclosures (lead, mold, roof, septic)', delay: 400 },
+            { type: 'ESTOP', msg: 'Requesting tenant estoppel certificates (3 units occupied)', delay: 500 },
+            { type: 'LENDER', msg: 'Submitting loan package to lender | 21-day close timeline', delay: 400 },
+            { type: 'ESIGN', msg: 'Deal room created | 4 parties invited | E-sign workflow initiated', delay: 500 },
+            { type: 'CLOSE', msg: '🎉 CLOSING COMPLETE | Wire confirmed | Keys transferred', delay: 600 },
+            { type: 'POST', msg: 'Post-close: Property mgmt onboarded | Tax protest filed | 1031 tracker active', delay: 500 },
+            { type: 'SUCCESS', msg: '✓ Deal closed in 34 days | Net IRR projected 24.7%', delay: 200, success: true }
+          ]
+        }
+      };
+
+      let isRunning = false;
+      let currentStep = 0;
+
+      function addLogEntry(time, type, message, success = false, warning = false) {
+        const entry = document.createElement('div');
+        entry.className = 'log-entry';
+        entry.innerHTML = `
+          <span class="log-time">[${time}]</span>
+          <span class="log-type">${type}</span>
+          <span class="log-message${success ? ' success' : ''}${warning ? ' warning' : ''}">${message}</span>
+        `;
+        logContainer.appendChild(entry);
+        logContainer.scrollTop = logContainer.scrollHeight;
+        return entry;
+      }
+
+      function getTimestamp() {
+        const now = new Date();
+        return now.toLocaleTimeString('en-US', { hour12: false, hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      }
+
+      async function runStep(stepNum) {
+        const step = stepData[stepNum];
+        if (!step) return;
+
+        const card = $(`.step-card[data-step="${stepNum}"]`);
+        if (card) {
+          stepCards.forEach(c => c.classList.remove('active'));
+          card.classList.add('active');
+        }
+
+        for (const log of step.logs) {
+          if (!isRunning) return false;
+          await new Promise(r => setTimeout(r, log.delay));
+          if (!isRunning) return false;
+          addLogEntry(getTimestamp(), log.type, log.msg, log.success, log.warning);
+        }
+
+        if (card) {
+          card.classList.remove('active');
+          card.classList.add('complete');
+        }
+        return true;
+      }
+
+      async function runFullWorkflow() {
+        if (isRunning) return;
+        isRunning = true;
+        currentStep = 0;
+
+        // Reset UI
+        stepCards.forEach(c => c.classList.remove('active', 'complete'));
+        logContainer.innerHTML = '';
+        runBtn.disabled = true;
+        runBtn.textContent = 'Running...';
+        resetBtn.disabled = false;
+
+        addLogEntry(getTimestamp(), 'SYSTEM', 'Starting full AI workflow simulation...');
+
+        for (let step = 1; step <= 4; step++) {
+          currentStep = step;
+          const completed = await runStep(step);
+          if (!completed) break;
+          await new Promise(r => setTimeout(r, 400));
+        }
+
+        if (isRunning) {
+          addLogEntry(getTimestamp(), 'SYSTEM', '🎉 Full workflow simulation complete! All stages passed.', true);
+        }
+
+        isRunning = false;
+        runBtn.disabled = false;
+        runBtn.textContent = 'Run Full Workflow Demo';
+      }
+
+      function resetWorkflow() {
+        isRunning = false;
+        currentStep = 0;
+        stepCards.forEach(c => c.classList.remove('active', 'complete'));
+        logContainer.innerHTML = '<div class="log-entry"><span class="log-time">[Ready]</span><span class="log-type">SYSTEM</span><span class="log-message">Click a step or "Run Full Workflow Demo" to begin simulation</span></div>';
+        runBtn.disabled = false;
+        runBtn.textContent = 'Run Full Workflow Demo';
+        resetBtn.disabled = true;
+      }
+
+      // Event listeners
+      stepCards.forEach(card => {
+        card.addEventListener('click', () => {
+          if (isRunning) return;
+          const step = parseInt(card.dataset.step);
+          runStep(step);
+        });
+        card.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            card.click();
+          }
+        });
+      });
+
+      runBtn.addEventListener('click', runFullWorkflow);
+      resetBtn.addEventListener('click', resetWorkflow);
+    }
+
+    // ============================================
+    // Mobile Menu (Basic)
+    // ============================================
+    function initMobileMenu() {
+      const menuBtn = $('.mobile-menu-btn');
+      const navLinks = $('.nav-links');
+      if (!menuBtn || !navLinks) return;
+
+      menuBtn.addEventListener('click', () => {
+        const isOpen = navLinks.classList.toggle('open');
+        menuBtn.setAttribute('aria-expanded', isOpen);
+        if (isOpen) {
+          navLinks.style.cssText = `
+            position: absolute; top: 100%; left: 0; right: 0;
+            background: var(--bg-elevated); border-bottom: 1px solid var(--border);
+            flex-direction: column; padding: 16px; gap: 8px;
+            box-shadow: var(--shadow-lg);
+          `;
+        } else {
+          navLinks.style.cssText = '';
+        }
+      });
+    }
+
+    // ============================================
+    // Smooth Scroll for Anchor Links
+    // ============================================
+    $$('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        const targetId = this.getAttribute('href');
+        if (targetId === '#') return;
+        const target = $(targetId);
+        if (target) {
+          e.preventDefault();
+          const headerHeight = header.offsetHeight;
+          const targetPos = target.getBoundingClientRect().top + window.scrollY - headerHeight;
+          window.scrollTo({ top: targetPos, behavior: 'smooth' });
+        }
+      });
+    });
+
+    // ============================================
+    // Demo Trigger Button
+    // ============================================
+    $('#demo-trigger')?.addEventListener('click', () => {
+      const workflowSection = $('#workflow');
+      if (workflowSection) {
+        const headerHeight = header.offsetHeight;
+        const targetPos = workflowSection.getBoundingClientRect().top + window.scrollY - headerHeight;
+        window.scrollTo({ top: targetPos, behavior: 'smooth' });
+        // Trigger workflow after scroll
+        setTimeout(() => {
+          const runBtn = $('#run-workflow');
+          if (runBtn) runBtn.click();
+        }, 800);
+      }
+    });
+
+    // ============================================
+    // Initialize All
+    // ============================================
+    document.addEventListener('DOMContentLoaded', () => {
+      initHeroWorkflow();
+      initCalculator();
+      initWorkflowDemo();
+      initMobileMenu();
+    });
+  </script>
+</body>
+</html>
