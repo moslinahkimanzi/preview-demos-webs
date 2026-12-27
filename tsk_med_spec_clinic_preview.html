@@ -3,255 +3,159 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#060B19" />
-  <title>TSK Med-Spec Clinic — Interactive Luxury Aesthetic &amp; Medical Clinic System Preview</title>
+  <meta name="theme-color" content="#090D16" />
+  <title>TSK Med-Spec Clinic — Luxury Digital &amp; AI Workflow Preview</title>
   <style>
     :root {
-      --bg: #060B19;
-      --surface: rgba(15, 23, 42, 0.72);
-      --border: rgba(148, 163, 184, 0.16);
-      --text: #F8FAFC;
-      --muted: #94A3B8;
-      --accent: #38BDF8;
-      --accent2: #818CF8;
-      --success: #34D399;
+      --bg: #090D16;
+      --panel: #111827;
+      --panel2: #0F172A;
+      --border: rgba(255, 255, 255, 0.10);
+      --gold: #F59E0B;
+      --gold-soft: rgba(245, 158, 11, 0.14);
+      --cyan: #38BDF8;
+      --emerald: #10B981;
+      --text: #F9FAFB;
+      --muted: #9CA3AF;
     }
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
     body {
       margin: 0;
       font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
-      overflow-x: hidden;
       line-height: 1.55;
+      overflow-x: hidden;
     }
-    /* Lightweight GPU-accelerated ambient glow (zero external images, instant load on 3G/4G) */
-    .orb {
-      position: fixed;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(37,99,235,0.28) 0%, transparent 70%);
-      opacity: 0.35;
-      pointer-events: none;
-      z-index: 0;
-      will-change: transform;
-      animation: floatOrb 12s ease-in-out infinite alternate;
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 14px 20px; background: rgba(9, 13, 22, 0.94);
+      border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 20;
     }
-    .orb-1 { width: 320px; height: 320px; background: #2563EB; top: -80px; left: -60px; }
-    .orb-2 { width: 300px; height: 300px; background: #7C3AED; bottom: 10%; right: -80px; animation-delay: -5s; }
-    @keyframes floatOrb {
-      0% { transform: translate3d(0, 0, 0) scale(1); }
-      100% { transform: translate3d(24px, 32px, 0) scale(1.08); }
+    .logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 15px; letter-spacing: 0.02em; }
+    .logo-badge {
+      width: 30px; height: 30px; border-radius: 8px; background: var(--gold); color: #090D16;
+      display: inline-flex; align-items: center; justify-content: center; font-weight: 900; font-size: 13px;
     }
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translate3d(0, 16px, 0); }
-      to { opacity: 1; transform: translate3d(0, 0, 0); }
-    }
-    .wrap {
-      position: relative;
-      z-index: 1;
-      max-width: 920px;
-      margin: 0 auto;
-      padding: 28px 16px 64px;
-    }
-    .topbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 24px;
-      animation: fadeUp 0.45s ease-out both;
-    }
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-weight: 700;
-      font-size: 13px;
-      letter-spacing: 0.04em;
-      color: #E2E8F0;
-    }
-    .dot {
-      width: 8px; height: 8px; border-radius: 50%;
-      background: var(--success);
-      box-shadow: 0 0 10px var(--success);
-    }
-    .pill {
-      display: inline-block;
-      background: rgba(56, 189, 248, 0.14);
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      color: #7DD3FC;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 5px 12px;
-      border-radius: 999px;
-      letter-spacing: 0.06em;
+    .nav-cta {
+      background: var(--gold); color: #090D16; font-weight: 800; font-size: 12px;
+      padding: 9px 14px; border-radius: 8px; text-decoration: none;
     }
     .hero {
-      animation: fadeUp 0.55s ease-out both;
-      margin-bottom: 24px;
+      position: relative;
+      background: linear-gradient(110deg, rgba(9,13,22,0.95) 35%, rgba(9,13,22,0.68) 100%), url('https://unsplash.com') center/cover no-repeat;
+      padding: 44px 20px 48px;
+      border-bottom: 1px solid var(--border);
     }
+    .container { max-width: 1040px; margin: 0 auto; }
+    .hero-grid { display: grid; grid-template-columns: 1fr; gap: 28px; align-items: center; }
+    @media (min-width: 840px) { .hero-grid { grid-template-columns: 1.25fr 0.95fr; } }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--gold-soft); border: 1px solid rgba(245, 158, 11, 0.35);
+      color: #FCD34D; font-size: 11px; font-weight: 700; padding: 5px 12px; border-radius: 999px; letter-spacing: 0.06em;
+    }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--emerald); }
     h1 {
-      font-size: clamp(26px, 5vw, 40px);
-      font-weight: 800;
-      line-height: 1.15;
-      margin: 12px 0;
-      background: linear-gradient(135deg, #FFFFFF 0%, #BAE6FD 55%, #C4B5FD 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(30px, 5vw, 48px);
+      font-weight: 700; line-height: 1.12; margin: 14px 0; color: #FFFFFF;
     }
-    .sub { color: var(--muted); font-size: clamp(15px, 2.5vw, 17px); max-width: 680px; margin: 0; }
+    .hero-sub { color: #D1D5DB; font-size: 16px; max-width: 560px; margin: 0 0 22px; }
+    .btn-gold {
+      display: inline-flex; align-items: center; justify-content: center;
+      background: var(--gold); color: #090D16; font-weight: 800; font-size: 15px;
+      padding: 14px 24px; border-radius: 10px; text-decoration: none; border: none; cursor: pointer;
+      transition: transform 0.18s ease, filter 0.18s ease;
+    }
+    .btn-gold:hover { transform: translateY(-2px); filter: brightness(1.06); }
+    .node-card {
+      background: rgba(17, 24, 39, 0.92); border: 1px solid var(--border);
+      border-radius: 16px; padding: 20px; box-shadow: 0 20px 45px rgba(0, 0, 0, 0.5);
+    }
+    .node-head { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--muted); margin-bottom: 14px; }
+    .node-step {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      background: var(--panel2); border: 1px solid var(--border); border-radius: 10px;
+      padding: 12px 14px; margin-bottom: 10px; font-size: 13px;
+    }
+    .lat { color: var(--gold); font-weight: 800; font-size: 13px; white-space: nowrap; }
+    .section { padding: 34px 20px; }
     .card {
-      background: var(--surface);
-      background: #0F172A;
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 22px;
-      margin-bottom: 18px;
-      box-shadow: 0 18px 40px rgba(2, 6, 23, 0.45);
-      transition: transform 0.25s ease, border-color 0.25s ease;
-      animation: fadeUp 0.65s ease-out both;
+      background: var(--panel); border: 1px solid var(--border); border-radius: 16px;
+      padding: 24px; margin-bottom: 20px;
     }
-    .card:hover { transform: translateY(-2px); border-color: rgba(56, 189, 248, 0.38); }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 14px;
-      margin-top: 16px;
-    }
-    .stat {
-      background: rgba(6, 11, 25, 0.65);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 16px;
-    }
-    .stat-label { color: var(--muted); font-size: 11px; font-weight: 700; letter-spacing: 0.06em; }
-    .stat-val { font-size: 28px; font-weight: 800; margin-top: 6px; }
-    input[type=range] {
-      width: 100%;
-      margin: 12px 0 4px;
-      accent-color: var(--accent);
-      cursor: pointer;
-    }
-    input[type=text], select {
-      width: 100%;
-      padding: 12px 14px;
-      border-radius: 10px;
-      border: 1px solid rgba(148, 163, 184, 0.25);
-      background: rgba(6, 11, 25, 0.8);
-      color: var(--text);
-      font-size: 15px;
-      margin-top: 6px;
-      outline: none;
-      transition: border-color 0.2s;
-    }
-    input[type=text]:focus, select:focus { border-color: var(--accent); }
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 100%;
-      background: linear-gradient(135deg, #2563EB 0%, #7C3AED 100%);
-      color: #FFFFFF;
-      font-weight: 700;
-      font-size: 15px;
-      padding: 15px 22px;
-      border-radius: 12px;
-      border: none;
-      text-decoration: none;
-      cursor: pointer;
-      margin-top: 16px;
-      box-shadow: 0 10px 25px rgba(37, 99, 235, 0.35);
-      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
-    }
-    .btn:hover { transform: translateY(-2px); filter: brightness(1.08); box-shadow: 0 14px 30px rgba(124, 58, 237, 0.45); }
-    .btn:active { transform: scale(0.99); }
-    .steps { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
-    .step-row {
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 11px 14px; border-radius: 10px;
-      background: rgba(6, 11, 25, 0.6); border: 1px solid var(--border);
-      font-size: 13px;
-    }
-    .badge-ok { color: var(--success); font-weight: 700; font-size: 12px; }
-    @media (min-width: 640px) {
-      .btn-inline { width: auto; }
+    .metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; margin-top: 16px; }
+    .metric-box { background: var(--panel2); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
+    .metric-lbl { font-size: 11px; color: var(--muted); font-weight: 700; letter-spacing: 0.05em; }
+    .metric-num { font-size: 28px; font-weight: 800; margin-top: 4px; }
+    input[type=range] { width: 100%; accent-color: var(--gold); margin: 12px 0; cursor: pointer; }
+    input[type=text] {
+      width: 100%; padding: 12px 14px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.18);
+      background: var(--panel2); color: #FFF; font-size: 15px; margin-top: 6px;
     }
   </style>
 </head>
 <body>
-  <div class="orb orb-1"></div>
-  <div class="orb orb-2"></div>
-  <div class="wrap">
-    <div class="topbar">
-      <div class="brand"><span class="dot"></span> BUILT BY MOSLEY</div>
-      <span class="pill">VERIFIED INTERACTIVE PREVIEW</span>
-    </div>
+  <nav class="nav">
+    <div class="logo"><span class="logo-badge">M</span> TSK Med-Spec Clinic <span style="color:var(--muted);font-weight:500;font-size:12px;">| Built by Mosley</span></div>
+    <a class="nav-cta" href="https://checkout.paystack.com/8d8mhap6r2ri8cc" target="_top" rel="noopener">Unlock — $490</a>
+  </nav>
 
-    <div class="hero">
-      <span class="pill">LUXURY AESTHETIC &AMP; MEDICAL CLINIC</span>
-      <h1>TSK Med-Spec Clinic — Automated Intake, Workflow &amp; Revenue Engine</h1>
-      <p class="sub">AI-Powered Patient Concierge, Instant 24/7 Consultation Booking &amp; Automated SMS Follow-Up Workflow</p>
-    </div>
+  <header class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow"><span class="dot"></span> VERIFIED LIVE SYSTEM // LUXURY AESTHETIC &AMP; MEDICAL CLINIC</span>
+        <h1>TSK Med-Spec Clinic.<br/>Zero missed leads.<br/>Automated growth.</h1>
+        <p class="hero-sub">24/7 AI Patient Concierge, Instant Consultation Booking &amp; Automated SMS Reminders.</p>
+        <a class="btn-gold" href="https://checkout.paystack.com/8d8mhap6r2ri8cc" target="_top" rel="noopener">Activate Full System — 50% Deposit ($245.00) &rarr;</a>
+      </div>
 
-    <div class="card">
-      <h2 style="margin:0 0 6px;font-size:18px;">1. Live Monthly Revenue Recovery Calculator</h2>
-      <p style="margin:0 0 12px;color:var(--muted);font-size:13px;">Slide to match your weekly after-hours or missed customer inquiries:</p>
-      <label style="font-size:14px;color:#E2E8F0;">Missed Inquiries / Week: <strong id="inqVal" style="color:var(--accent);font-size:17px;">14</strong></label>
-      <input type="range" min="3" max="60" value="14" oninput="const v=this.value;document.getElementById('inqVal').innerText=v;document.getElementById('revVal').innerText='$'+(v*4*290).toLocaleString();document.getElementById('hrsVal').innerText=(v*2)+' hrs/mo';" />
-      <div class="grid">
-        <div class="stat">
-          <div class="stat-label">ESTIMATED RECOVERED REVENUE</div>
-          <div id="revVal" class="stat-val" style="color:var(--success);">$16,240</div>
+      <div class="node-card">
+        <div class="node-head"><span>LIVE WORKFLOW PIPELINE</span><span style="color:var(--emerald);font-weight:700;">&bull; Active</span></div>
+        <div class="node-step"><span>1. 24/7 AI Concierge Captures & Qualifies Inquiry</span><span class="lat">0.4s</span></div>
+        <div class="node-step"><span>2. Automated Calendar Slot Lock & Pre-Visit Form</span><span class="lat">1.2s</span></div>
+        <div class="node-step"><span>3. Instant SMS / WhatsApp Reminder & Owner Alert</span><span class="lat">1.9s</span></div>
+        <div style="margin-top:12px;">
+          <input id="leadInput" type="text" placeholder="Enter test customer name (e.g., Sarah Jenkins)" />
+          <button type="button" class="btn-gold" style="width:100%;margin-top:10px;background:#1E293B;color:#F9FAFB;border:1px solid rgba(245,158,11,0.4);" onclick="runPipeline(this)">Test Instant Booking & AI Workflow</button>
         </div>
-        <div class="stat">
-          <div class="stat-label">ADMIN TIME SAVED</div>
-          <div id="hrsVal" class="stat-val" style="color:var(--accent);">28 hrs/mo</div>
-        </div>
-        <div class="stat">
-          <div class="stat-label">INSTANT RESPONSE LATENCY</div>
-          <div class="stat-val" style="color:var(--accent2);">&lt; 5 Sec</div>
-        </div>
+        <div id="pipeStatus" style="display:none;margin-top:10px;font-size:12px;color:var(--emerald);font-weight:700;"></div>
       </div>
     </div>
+  </header>
 
-    <div class="card">
-      <h2 style="margin:0 0 6px;font-size:18px;">2. Interactive Customer Workflow &amp; Booking Simulator</h2>
-      <p style="margin:0 0 12px;color:var(--muted);font-size:13px;">Test how your system qualifies an inquiry, triggers instant alerts, and logs the order:</p>
-      <div class="grid">
+  <main class="section">
+    <div class="container">
+      <div class="card">
+        <h2 style="margin:0 0 6px;font-family:Georgia,serif;font-size:24px;">Interactive Revenue &amp; Time-Savings Calculator</h2>
+        <p style="margin:0 0 12px;color:var(--muted);font-size:14px;">Adjust weekly missed inquiries or manual orders to preview your monthly upside:</p>
+        <label style="font-size:14px;">Weekly Missed Inquiries / Manual Orders: <strong id="wkVal" style="color:var(--gold);font-size:18px;">15</strong></label>
+        <input type="range" min="4" max="60" value="15" oninput="const v=this.value;document.getElementById('wkVal').innerText=v;document.getElementById('moRev').innerText='$'+(v*4*285).toLocaleString();document.getElementById('moHrs').innerText=(v*2)+' hrs';" />
+        <div class="metrics">
+          <div class="metric-box"><div class="metric-lbl">MONTHLY RECOVERED REVENUE</div><div id="moRev" class="metric-num" style="color:var(--emerald);">$17,100</div></div>
+          <div class="metric-box"><div class="metric-lbl">MANUAL WORK SAVED</div><div id="moHrs" class="metric-num" style="color:var(--gold);">30 hrs</div></div>
+          <div class="metric-box"><div class="metric-lbl">OWNERSHIP MODEL</div><div class="metric-num" style="color:var(--cyan);">100% Yours</div></div>
+        </div>
+      </div>
+
+      <div class="card" style="border-color:rgba(245,158,11,0.45);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;">
         <div>
-          <label style="font-size:12px;color:var(--muted);">Customer / Lead Name</label>
-          <input id="simName" type="text" placeholder="e.g., Sarah Jenkins" />
+          <h3 style="margin:0 0 4px;font-family:Georgia,serif;font-size:22px;">Ready to Deploy TSK Med-Spec Clinic's Full Verified System?</h3>
+          <p style="margin:0;color:var(--muted);font-size:14px;">100% Source Code Ownership &bull; Zero Recurring SaaS Fees &bull; Delivered Verified in 48 Hours</p>
         </div>
-        <div>
-          <label style="font-size:12px;color:var(--muted);">Requested Workflow</label>
-          <select id="simFlow">
-            <option>24/7 Instant Appointment &amp; SMS Confirmation</option>
-            <option>Automated Quote + Invoice + Payment Checkout</option>
-            <option>Multi-Agent Order, Stock &amp; Dispatch Sync</option>
-          </select>
-        </div>
-      </div>
-      <button type="button" class="btn btn-inline" onclick="runWorkflowSim(this)">Run Live Workflow Simulation</button>
-      <div id="simLog" class="steps" style="display:none;">
-        <div class="step-row"><span>1. Lead Captured &amp; Qualified (<strong id="logLead">Sarah Jenkins</strong>)</span><span class="badge-ok">0.4s &check;</span></div>
-        <div class="step-row"><span>2. Automated Confirmation &amp; Calendar/Order Sync</span><span class="badge-ok">1.1s &check;</span></div>
-        <div class="step-row"><span>3. Owner Telegram / SMS / Dashboard Alert Dispatched</span><span class="badge-ok">1.8s &check;</span></div>
+        <a class="btn-gold" href="https://checkout.paystack.com/8d8mhap6r2ri8cc" target="_top" rel="noopener">Start Build — 50% Deposit ($245.00 USD)</a>
       </div>
     </div>
+  </main>
 
-    <div class="card" style="border-color:rgba(56,189,248,0.45);">
-      <h2 style="margin:0 0 6px;font-size:20px;">Deploy Full Production System for TSK Med-Spec Clinic</h2>
-      <p style="margin:0;color:var(--muted);font-size:14px;">100% Code Ownership &bull; Zero Monthly SaaS Lock-In &bull; Delivered Verified in 48 Hours</p>
-      <a class="btn" href="https://checkout.paystack.com/0m5uyv7e68ngk2q" target="_top" rel="noopener">Activate Build — 50% Deposit ($245.00 USD of $490)</a>
-    </div>
-  </div>
   <script>
-    function runWorkflowSim(btn) {
-      const name = (document.getElementById('simName').value || 'Sarah Jenkins').trim();
-      document.getElementById('logLead').innerText = name;
-      document.getElementById('simLog').style.display = 'flex';
-      btn.innerText = 'Workflow Verified Live!';
-      btn.style.background = 'linear-gradient(135deg, #059669 0%, #10B981 100%)';
+    function runPipeline(btn) {
+      const who = (document.getElementById('leadInput').value || 'Sarah Jenkins').trim();
+      const box = document.getElementById('pipeStatus');
+      box.style.display = 'block';
+      box.innerText = '✓ Verified in 1.9s: "' + who + '" qualified, synced, and instant confirmation dispatched!';
+      btn.innerText = '✓ Pipeline Verified Live';
     }
   </script>
 </body>

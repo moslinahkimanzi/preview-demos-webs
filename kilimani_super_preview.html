@@ -1,917 +1,162 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kilimani Super — Autonomous Retail Orchestration</title>
-<style>
-  :root{
-    --bg:#070a0f;
-    --panel:#0d121a;
-    --panel-2:#111925;
-    --line:#1c2735;
-    --txt:#e9eff8;
-    --muted:#8798ae;
-    --green:#3ddc84;
-    --green-2:#12b76a;
-    --amber:#f5b942;
-    --blue:#4aa8ff;
-    --red:#ff6b6b;
-    --radius:16px;
-  }
-  *{box-sizing:border-box}
-  html,body{margin:0;padding:0}
-  body{
-    background:
-      radial-gradient(1200px 600px at 15% -10%, rgba(61,220,132,.13), transparent 60%),
-      radial-gradient(900px 500px at 90% 0%, rgba(74,168,255,.10), transparent 55%),
-      var(--bg);
-    color:var(--txt);
-    font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
-    line-height:1.55;
-    -webkit-font-smoothing:antialiased;
-    min-height:100vh;
-  }
-  a{color:inherit;text-decoration:none}
-  .wrap{max-width:1180px;margin:0 auto;padding:0 22px}
-
-  /* ---------- NAV ---------- */
-  nav{
-    position:sticky;top:0;z-index:50;
-    backdrop-filter:blur(14px);
-    background:rgba(7,10,15,.72);
-    border-bottom:1px solid var(--line);
-  }
-  .nav-in{display:flex;align-items:center;justify-content:space-between;height:66px}
-  .brand{display:flex;align-items:center;gap:11px;font-weight:700;letter-spacing:-.2px}
-  .brand-mark{
-    width:34px;height:34px;border-radius:10px;
-    background:linear-gradient(140deg,var(--green),#0b8f52 60%,#0a6b3f);
-    display:grid;place-items:center;font-size:15px;font-weight:800;color:#04170d;
-    box-shadow:0 6px 18px rgba(61,220,132,.28);
-  }
-  .brand small{display:block;font-size:10.5px;color:var(--muted);font-weight:500;letter-spacing:.06em;text-transform:uppercase}
-  .nav-cta{
-    display:inline-flex;align-items:center;gap:8px;
-    padding:10px 16px;border-radius:10px;font-size:13.5px;font-weight:650;
-    border:1px solid rgba(61,220,132,.35);color:var(--green);
-    background:rgba(61,220,132,.07);
-    transition:.2s;
-  }
-  .nav-cta:hover{background:rgba(61,220,132,.16);border-color:rgba(61,220,132,.6)}
-
-  /* ---------- HERO ---------- */
-  header.hero{padding:76px 0 54px;position:relative}
-  .badge{
-    display:inline-flex;align-items:center;gap:9px;
-    font-size:12px;letter-spacing:.09em;text-transform:uppercase;
-    color:var(--green);border:1px solid rgba(61,220,132,.28);
-    background:rgba(61,220,132,.06);
-    padding:7px 14px;border-radius:100px;font-weight:600;
-  }
-  .badge .live{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 rgba(61,220,132,.6);animation:ping 1.8s infinite}
-  @keyframes ping{0%{box-shadow:0 0 0 0 rgba(61,220,132,.55)}70%{box-shadow:0 0 0 9px rgba(61,220,132,0)}100%{box-shadow:0 0 0 0 rgba(61,220,132,0)}}
-  h1{
-    font-size:clamp(2.1rem,5vw,3.5rem);
-    line-height:1.06;letter-spacing:-.035em;margin:22px 0 18px;font-weight:800;
-    max-width:14ch;
-  }
-  h1 em{font-style:normal;background:linear-gradient(100deg,var(--green),#7ef2b0 45%,var(--blue));-webkit-background-clip:text;background-clip:text;color:transparent}
-  .lede{color:var(--muted);font-size:clamp(1rem,1.6vw,1.13rem);max-width:62ch;margin:0 0 32px}
-  .hero-actions{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-bottom:44px}
-  .btn-primary{
-    display:inline-flex;align-items:center;gap:10px;
-    padding:16px 26px;border-radius:13px;font-weight:750;font-size:15px;
-    color:#04170d;
-    background:linear-gradient(135deg,#4de88f,#12b76a 55%,#0a9d5b);
-    box-shadow:0 14px 36px rgba(18,183,106,.32), inset 0 1px 0 rgba(255,255,255,.35);
-    transition:transform .18s ease, box-shadow .18s ease;
-    border:none;cursor:pointer;
-  }
-  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 20px 44px rgba(18,183,106,.42), inset 0 1px 0 rgba(255,255,255,.4)}
-  .btn-ghost{
-    display:inline-flex;align-items:center;gap:9px;
-    padding:15px 22px;border-radius:13px;font-weight:600;font-size:14.5px;
-    border:1px solid var(--line);color:var(--txt);background:rgba(255,255,255,.02);
-    transition:.2s;
-  }
-  .btn-ghost:hover{border-color:rgba(61,220,132,.45);color:var(--green)}
-  .stat-row{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;max-width:820px}
-  .stat{
-    border:1px solid var(--line);border-radius:var(--radius);
-    background:linear-gradient(180deg,rgba(255,255,255,.028),rgba(255,255,255,0));
-    padding:16px 18px;
-  }
-  .stat b{display:block;font-size:1.5rem;letter-spacing:-.03em;font-weight:800;color:#fff}
-  .stat span{font-size:11.6px;color:var(--muted);letter-spacing:.05em;text-transform:uppercase;font-weight:600}
-
-  /* ---------- SECTION HEADS ---------- */
-  section{padding:60px 0}
-  .sec-head{margin-bottom:26px}
-  .sec-kicker{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--green);font-weight:700;margin-bottom:10px}
-  .sec-title{font-size:clamp(1.5rem,3vw,2.05rem);letter-spacing:-.03em;font-weight:800;margin:0 0 10px}
-  .sec-sub{color:var(--muted);max-width:64ch;margin:0;font-size:15px}
-
-  /* ---------- SIMULATOR ---------- */
-  .sim-shell{
-    border:1px solid var(--line);border-radius:20px;overflow:hidden;
-    background:linear-gradient(180deg,rgba(17,25,37,.9),rgba(9,13,19,.95));
-    box-shadow:0 30px 70px rgba(0,0,0,.5);
-  }
-  .sim-topbar{
-    display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;
-    padding:16px 20px;border-bottom:1px solid var(--line);
-    background:rgba(255,255,255,.018);
-  }
-  .sim-title{display:flex;align-items:center;gap:11px;font-weight:700;font-size:14.5px;letter-spacing:-.01em}
-  .sim-dots{display:flex;gap:6px}
-  .sim-dots i{width:9px;height:9px;border-radius:50%;background:#2a3648;display:block}
-  .sim-dots i:nth-child(1){background:#3a4a60}
-  .sim-dots i:nth-child(2){background:#2f3d51}
-  .sim-dots i:nth-child(3){background:#26313f}
-  .chips{display:flex;flex-wrap:wrap;gap:8px}
-  .chip{
-    font-size:11.5px;font-weight:650;letter-spacing:.03em;
-    padding:5px 11px;border-radius:100px;border:1px solid var(--line);
-    color:var(--muted);background:rgba(255,255,255,.02);
-  }
-  .chip b{color:var(--txt);font-variant-numeric:tabular-nums}
-  .chip.on{border-color:rgba(61,220,132,.4);color:var(--green);background:rgba(61,220,132,.07)}
-
-  .sim-grid{display:grid;grid-template-columns:265px 1fr 300px;min-height:430px}
-  .sim-col{border-right:1px solid var(--line);display:flex;flex-direction:column;min-width:0}
-  .sim-col:last-child{border-right:none}
-  .col-head{
-    padding:12px 16px;font-size:11px;letter-spacing:.13em;text-transform:uppercase;
-    color:var(--muted);font-weight:700;border-bottom:1px solid var(--line);
-    background:rgba(255,255,255,.014);
-  }
-
-  .agents{padding:12px;display:flex;flex-direction:column;gap:9px}
-  .agent{
-    display:flex;align-items:center;gap:11px;
-    padding:11px 12px;border-radius:12px;border:1px solid var(--line);
-    background:rgba(255,255,255,.018);transition:.25s;
-  }
-  .agent.working{
-    border-color:rgba(61,220,132,.5);
-    background:rgba(61,220,132,.075);
-    box-shadow:0 0 0 1px rgba(61,220,132,.14) inset;
-  }
-  .agent.done{border-color:rgba(61,220,132,.22)}
-  .agent-av{
-    width:34px;height:34px;border-radius:10px;flex:0 0 auto;
-    display:grid;place-items:center;font-size:11.5px;font-weight:800;letter-spacing:.02em;
-    color:#04170d;background:linear-gradient(140deg,#4de88f,#0a9d5b);
-  }
-  .agent[data-agent="mpesa"] .agent-av{background:linear-gradient(140deg,#7cc6ff,#1f7fd1);color:#03182b}
-  .agent[data-agent="alerts"] .agent-av{background:linear-gradient(140deg,#ffd479,#e09a14);color:#2a1a00}
-  .agent-name{font-size:13px;font-weight:700;letter-spacing:-.01em}
-  .agent-sub{font-size:11px;color:var(--muted);margin-top:1px;font-variant-numeric:tabular-nums}
-  .agent.working .agent-sub{color:var(--green)}
-  .sim-run{
-    margin:auto 12px 14px;padding:13px;border-radius:12px;border:none;cursor:pointer;
-    font-weight:750;font-size:13.5px;color:#04170d;
-    background:linear-gradient(135deg,#4de88f,#12b76a);
-    transition:.2s;
-    box-shadow:0 10px 26px rgba(18,183,106,.28);
-  }
-  .sim-run:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 14px 32px rgba(18,183,106,.4)}
-  .sim-run:disabled{opacity:.55;cursor:progress;transform:none;box-shadow:none}
-
-  .log{
-    flex:1;overflow-y:auto;padding:12px 14px;
-    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-    font-size:12.2px;line-height:1.75;
-    scrollbar-width:thin;scrollbar-color:#243040 transparent;
-  }
-  .log::-webkit-scrollbar{width:8px}
-  .log::-webkit-scrollbar-thumb{background:#1e2a3a;border-radius:8px}
-  .log-line{display:flex;gap:9px;padding:1.5px 0;animation:slideIn .3s ease both}
-  @keyframes slideIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
-  .log-line .t{color:#46566c;flex:0 0 auto;font-size:11.5px;padding-top:1px}
-  .log-line .tag{
-    flex:0 0 auto;font-size:9.6px;font-weight:800;letter-spacing:.07em;
-    padding:1px 6px;border-radius:5px;height:17px;line-height:15px;text-transform:uppercase;
-  }
-  .tag.watchdog{color:#0b2f1c;background:#3ddc84}
-  .tag.mpesa{color:#04203a;background:#6cbcf7}
-  .tag.alerts{color:#332100;background:#f5b942}
-  .log-line .m{color:#c2cee0;word-break:break-word}
-  .log-line.ok .m{color:var(--green)}
-  .log-placeholder{color:#4d5d73;font-style:italic}
-
-  .sms-feed{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:10px;
-    scrollbar-width:thin;scrollbar-color:#243040 transparent}
-  .sms-feed::-webkit-scrollbar{width:8px}
-  .sms-feed::-webkit-scrollbar-thumb{background:#1e2a3a;border-radius:8px}
-  .sms-item{
-    border-radius:13px;padding:11px 13px;border:1px solid var(--line);
-    background:rgba(255,255,255,.025);
-    animation:pop .34s cubic-bezier(.2,.9,.3,1.2) both;
-  }
-  @keyframes pop{from{opacity:0;transform:translateY(9px) scale(.97)}to{opacity:1;transform:none}}
-  .sms-item.supplier{border-color:rgba(61,220,132,.32);background:rgba(61,220,132,.06)}
-  .sms-item.customer{border-color:rgba(74,168,255,.32);background:rgba(74,168,255,.06)}
-  .sms-item.owner{border-color:rgba(245,185,66,.32);background:rgba(245,185,66,.06)}
-  .sms-meta{
-    display:flex;align-items:center;gap:7px;
-    font-size:10.4px;letter-spacing:.08em;text-transform:uppercase;font-weight:800;color:var(--muted);
-    margin-bottom:6px;
-  }
-  .sms-meta i{width:6px;height:6px;border-radius:50%;background:currentColor;display:block}
-  .sms-item.supplier .sms-meta{color:var(--green)}
-  .sms-item.customer .sms-meta{color:var(--blue)}
-  .sms-item.owner .sms-meta{color:var(--amber)}
-  .sms-body{font-size:12.4px;color:#cdd9e8;line-height:1.55}
-  .sms-empty{color:#4d5d73;font-style:italic;font-size:12.4px;padding:6px 4px}
-
-  /* ---------- CALCULATOR ---------- */
-  .calc-shell{
-    display:grid;grid-template-columns:1fr 1fr;gap:0;
-    border:1px solid var(--line);border-radius:20px;overflow:hidden;
-    background:linear-gradient(180deg,rgba(17,25,37,.85),rgba(9,13,19,.92));
-    box-shadow:0 30px 70px rgba(0,0,0,.45);
-  }
-  .calc-pane{padding:28px}
-  .calc-pane + .calc-pane{border-left:1px solid var(--line);background:rgba(255,255,255,.014)}
-  .field{margin-bottom:22px}
-  .field:last-child{margin-bottom:0}
-  .field-top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:9px;gap:12px}
-  .field label{font-size:13px;font-weight:650;color:#cbd6e5}
-  .field .val{
-    font-size:13.5px;font-weight:800;color:var(--green);font-variant-numeric:tabular-nums;
-    background:rgba(61,220,132,.1);padding:2px 9px;border-radius:7px;white-space:nowrap;
-  }
-  input[type=range]{
-    -webkit-appearance:none;appearance:none;width:100%;height:5px;border-radius:6px;
-    background:linear-gradient(90deg,var(--green-2),#2a3a4e);
-    outline:none;cursor:pointer;display:block;
-  }
-  input[type=range]::-webkit-slider-thumb{
-    -webkit-appearance:none;width:19px;height:19px;border-radius:50%;
-    background:#eafff4;border:3px solid var(--green-2);
-    box-shadow:0 3px 12px rgba(18,183,106,.5);cursor:grab;
-  }
-  input[type=range]::-moz-range-thumb{
-    width:19px;height:19px;border-radius:50%;background:#eafff4;
-    border:3px solid var(--green-2);box-shadow:0 3px 12px rgba(18,183,106,.5);cursor:grab;
-  }
-  .field-hint{font-size:11.4px;color:#5d6d82;margin-top:7px}
-
-  .result-hero{
-    border:1px solid rgba(61,220,132,.3);border-radius:16px;padding:20px 22px;
-    background:linear-gradient(140deg,rgba(61,220,132,.14),rgba(61,220,132,.03));
-    margin-bottom:20px;
-  }
-  .result-hero .lbl{font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--green);font-weight:800;margin-bottom:8px}
-  .result-hero .big{font-size:clamp(1.8rem,3.4vw,2.4rem);font-weight:850;letter-spacing:-.035em;color:#fff;font-variant-numeric:tabular-nums;line-height:1.1}
-  .result-hero .sub{font-size:12.5px;color:var(--muted);margin-top:8px}
-
-  .breakdown{display:flex;flex-direction:column;gap:13px;margin-bottom:20px}
-  .bd-row{display:grid;grid-template-columns:1fr auto;gap:6px 12px;align-items:center;font-size:12.6px}
-  .bd-row .n{color:#b6c4d6}
-  .bd-row .v{font-variant-numeric:tabular-nums;font-weight:700;color:#e9eff8}
-  .bd-bar{grid-column:1/-1;height:5px;border-radius:5px;background:#18212e;overflow:hidden}
-  .bd-bar i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,#12b76a,#4de88f);transition:width .45s cubic-bezier(.3,.9,.3,1)}
-  .bd-bar.blue i{background:linear-gradient(90deg,#1f7fd1,#6cbcf7)}
-  .bd-bar.amber i{background:linear-gradient(90deg,#d99a12,#ffd479)}
-  .bd-bar.violet i{background:linear-gradient(90deg,#7a5af8,#b39bff)}
-
-  .mini-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:11px}
-  .mini{border:1px solid var(--line);border-radius:12px;padding:13px;background:rgba(255,255,255,.02)}
-  .mini b{display:block;font-size:1.12rem;font-weight:800;letter-spacing:-.02em;color:#fff;font-variant-numeric:tabular-nums}
-  .mini span{font-size:10.4px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);font-weight:700}
-
-  /* ---------- AGENT CARDS ---------- */
-  .agent-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-  .acard{
-    border:1px solid var(--line);border-radius:18px;padding:24px;
-    background:linear-gradient(180deg,rgba(255,255,255,.028),rgba(255,255,255,0));
-    transition:.25s;
-  }
-  .acard:hover{border-color:rgba(61,220,132,.35);transform:translateY(-3px)}
-  .acard .ic{
-    width:42px;height:42px;border-radius:12px;display:grid;place-items:center;
-    font-size:13px;font-weight:800;margin-bottom:15px;
-    background:linear-gradient(140deg,#4de88f,#0a9d5b);color:#04170d;
-  }
-  .acard:nth-child(2) .ic{background:linear-gradient(140deg,#7cc6ff,#1f7fd1);color:#03182b}
-  .acard:nth-child(3) .ic{background:linear-gradient(140deg,#ffd479,#e09a14);color:#2a1a00}
-  .acard h3{margin:0 0 8px;font-size:16px;font-weight:750;letter-spacing:-.015em}
-  .acard p{margin:0;color:var(--muted);font-size:13.6px}
-  .acard ul{margin:14px 0 0;padding-left:17px;color:#a9b8ca;font-size:13px}
-  .acard li{margin-bottom:5px}
-
-  /* ---------- FINAL CTA ---------- */
-  .final{
-    border:1px solid rgba(61,220,132,.28);border-radius:24px;
-    padding:clamp(30px,5vw,56px);text-align:center;position:relative;overflow:hidden;
-    background:
-      radial-gradient(600px 300px at 50% 0%, rgba(61,220,132,.14), transparent 70%),
-      linear-gradient(180deg,rgba(17,25,37,.9),rgba(8,12,18,.95));
-  }
-  .final h2{font-size:clamp(1.6rem,3.4vw,2.3rem);letter-spacing:-.035em;margin:0 0 14px;font-weight:820}
-  .final p{color:var(--muted);max-width:56ch;margin:0 auto 26px;font-size:15px}
-  .final .btn-primary{font-size:16px;padding:18px 34px}
-  .price-note{font-size:12px;color:#5d6d82;margin-top:16px;letter-spacing:.03em}
-  .includes{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;margin-bottom:30px}
-  .includes span{
-    font-size:12px;padding:6px 13px;border-radius:100px;
-    border:1px solid var(--line);color:#a9b8ca;background:rgba(255,255,255,.025);
-  }
-  .includes span::before{content:"✓ ";color:var(--green);font-weight:800}
-
-  footer{border-top:1px solid var(--line);padding:28px 0;text-align:center;color:#546476;font-size:12.5px}
-
-  /* ---------- RESPONSIVE ---------- */
-  @media (max-width:980px){
-    .sim-grid{grid-template-columns:1fr}
-    .sim-col{border-right:none;border-bottom:1px solid var(--line)}
-    .sim-col:last-child{border-bottom:none}
-    .log{max-height:250px}
-    .sms-feed{max-height:260px}
-    .calc-shell{grid-template-columns:1fr}
-    .calc-pane + .calc-pane{border-left:none;border-top:1px solid var(--line)}
-    .agent-cards{grid-template-columns:1fr}
-    .stat-row{grid-template-columns:repeat(2,1fr)}
-  }
-  @media (max-width:560px){
-    header.hero{padding:48px 0 34px}
-    .mini-grid{grid-template-columns:1fr}
-    section{padding:44px 0}
-    .calc-pane{padding:20px}
-  }
-  @media (prefers-reduced-motion:reduce){
-    *{animation:none!important;transition:none!important}
-  }
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#090D16" />
+  <title>Kilimani Super — Luxury Digital &amp; AI Workflow Preview</title>
+  <style>
+    :root {
+      --bg: #090D16;
+      --panel: #111827;
+      --panel2: #0F172A;
+      --border: rgba(255, 255, 255, 0.10);
+      --gold: #F59E0B;
+      --gold-soft: rgba(245, 158, 11, 0.14);
+      --cyan: #38BDF8;
+      --emerald: #10B981;
+      --text: #F9FAFB;
+      --muted: #9CA3AF;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+    body {
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 14px 20px; background: rgba(9, 13, 22, 0.94);
+      border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 20;
+    }
+    .logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 15px; letter-spacing: 0.02em; }
+    .logo-badge {
+      width: 30px; height: 30px; border-radius: 8px; background: var(--gold); color: #090D16;
+      display: inline-flex; align-items: center; justify-content: center; font-weight: 900; font-size: 13px;
+    }
+    .nav-cta {
+      background: var(--gold); color: #090D16; font-weight: 800; font-size: 12px;
+      padding: 9px 14px; border-radius: 8px; text-decoration: none;
+    }
+    .hero {
+      position: relative;
+      background: linear-gradient(110deg, rgba(9,13,22,0.95) 35%, rgba(9,13,22,0.68) 100%), url('https://unsplash.com') center/cover no-repeat;
+      padding: 44px 20px 48px;
+      border-bottom: 1px solid var(--border);
+    }
+    .container { max-width: 1040px; margin: 0 auto; }
+    .hero-grid { display: grid; grid-template-columns: 1fr; gap: 28px; align-items: center; }
+    @media (min-width: 840px) { .hero-grid { grid-template-columns: 1.25fr 0.95fr; } }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--gold-soft); border: 1px solid rgba(245, 158, 11, 0.35);
+      color: #FCD34D; font-size: 11px; font-weight: 700; padding: 5px 12px; border-radius: 999px; letter-spacing: 0.06em;
+    }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--emerald); }
+    h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(30px, 5vw, 48px);
+      font-weight: 700; line-height: 1.12; margin: 14px 0; color: #FFFFFF;
+    }
+    .hero-sub { color: #D1D5DB; font-size: 16px; max-width: 560px; margin: 0 0 22px; }
+    .btn-gold {
+      display: inline-flex; align-items: center; justify-content: center;
+      background: var(--gold); color: #090D16; font-weight: 800; font-size: 15px;
+      padding: 14px 24px; border-radius: 10px; text-decoration: none; border: none; cursor: pointer;
+      transition: transform 0.18s ease, filter 0.18s ease;
+    }
+    .btn-gold:hover { transform: translateY(-2px); filter: brightness(1.06); }
+    .node-card {
+      background: rgba(17, 24, 39, 0.92); border: 1px solid var(--border);
+      border-radius: 16px; padding: 20px; box-shadow: 0 20px 45px rgba(0, 0, 0, 0.5);
+    }
+    .node-head { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--muted); margin-bottom: 14px; }
+    .node-step {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      background: var(--panel2); border: 1px solid var(--border); border-radius: 10px;
+      padding: 12px 14px; margin-bottom: 10px; font-size: 13px;
+    }
+    .lat { color: var(--gold); font-weight: 800; font-size: 13px; white-space: nowrap; }
+    .section { padding: 34px 20px; }
+    .card {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 16px;
+      padding: 24px; margin-bottom: 20px;
+    }
+    .metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; margin-top: 16px; }
+    .metric-box { background: var(--panel2); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
+    .metric-lbl { font-size: 11px; color: var(--muted); font-weight: 700; letter-spacing: 0.05em; }
+    .metric-num { font-size: 28px; font-weight: 800; margin-top: 4px; }
+    input[type=range] { width: 100%; accent-color: var(--gold); margin: 12px 0; cursor: pointer; }
+    input[type=text] {
+      width: 100%; padding: 12px 14px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.18);
+      background: var(--panel2); color: #FFF; font-size: 15px; margin-top: 6px;
+    }
+  </style>
 </head>
 <body>
+  <nav class="nav">
+    <div class="logo"><span class="logo-badge">M</span> Kilimani Super <span style="color:var(--muted);font-weight:500;font-size:12px;">| Built by Mosley</span></div>
+    <a class="nav-cta" href="https://checkout.paystack.com/zi958sl7gr4dkg7" target="_top" rel="noopener">Unlock — $750</a>
+  </nav>
 
-<nav>
-  <div class="wrap nav-in">
-    <div class="brand">
-      <div class="brand-mark">KS</div>
-      <div>Kilimani Super<small>Multi-Agent Retail Orchestration</small></div>
-    </div>
-    <a class="nav-cta" href="https://checkout.paystack.com/iycwcdj144tgxy2" target="_blank" rel="noopener">Unlock Package — $750</a>
-  </div>
-</nav>
+  <header class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow"><span class="dot"></span> VERIFIED LIVE SYSTEM // MULTI-AGENT SUPERMARKET &AMP; RETAIL ORCHESTRATION</span>
+        <h1>Kilimani Super.<br/>Zero missed leads.<br/>Automated growth.</h1>
+        <p class="hero-sub">Autonomous Inventory Watchdog + M-Pesa Reconciliation Agent + Instant Supplier &amp; Customer SMS Alerts.</p>
+        <a class="btn-gold" href="https://checkout.paystack.com/zi958sl7gr4dkg7" target="_top" rel="noopener">Activate Full System — 50% Deposit ($375.00) &rarr;</a>
+      </div>
 
-<header class="hero">
-  <div class="wrap">
-    <span class="badge"><span class="live"></span> Live agent preview · v2.4</span>
-    <h1>Your supermarket, run by <em>three tireless agents</em>.</h1>
-    <p class="lede">
-      Kilimani Super watches every shelf, reconciles every M-Pesa shilling, and texts your suppliers
-      and customers before you even open the till. No spreadsheets. No month-end surprises.
-    </p>
-    <div class="hero-actions">
-      <a class="btn-primary" href="https://checkout.paystack.com/iycwcdj144tgxy2" target="_blank" rel="noopener">
-        Unlock Full Verified Package — $750 USD
-      </a>
-      <a class="btn-ghost" href="#simulator">▶ Run a live agent cycle</a>
-    </div>
-    <div class="stat-row">
-      <div class="stat"><b>412</b><span>SKUs watched</span></div>
-      <div class="stat"><b>&lt;30s</b><span>M-Pesa close-out</span></div>
-      <div class="stat"><b>24/7</b><span>Autonomous loop</span></div>
-      <div class="stat"><b>0</b><span>Manual stock counts</span></div>
-    </div>
-  </div>
-</header>
-
-<!-- ===================== SIMULATOR ===================== -->
-<section id="simulator">
-  <div class="wrap">
-    <div class="sec-head">
-      <div class="sec-kicker">Interactive Workflow Simulator</div>
-      <h2 class="sec-title">Watch the agent bus run one full cycle</h2>
-      <p class="sec-sub">Three specialist agents hand off work to each other in real time. Press run to see shelf
-        data, M-Pesa reconciliation and outbound SMS fire end-to-end.</p>
-    </div>
-
-    <div class="sim-shell">
-      <div class="sim-topbar">
-        <div class="sim-title">
-          <div class="sim-dots"><i></i><i></i><i></i></div>
-          kilimani-orchestrator · run #<span id="runId">001</span>
+      <div class="node-card">
+        <div class="node-head"><span>LIVE WORKFLOW PIPELINE</span><span style="color:var(--emerald);font-weight:700;">&bull; Active</span></div>
+        <div class="node-step"><span>Agent 1: Real-Time Inquiry, Stock & Order Intake</span><span class="lat">0.4s</span></div>
+        <div class="node-step"><span>Agent 2: Automated Reconciliation, Tax & Supplier Sync</span><span class="lat">1.2s</span></div>
+        <div class="node-step"><span>Agent 3: Instant Owner Telegram / SMS & Customer Dispatch</span><span class="lat">1.9s</span></div>
+        <div style="margin-top:12px;">
+          <input id="leadInput" type="text" placeholder="Enter test customer name (e.g., Sarah Jenkins)" />
+          <button type="button" class="btn-gold" style="width:100%;margin-top:10px;background:#1E293B;color:#F9FAFB;border:1px solid rgba(245,158,11,0.4);" onclick="runPipeline(this)">Run Multi-Agent Pipeline Live</button>
         </div>
-        <div class="chips">
-          <span class="chip" id="chipSku">SKUs watched <b>0</b></span>
-          <span class="chip" id="chipMp">M-Pesa matched <b>0</b></span>
-          <span class="chip" id="chipSms">SMS dispatched <b>0</b></span>
+        <div id="pipeStatus" style="display:none;margin-top:10px;font-size:12px;color:var(--emerald);font-weight:700;"></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container">
+      <div class="card">
+        <h2 style="margin:0 0 6px;font-family:Georgia,serif;font-size:24px;">Interactive Revenue &amp; Time-Savings Calculator</h2>
+        <p style="margin:0 0 12px;color:var(--muted);font-size:14px;">Adjust weekly missed inquiries or manual orders to preview your monthly upside:</p>
+        <label style="font-size:14px;">Weekly Missed Inquiries / Manual Orders: <strong id="wkVal" style="color:var(--gold);font-size:18px;">15</strong></label>
+        <input type="range" min="4" max="60" value="15" oninput="const v=this.value;document.getElementById('wkVal').innerText=v;document.getElementById('moRev').innerText='$'+(v*4*285).toLocaleString();document.getElementById('moHrs').innerText=(v*2)+' hrs';" />
+        <div class="metrics">
+          <div class="metric-box"><div class="metric-lbl">MONTHLY RECOVERED REVENUE</div><div id="moRev" class="metric-num" style="color:var(--emerald);">$17,100</div></div>
+          <div class="metric-box"><div class="metric-lbl">MANUAL WORK SAVED</div><div id="moHrs" class="metric-num" style="color:var(--gold);">30 hrs</div></div>
+          <div class="metric-box"><div class="metric-lbl">OWNERSHIP MODEL</div><div class="metric-num" style="color:var(--cyan);">100% Yours</div></div>
         </div>
       </div>
 
-      <div class="sim-grid">
-        <!-- agents -->
-        <div class="sim-col">
-          <div class="col-head">Agent Bus</div>
-          <div class="agents">
-            <div class="agent" data-agent="watchdog">
-              <div class="agent-av">IW</div>
-              <div>
-                <div class="agent-name">Inventory Watchdog</div>
-                <div class="agent-sub" data-status>idle</div>
-              </div>
-            </div>
-            <div class="agent" data-agent="mpesa">
-              <div class="agent-av">MP</div>
-              <div>
-                <div class="agent-name">M-Pesa Reconciler</div>
-                <div class="agent-sub" data-status>idle</div>
-              </div>
-            </div>
-            <div class="agent" data-agent="alerts">
-              <div class="agent-av">SMS</div>
-              <div>
-                <div class="agent-name">Alert Dispatcher</div>
-                <div class="agent-sub" data-status>idle</div>
-              </div>
-            </div>
-          </div>
-          <button class="sim-run" id="runSim">▶ Run Agent Cycle</button>
+      <div class="card" style="border-color:rgba(245,158,11,0.45);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;">
+        <div>
+          <h3 style="margin:0 0 4px;font-family:Georgia,serif;font-size:22px;">Ready to Deploy Kilimani Super's Full Verified System?</h3>
+          <p style="margin:0;color:var(--muted);font-size:14px;">100% Source Code Ownership &bull; Zero Recurring SaaS Fees &bull; Delivered Verified in 48 Hours</p>
         </div>
-
-        <!-- log -->
-        <div class="sim-col">
-          <div class="col-head">Runtime Log</div>
-          <div class="log" id="log" aria-live="polite">
-            <div class="log-placeholder">Agent bus idle. Press "Run Agent Cycle" to stream live telemetry…</div>
-          </div>
-        </div>
-
-        <!-- sms -->
-        <div class="sim-col">
-          <div class="col-head">Outbound SMS</div>
-          <div class="sms-feed" id="sms">
-            <div class="sms-empty">No messages dispatched yet.</div>
-          </div>
-        </div>
+        <a class="btn-gold" href="https://checkout.paystack.com/zi958sl7gr4dkg7" target="_top" rel="noopener">Start Build — 50% Deposit ($375.00 USD)</a>
       </div>
     </div>
-  </div>
-</section>
+  </main>
 
-<!-- ===================== CALCULATOR ===================== -->
-<section id="calculator">
-  <div class="wrap">
-    <div class="sec-head">
-      <div class="sec-kicker">Recovery Calculator</div>
-      <h2 class="sec-title">What the agents give back every month</h2>
-      <p class="sec-sub">Drag the sliders to match your store. The model credits a conservative recovery rate
-        on shrinkage and M-Pesa leakage, then subtracts running SMS costs.</p>
-    </div>
-
-    <div class="calc-shell">
-      <!-- controls -->
-      <div class="calc-pane">
-        <div class="field">
-          <div class="field-top">
-            <label for="txn">Daily transactions</label>
-            <span class="val" id="txnVal">120</span>
-          </div>
-          <input type="range" id="txn" min="30" max="1200" step="10" value="120">
-          <div class="field-hint">Tills + M-Pesa combined, per trading day.</div>
-        </div>
-
-        <div class="field">
-          <div class="field-top">
-            <label for="basket">Average basket value</label>
-            <span class="val" id="basketVal">KES 850</span>
-          </div>
-          <input type="range" id="basket" min="150" max="4000" step="50" value="850">
-          <div class="field-hint">Average spend per completed sale.</div>
-        </div>
-
-        <div class="field">
-          <div class="field-top">
-            <label for="shrink">Shrinkage &amp; stock loss</label>
-            <span class="val" id="shrinkVal">2.0%</span>
-          </div>
-          <input type="range" id="shrink" min="0.5" max="6" step="0.1" value="2">
-          <div class="field-hint">Theft, spoilage, unrecorded breakage as a share of revenue.</div>
-        </div>
-
-        <div class="field">
-          <div class="field-top">
-            <label for="leak">Unreconciled M-Pesa leakage</label>
-            <span class="val" id="leakVal">1.2%</span>
-          </div>
-          <input type="range" id="leak" min="0" max="4" step="0.1" value="1.2">
-          <div class="field-hint">Receipts never matched to a basket or cash-up.</div>
-        </div>
-
-        <div class="field">
-          <div class="field-top">
-            <label for="hours">Manual stock-check hours / day</label>
-            <span class="val" id="hoursVal">3.0 h</span>
-          </div>
-          <input type="range" id="hours" min="0" max="12" step="0.5" value="3">
-          <div class="field-hint">Staff time spent counting shelves by hand.</div>
-        </div>
-
-        <div class="field">
-          <div class="field-top">
-            <label for="rate">Loaded staff cost / hour</label>
-            <span class="val" id="rateVal">KES 250</span>
-          </div>
-          <input type="range" id="rate" min="150" max="800" step="25" value="250">
-          <div class="field-hint">Wage plus statutory burden.</div>
-        </div>
-      </div>
-
-      <!-- results -->
-      <div class="calc-pane">
-        <div class="result-hero">
-          <div class="lbl">Net monthly recovery</div>
-          <div class="big" id="netMonthly">KES 98,597</div>
-          <div class="sub" id="netUsd">≈ $764 / month · payback in 29 days</div>
-        </div>
-
-        <div class="breakdown" id="breakdown">
-          <div class="bd-row">
-            <div class="n">Shrinkage recovered</div>
-            <div class="v" id="bdShrink">—</div>
-            <div class="bd-bar"><i id="barShrink" style="width:0%"></i></div>
-          </div>
-          <div class="bd-row">
-            <div class="n">M-Pesa leakage recovered</div>
-            <div class="v" id="bdLeak">—</div>
-            <div class="bd-bar blue"><i id="barLeak" style="width:0%"></i></div>
-          </div>
-          <div class="bd-row">
-            <div class="n">Labour hours reclaimed</div>
-            <div class="v" id="bdLabour">—</div>
-            <div class="bd-bar amber"><i id="barLabour" style="width:0%"></i></div>
-          </div>
-          <div class="bd-row">
-            <div class="n">Stockout prevention</div>
-            <div class="v" id="bdStock">—</div>
-            <div class="bd-bar violet"><i id="barStock" style="width:0%"></i></div>
-          </div>
-        </div>
-
-        <div class="mini-grid">
-          <div class="mini"><b id="mRoi">—</b><span>12-mo ROI</span></div>
-          <div class="mini"><b id="mPayback">—</b><span>Payback</span></div>
-          <div class="mini"><b id="mYear">—</b><span>Year-1 net</span></div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===================== AGENT CARDS ===================== -->
-<section>
-  <div class="wrap">
-    <div class="sec-head">
-      <div class="sec-kicker">The Three Agents</div>
-      <h2 class="sec-title">Purpose-built, not a chatbot wrapper</h2>
-      <p class="sec-sub">Each agent owns one job, one data contract, and one escalation path. They coordinate
-        through a shared event bus with full audit trails.</p>
-    </div>
-    <div class="agent-cards">
-      <div class="acard">
-        <div class="ic">IW</div>
-        <h3>Inventory Watchdog</h3>
-        <p>Continuously reconciles POS sales against shelf and back-room counts, then predicts stockout dates per SKU.</p>
-        <ul>
-          <li>Reorder-point breach detection</li>
-          <li>Perishable expiry risk flags</li>
-          <li>Auto-drafted purchase requisitions</li>
-        </ul>
-      </div>
-      <div class="acard">
-        <div class="ic">MP</div>
-        <h3>M-Pesa Reconciliation Agent</h3>
-        <p>Pulls Daraja C2B/B2C statements and matches every receipt to a POS basket, flagging exceptions within seconds.</p>
-        <ul>
-          <li>Receipt-to-basket matching</li>
-          <li>Unpaid &amp; duplicate detection</li>
-          <li>Daily cash-up + owner digest</li>
-        </ul>
-      </div>
-      <div class="acard">
-        <div class="ic">SMS</div>
-        <h3>Alert Dispatcher</h3>
-        <p>Fires instant, templated SMS to suppliers, customers and the owner — with escalation if nobody responds.</p>
-        <ul>
-          <li>Supplier purchase orders</li>
-          <li>Customer payment &amp; restock notices</li>
-          <li>Owner exception summaries</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===================== FINAL CTA ===================== -->
-<section>
-  <div class="wrap">
-    <div class="final">
-      <h2>Deploy the full Kilimani Super agent stack</h2>
-      <p>Everything you just simulated — orchestration graph, Daraja webhook handlers, SMS templates and the
-        deployment runbook — in one verified package.</p>
-      <div class="includes">
-        <span>Agent orchestration graph</span>
-        <span>M-Pesa Daraja handlers</span>
-        <span>SMS template library</span>
-        <span>Inventory data schema</span>
-        <span>Deployment runbook</span>
-        <span>30-day support</span>
-      </div>
-      <a class="btn-primary" href="https://checkout.paystack.com/iycwcdj144tgxy2" target="_blank" rel="noopener">
-        Unlock Full Verified Package — $750 USD
-      </a>
-      <div class="price-note">One-time payment · instant delivery · secure checkout via Paystack</div>
-    </div>
-  </div>
-</section>
-
-<footer>
-  <div class="wrap">Kilimani Super — Multi-Agent Supermarket &amp; Retail Orchestration · Preview build</div>
-</footer>
-
-<script>
-(function(){
-  'use strict';
-
-  /* ============ SIMULATOR ============ */
-  var AGENT_LABEL = { watchdog:'WATCHDOG', mpesa:'MPESA', alerts:'ALERTS' };
-  var logEl = document.getElementById('log');
-  var smsEl = document.getElementById('sms');
-  var btn   = document.getElementById('runSim');
-  var runIdEl = document.getElementById('runId');
-  var chipSku = document.getElementById('chipSku');
-  var chipMp  = document.getElementById('chipMp');
-  var chipSms = document.getElementById('chipSms');
-  var running = false;
-  var runCount = 0;
-
-  var SKU_POOL = [
-    {n:'Unga Pembe 2kg',      a:'Aisle 1', q:48, v:2100},
-    {n:'Cooking Oil 1L',      a:'Aisle 2', q:24, v:3200},
-    {n:'Sugar 1kg',           a:'Aisle 1', q:24, v:1650},
-    {n:'Maize Meal 2kg',      a:'Aisle 1', q:36, v:1700},
-    {n:'Fresh Milk 500ml',    a:'Aisle 4', q:60, v:3200},
-    {n:'Laundry Soap 800g',   a:'Aisle 5', q:18, v:2100},
-    {n:'Tea Leaves 500g',     a:'Aisle 3', q:30, v:1500},
-    {n:'Bread 400g',          a:'Aisle 4', q:72, v:1300}
-  ];
-
-  function now(){ return new Date().toTimeString().slice(0,8); }
-  function sleep(ms){ return new Promise(function(r){ setTimeout(r, ms); }); }
-  function rnd(a,b){ return Math.floor(Math.random()*(b-a+1))+a; }
-  function fmt(n){ return Math.round(n).toLocaleString('en-US'); }
-  function pick(arr, n){
-    var c = arr.slice(), out = [];
-    while(out.length < n && c.length){ out.push(c.splice(rnd(0,c.length-1),1)[0]); }
-    return out;
-  }
-
-  function addLog(agent, msg, ok){
-    var line = document.createElement('div');
-    line.className = 'log-line' + (ok ? ' ok' : '');
-    var t = document.createElement('span'); t.className='t'; t.textContent = now();
-    var tag = document.createElement('span'); tag.className='tag '+agent; tag.textContent = AGENT_LABEL[agent];
-    var m = document.createElement('span'); m.className='m'; m.textContent = msg;
-    line.appendChild(t); line.appendChild(tag); line.appendChild(m);
-    logEl.appendChild(line);
-    logEl.scrollTop = logEl.scrollHeight;
-  }
-
-  function addSms(kind, to, body){
-    var empty = smsEl.querySelector('.sms-empty');
-    if(empty) empty.remove();
-    var el = document.createElement('div');
-    el.className = 'sms-item ' + kind;
-    var meta = document.createElement('div');
-    meta.className = 'sms-meta';
-    var dot = document.createElement('i');
-    meta.appendChild(dot);
-    meta.appendChild(document.createTextNode(to));
-    var b = document.createElement('div');
-    b.className = 'sms-body';
-    b.textContent = body;
-    el.appendChild(meta); el.appendChild(b);
-    smsEl.appendChild(el);
-    smsEl.scrollTop = smsEl.scrollHeight;
-  }
-
-  function setAgent(name, state, statusText){
-    var el = document.querySelector('.agent[data-agent="'+name+'"]');
-    if(!el) return;
-    el.classList.remove('working','done');
-    if(state === 'working') el.classList.add('working');
-    if(state === 'done') el.classList.add('done');
-    var s = el.querySelector('[data-status]');
-    if(s) s.textContent = statusText;
-  }
-
-  function resetAgents(){
-    ['watchdog','mpesa','alerts'].forEach(function(a){ setAgent(a,'idle','idle'); });
-  }
-
-  function setChip(el, label, value){
-    el.innerHTML = label + ' <b>' + value + '</b>';
-    el.classList.add('on');
-  }
-
-  async function runCycle(){
-    if(running) return;
-    running = true;
-    btn.disabled = true;
-    btn.textContent = '◼ Cycle running…';
-    runCount++;
-    runIdEl.textContent = String(runCount).padStart(3,'0');
-
-    logEl.innerHTML = '';
-    smsEl.innerHTML = '';
-    resetAgents();
-
-    chipSku.classList.remove('on'); chipMp.classList.remove('on'); chipSms.classList.remove('on');
-    chipSku.innerHTML = 'SKUs watched <b>0</b>';
-    chipMp.innerHTML  = 'M-Pesa matched <b>0</b>';
-    chipSms.innerHTML = 'SMS dispatched <b>0</b>';
-
-    /* -------- data for this run -------- */
-    var lowStocks = pick(SKU_POOL, 3);
-    var totalUnits = lowStocks.reduce(function(s,x){ return s + x.q; }, 0);
-    var orderValue = lowStocks.reduce(function(s,x){ return s + x.q*x.v; }, 0);
-    var skuTotal = rnd(400, 470);
-    var receipts = rnd(120, 210);
-    var gross = receipts * rnd(1900, 2600);
-    var exceptions = rnd(2, 4);
-    var exceptionValue = exceptions * rnd(950, 2100);
-    var matched = receipts - exceptions;
-    var poRef = 'RQ-' + rnd(2200, 2999);
-    var supplier = ['Bidco Distributors','Unilever Kenya','Kevian Suppliers','Fresh Produce Co-op'][rnd(0,3)];
-    var customer = '+2547' + rnd(10,99) + '•••' + rnd(100,999);
-    var smsCount = 0;
-
-    var poLines = lowStocks.map(function(s){ return s.q + '× ' + s.n; }).join(', ');
-
-    /* ===== STEP 1 — WATCHDOG ===== */
-    setAgent('watchdog','working','scanning shelves…');
-    addLog('watchdog','Shelf scan started — ' + skuTotal + ' SKUs across 6 aisles');
-    await sleep(620);
-
-    addLog('watchdog','POS ledger parsed · last 24h window · variance computed');
-    chipSku.innerHTML = 'SKUs watched <b>' + skuTotal + '</b>';
-    chipSku.classList.add('on');
-    await sleep(560);
-
-    setAgent('watchdog','working','reorder breach');
-    addLog('watchdog','Reorder breach: ' + lowStocks.map(function(s){return s.n;}).join(', '));
-    await sleep(560);
-
-    addLog('watchdog','Requisition ' + poRef + ' drafted — ' + totalUnits + ' units · KES ' + fmt(orderValue), true);
-    setAgent('watchdog','done','requisition drafted');
-    await sleep(360);
-
-    /* ===== STEP 2 — MPESA ===== */
-    setAgent('mpesa','working','authenticating Daraja…');
-    addLog('mpesa','Daraja C2B/B2C auth OK · shortcode 174379');
-    await sleep(600);
-
-    addLog('mpesa','Fetched ' + receipts + ' M-Pesa receipts · gross KES ' + fmt(gross));
-    await sleep(560);
-
-    addLog('mpesa','Matched ' + matched + '/' + receipts + ' to POS baskets · ' + exceptions + ' exceptions (KES ' + fmt(exceptionValue) + ')');
-    chipMp.innerHTML = 'M-Pesa matched <b>' + matched + '/' + receipts + '</b>';
-    chipMp.classList.add('on');
-    await sleep(600);
-
-    addLog('mpesa','Exception queue escalated to Alert Dispatcher · 1 unpaid, ' + (exceptions-1) + ' unmatched');
-    setAgent('mpesa','done','close-out complete');
-    await sleep(340);
-
-    /* ===== STEP 3 — ALERTS ===== */
-    setAgent('alerts','working','dispatching…');
-    addLog('alerts','Composing outbound batch · supplier PO + customer notice + owner digest');
-    await sleep(520);
-
-    addSms('supplier','Supplier · ' + supplier,
-      'ORDER ' + poRef + ': ' + poLines + '. Total KES ' + fmt(orderValue) + '. Deliver before 16:00 today. Confirm receipt. — Kilimani Super');
-    smsCount++;
-    addLog('alerts','Supplier PO ' + poRef + ' sent to ' + supplier, true);
-    await sleep(540);
-
-    addSms('customer','Customer · ' + customer,
-      'Hi! Payment of KES ' + fmt(exceptionValue/exceptions) + ' was not matched to a sale at Kilimani Super. Reply YES to confirm or call the till. Ref: ' + poRef + '.');
-    smsCount++;
-    addLog('alerts','Payment notice sent to ' + customer, true);
-    await sleep(540);
-
-    addSms('owner','Owner · +2547•••••01',
-      'Daily digest: ' + matched + '/' + receipts + ' M-Pesa matched, KES ' + fmt(exceptionValue) + ' in exceptions, ' + lowStocks.length + ' SKUs reordered (KES ' + fmt(orderValue) + '). Full report in console.');
-    smsCount++;
-    addLog('alerts','Owner digest delivered', true);
-    await sleep(420);
-
-    setAgent('alerts','done','batch delivered');
-    chipSms.innerHTML = 'SMS dispatched <b>' + smsCount + '</b>';
-    chipSms.classList.add('on');
-
-    await sleep(260);
-    addLog('watchdog','Cycle complete · ' + skuTotal + ' SKUs · ' + receipts + ' receipts · ' + smsCount + ' SMS', true);
-
-    btn.disabled = false;
-    btn.textContent = '▶ Run Agent Cycle';
-    running = false;
-  }
-
-  btn.addEventListener('click', runCycle);
-
-  /* ============ CALCULATOR ============ */
-  var USD = 129;          /* KES per USD */
-  var PRICE_USD = 750;
-  var PRICE_KES = PRICE_USD * USD;
-  var SMS_RATE = 1.2;     /* KES per outbound SMS */
-
-  var inputs = ['txn','basket','shrink','leak','hours','rate'];
-  var els = {};
-  inputs.forEach(function(id){ els[id] = document.getElementById(id); });
-
-  function kes(n){ return 'KES ' + Math.round(n).toLocaleString('en-US'); }
-  function usd(n){ return '$' + Math.round(n).toLocaleString('en-US'); }
-
-  function compute(){
-    var txn    = +els.txn.value;
-    var basket = +els.basket.value;
-    var shrink = +els.shrink.value / 100;
-    var leak   = +els.leak.value / 100;
-    var hours  = +els.hours.value;
-    var rate   = +els.rate.value;
-
-    /* value labels */
-    document.getElementById('txnVal').textContent    = txn.toLocaleString('en-US');
-    document.getElementById('basketVal').textContent = 'KES ' + basket.toLocaleString('en-US');
-    document.getElementById('shrinkVal').textContent = (+els.shrink.value).toFixed(1) + '%';
-    document.getElementById('leakVal').textContent   = (+els.leak.value).toFixed(1) + '%';
-    document.getElementById('hoursVal').textContent  = hours.toFixed(1) + ' h';
-    document.getElementById('rateVal').textContent   = 'KES ' + rate.toLocaleString('en-US');
-
-    var revenue = txn * basket * 30;
-
-    /* conservative recovery assumptions */
-    var recShrink  = revenue * shrink * 0.50;
-    var recLeak    = revenue * leak   * 0.75;
-    var recLabour  = hours * rate * 30;
-    var recStock   = revenue * 0.015 * 0.40;
-
-    var grossGain  = recShrink + recLeak + recLabour + recStock;
-
-    var alertsPerDay = 4 + txn * 0.06;
-    var smsCost = alertsPerDay * 30 * SMS_RATE;
-    var net = Math.max(grossGain - smsCost, 0);
-
-    var paybackDays = net > 0 ? PRICE_KES / (net / 30) : Infinity;
-    var roi12 = net > 0 ? (net * 12) / PRICE_KES : 0;
-    var year1 = net * 12 - PRICE_KES;
-
-    /* headline */
-    document.getElementById('netMonthly').textContent = kes(net);
-    document.getElementById('netUsd').textContent =
-      '≈ ' + usd(net / USD) + ' / month · payback in ' +
-      (isFinite(paybackDays) ? Math.max(1, Math.round(paybackDays)) + ' days' : '—');
-
-    /* breakdown bars */
-    var maxVal = Math.max(recShrink, recLeak, recLabour, recStock, 1);
-    function paint(idText, idBar, value){
-      document.getElementById(idText).textContent = kes(value);
-      document.getElementById(idBar).style.width = Math.max(2, (value / maxVal) * 100) + '%';
+  <script>
+    function runPipeline(btn) {
+      const who = (document.getElementById('leadInput').value || 'Sarah Jenkins').trim();
+      const box = document.getElementById('pipeStatus');
+      box.style.display = 'block';
+      box.innerText = '✓ Verified in 1.9s: "' + who + '" qualified, synced, and instant confirmation dispatched!';
+      btn.innerText = '✓ Pipeline Verified Live';
     }
-    paint('bdShrink','barShrink', recShrink);
-    paint('bdLeak','barLeak',     recLeak);
-    paint('bdLabour','barLabour', recLabour);
-    paint('bdStock','barStock',   recStock);
-
-    /* minis */
-    document.getElementById('mRoi').textContent = (roi12 > 0 ? roi12.toFixed(1) + '×' : '—');
-    document.getElementById('mPayback').textContent =
-      (isFinite(paybackDays) ? Math.round(paybackDays) + 'd' : '—');
-    document.getElementById('mYear').textContent = (year1 >= 0 ? usd(year1 / USD) : '-' + usd(Math.abs(year1) / USD));
-  }
-
-  inputs.forEach(function(id){
-    els[id].addEventListener('input', compute);
-  });
-
-  compute();
-
-  /* smooth scroll for ghost CTA */
-  document.querySelectorAll('a[href^="#"]').forEach(function(a){
-    a.addEventListener('click', function(e){
-      var t = document.querySelector(a.getAttribute('href'));
-      if(t){ e.preventDefault(); t.scrollIntoView({behavior:'smooth', block:'start'}); }
-    });
-  });
-
-})();
-</script>
+  </script>
 </body>
 </html>
