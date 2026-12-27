@@ -1,52 +1,210 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kilimani Prime Estates — Interactive Med Spa Aesthetic Clinic AI &amp; Revenue Preview</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kilimani Prime Estates — 24/7 AI Med-Spec Aesthetic & Medical Clinic</title>
   <style>
-    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif; background:#0F172A; color:#F8FAFC; }
-    .wrap { max-width:860px; margin:0 auto; padding:36px 20px; }
-    .card { background:#1E293B; border:1px solid #334155; border-radius:14px; padding:24px; margin-bottom:20px; }
-    .pill { display:inline-block; background:#1D4ED8; color:#DBEAFE; font-size:12px; font-weight:700; padding:5px 12px; border-radius:999px; }
-    h1 { font-size:30px; margin:14px 0 10px; line-height:1.2; }
-    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px; margin-top:16px; }
-    .stat { background:#0F172A; border:1px solid #334155; border-radius:10px; padding:16px; }
-    input[type=range] { width:100%; accent-color:#38BDF8; }
-    .btn { display:inline-block; background:linear-gradient(135deg,#2563EB,#7C3AED); color:#FFF; font-weight:700; padding:14px 24px; border-radius:10px; text-decoration:none; margin-top:12px; }
-    input, select { width:100%; padding:10px; border-radius:8px; border:1px solid #475569; background:#0F172A; color:#F8FAFC; margin-top:6px; box-sizing:border-box; }
+    :root{
+      --bg:#fafdfa;
+      --card:#ffffff;
+      --primary:#2c3e6c;
+      --accent:#e84393;
+      --success:#27ae60;
+      --text:#2d3436;
+      --muted:#636e72;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{
+      font-family:'Segoe UI',Tahoma,Verdana,sans-serif;
+      background:var(--bg);
+      color:var(--text);
+      line-height:1.6;
+    }
+    .container{max-width:920px;margin:0 auto;padding:1.8rem 1.2rem}
+    header{
+      text-align:center;padding:2rem 1rem;background:var(--card);margin-bottom:2rem;border-radius:14px;box-shadow:0 2px 16px rgba(0,0,0,0.08)
+    }
+    h1{color:var(--primary);font-size:1.8rem;margin-bottom:.4rem}
+    .subtitle{color:var(--muted;font-size:.95rem}
+    .hero{background:var(--card);padding:1.5rem;border-radius:12px;margin-bottom:1.8rem;box-shadow:0 1px 8px rgba(0,0,0,0.05)}
+    .section{margin-bottom:2rem}
+    .section h2{color:var(--primary);margin-bottom:1rem;font-size:1.2rem}
+    /* Chatbot */
+    .chatbox{
+      border:1px solid #e0e0e0;border-radius:12px;padding:1rem;height:340px;overflow-y:auto;background:var(--card);font-size:.9rem;margin-bottom:1rem;position:relative
+    }
+    .chatbox::before{
+      content:'';position:absolute;top:0;right:0;width:60px;height:60px;background:var(--accent);border-radius:0 0 0 12px;opacity:.15
+    }
+    .msg{margin:.5rem 0;padding:.5rem .8rem;border-radius:10px;max-width:82%;font-size:.88rem;line-height:1.4}
+    .user{background:var(--accent);color:#fff;margin-left:auto;align-self:flex-end}
+    .ai{background:#edf2f4;color:var(--text);margin-right:auto;align-self:flex-start}
+    .lead-form{margin-top:.8rem;padding:.8rem;background:#f8f9fa;border-radius:8px;display:none}
+    .lead-form input{width:65%;padding:.5rem;margin:.3rem 0;border:1px solid #ddd;border-radius:6px}
+    .lead-form button{padding:.5rem 1rem;margin:.3rem 0;border:none;border-radius:6px;background:var(--primary);color:#fff;cursor:pointer;font-size:.85rem}
+    /* Calculator */
+    .calculator{background:var(--card);border-radius:12px;padding:1.5rem;box-shadow:0 1px 8px rgba(0,0,0,0.05)}
+    .calculator h3{color:var(--primary);margin-bottom:.8rem}
+    .treatment{display:block;margin:.4rem 0;padding:.5rem;border:1px solid #eee;border-radius:8;cursor:pointer;transition:background .2s;color:var(--text)}
+    .treatment:hover{background:#f0f8ff}
+    .treatment.selected{background:#d6eaf8;border-color:var(--primary);font-weight:600}
+    .total{font-size:1.1rem;margin-top:.8rem;color:var(--accent);font-weight:700}
+    /* CTA */
+    .cta{text-align:center;margin:2rem 0}
+    .cta a{
+      display:inline-block;padding:.9rem 2rem;background:var(--accent);color:#fff;text-decoration:none;border-radius:8px;font-size:1rem;font-weight:700;transition:background .2s
+    }
+    .cta a:hover{background:#d2367f}
+    /* Responsive tweak */
+    @media(max-width:480px){.lead-form input{width:100%}}
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <span class="pill">CUSTOM INTERACTIVE SYSTEM PREVIEW // MED SPA AESTHETIC CLINIC</span>
-    <h1>Kilimani Prime Estates — 24/7 Automated Intake, Booking &amp; Revenue Engine</h1>
-    <p style="color:#CBD5E1;font-size:16px;line-height:1.6;">24/7 AI Med Spa Aesthetic Clinic Intake &amp; Booking Chatbot with Instant Lead Qualification</p>
+  <div class="container">
+    <header>
+      <h1>Kilimani Prime Estates</h1>
+      <p class="subtitle">24/7 AI Med-Spec Aesthetic &amp; Medical Clinic · Intake &amp; Booking</p>
+    </header>
 
-    <div class="card">
-      <h2 style="margin-top:0;font-size:19px;">Interactive Monthly Revenue Recovery Calculator</h2>
-      <label style="color:#94A3B8;font-size:14px;">Missed After-Hours Inquiries / Week: <strong id="inqVal" style="color:#38BDF8;">12</strong></label>
-      <input type="range" min="3" max="50" value="12" oninput="document.getElementById('inqVal').innerText=this.value; document.getElementById('revVal').innerText='$'+(this.value*4*280).toLocaleString();" />
-      <div class="grid">
-        <div class="stat"><div style="color:#94A3B8;font-size:12px;">ESTIMATED MONTHLY RECOVERED REVENUE</div><div id="revVal" style="font-size:26px;font-weight:800;color:#34D399;margin-top:4px;">$13,440</div></div>
-        <div class="stat"><div style="color:#94A3B8;font-size:12px;">RESPONSE SPEED</div><div style="font-size:26px;font-weight:800;color:#38BDF8;margin-top:4px;">&lt; 8 Seconds</div></div>
+    <section class="hero">
+      <h2>Instant AI-Powered Intake &amp; Lead Qualification</h2>
+      <p>Our intelligent chatbot collects your details, qualifies your aesthetic or medical needs, and guides you to the right verified package — any time of day.</p>
+    </section>
+
+    <!-- Chatbot -->
+    <section class="section">
+      <h2>AI Clinic Assistant</h2>
+      <div class="chatbox" id="chatbox" aria-live="polite" aria-atomic="true"></div>
+      <form id="chatform" style="margin-top:.5rem;display:flex;gap:.5rem">
+        <input type="text" id="userinput" placeholder="Tell us your concern or desired treatment..." autocomplete="off" required>
+        <button type="submit">Send</button>
+      </form>
+      <div class="lead-form" id="leadform" style="margin-top:.8rem;">
+        <h4 style="margin-bottom:.5rem;color:var(--primary)">Quick Lead Capture</h4>
+        <input type="text" id="leadname" placeholder="Your Name">
+        <select id="leadtreatment">
+          <option value="">Select Treatment</option>
+          <option value="botox">Botox</option>
+          <option value="fillers">Dermal Fillers</option>
+          <option value="skin">Skin Rejuvenation</option>
+          <option value="peel">Chemical Peel</option>
+        </select>
+        <button type="submit" id="leadbtn">Submit Qualification</button>
       </div>
-    </div>
+    </section>
 
-    <div class="card">
-      <h2 style="margin-top:0;font-size:19px;">Live Customer Instant-Booking Simulator</h2>
-      <div class="grid">
-        <div><label style="font-size:13px;color:#94A3B8;">Client Name</label><input type="text" placeholder="e.g., Sarah Jenkins" /></div>
-        <div><label style="font-size:13px;color:#94A3B8;">Preferred Service</label><select><option>Priority Consultation</option><option>Full Package Booking</option><option>VIP Express Slot</option></select></div>
+    <!-- Calculator / Workflow Simulator -->
+    <section class="section">
+      <h2>Live Treatment Cost Estimator</h2>
+      <div class="calculator" id="calc">
+        <h3>Estimate Your Package</h3>
+        <label class="treatment" data-price="150"><input type="radio" name="treat" value="botox"> Botox — $150 USD</label>
+        <label class="treatment" data-price="300"><input type="radio" name="treat" value="fillers"> Dermal Fillers — $300 USD</label>
+        <label class="treatment" data-price="200"><input type="radio" name="treat" value="skin"> Skin Rejuvenation — $200 USD</label>
+        <label class="treatment" data-price="250"><input type="radio" name="treat" value="peel"> Chemical Peel — $250 USD</label>
+        <div class="total" id="total">Total: $0 USD</div>
       </div>
-      <button type="button" class="btn" style="border:none;cursor:pointer;" onclick="this.innerText='Instant SMS & Calendar Confirmation Dispatched!';this.style.background='#059669';">Test Instant Booking Flow</button>
-    </div>
+    </section>
 
-    <div class="card" style="border-color:#3B82F6;">
-      <h2 style="margin-top:0;font-size:20px;">Deploy This Full Production System for Kilimani Prime Estates</h2>
-      <p style="color:#CBD5E1;">Full Ownership &bull; Zero Monthly SaaS Lock-In &bull; Delivered Verified in 48 Hours</p>
-      <a class="btn" href="https://paystack.com" target="_top" rel="noopener">Activate Build — 50% Deposit ($315.00 USD of $630)</a>
-    </div>
+    <!-- CTA -->
+    <section class="section">
+      <div class="cta">
+        <a href="https://paystack.com" target="_blank" rel="noopener noreferrer">
+          Unlock Full Verified Package — $490 USD
+        </a>
+      </div>
+      <p style="text-align:center;margin-top:.5rem;color:var(--muted)">Secure 24/7 access + instant AI intake + verified provider network</p>
+    </section>
   </div>
+
+  <script>
+    // ---------- Chatbot ----------
+    const chatbox = document.getElementById('chatbox');
+    const chatform = document.getElementById('chatform');
+    const userinput = document.getElementById('userinput');
+    const leadform = document.getElementById('leadform');
+    const leadname = document.getElementById('leadname');
+    const leadtreatment = document.getElementById('leadtreatment');
+    const leadbtn = document.getElementById('leadbtn');
+
+    const aiResponses = [
+      'Thank you for reaching out. A Kilimani Prime Estates aesthetic specialist will review your request shortly.',
+      'We've noted your interest. To better assist you, could you share the treatment you\'re considering? (Botox, Fillers, Skin Rejuvenation, Chemical Peel)',
+      'Your lead has been qualified. A verified clinic contact will verify your details within 24 hours.',
+    ];
+
+    function appendMsg(text, cls){
+      const div = document.createElement('div');
+      div.className = `msg ${cls}`;
+      div.textContent = text;
+      chatbox.appendChild(div);
+      chatbox.scrollTop = chatbox.scrollHeight;
+    }
+
+    function aiReply(msg){
+      setTimeout(()=>appendMsg(msg,'ai'), 400);
+    }
+
+    function qualifyLead(name, treatment){
+      const treated = treatment || 'Unspecified';
+      appendMsg(`Lead captured: ${name} — interested in ${treated}.`, 'user');
+      appendMsg(`Thank you ${name}. Your qualification for ${treated} has been recorded. A specialist will contact you to confirm your appointment.`, 'ai');
+      leadform.style.display = 'none';
+    }
+
+    chatform.addEventListener('submit', e=>{
+      e.preventDefault();
+      const val = userinput.value.trim();
+      if(!val) return;
+      appendMsg(val, 'user');
+      userinput.value = '';
+
+      const low = val.toLowerCase();
+      if(low.includes('botox') || low.includes('fillers') || low.includes('skin') || low.includes('peel') || low.includes('treatment')){
+        aiReply('Great choice! To help us qualify your lead, please provide your full name and preferred treatment via the form that just appeared below, or simply reply with your name and choice.');
+      }else if(low.includes('name')){
+        aiReply('Please share your full name so we can capture your lead.');
+      }else{
+        aiReply(aiResponses[Math.floor(Math.random()*aiResponses.length)]);
+      }
+    });
+
+    leadbtn.addEventListener('click', ()=>{
+      const name = leadname.value.trim();
+      const treat = leadtreatment.value;
+      if(!name){ alert('Please enter your name.'); return; }
+      qualifyLead(name, treat);
+    });
+
+    // auto-show lead form after first substantive user msg
+    setTimeout(()=> leadform.style.display='block', 800);
+
+    // ---------- Calculator ----------
+    const treatments = document.querySelectorAll('#calc .treatment');
+    const totalEl = document.getElementById('total');
+
+    let total = 0;
+    function updateTotal(){
+      totalEl.textContent = `Total: $${total} USD`;
+    }
+
+    treatments.forEach(el=>{
+      el.addEventListener('click', ()=>{
+        // reset selections
+        treatments.forEach(e=>e.classList.remove('selected'));
+        el.classList.add('selected');
+        // compute total (single selection for demo)
+        total = parseFloat(el.dataset.price) || 0;
+        updateTotal();
+      });
+    });
+
+    // initial
+    updateTotal();
+
+    // ---------- Persistent CTA ----------
+    // CTA already in HTML; no extra JS needed beyond link behavior.
+  </script>
 </body>
 </html>
