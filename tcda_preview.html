@@ -5,219 +5,197 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>TCDA — 24/7 AI Cosmetic Dental Clinic</title>
   <style>
-    :root {
-      --bg:#0a0a0a; --fg:#f5f0e8; --gold:#d4af37; --dark:#121212;
-      --muted:#888; --radius:4px;
+    /* --- Reset & Base --- */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-size: 16px; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.6; color: #0a0a0a; background: #f5f5f5;
     }
-    *{box-sizing:border-box;margin:0;padding:0}
-    html{scroll-behavior:smooth}
-    body{
-      font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
-      background:var(--bg);color:var(--fg);min-height:100vh;line-height:1.6
+    h1, h2, h3 {
+      font-family: "Georgia", "Times New Roman", serif;
+      line-height: 1.3; margin-bottom: 1rem;
     }
-    a{text-decoration:none;color:inherit}
-    img{max-width:100%;display:block}
+    a { text-decoration: none; }
+    button { cursor: pointer; }
 
-    /* ---------- Sticky Top Bar ---------- */
-    .top-bar{
-      position:sticky;top:0;z-index:200;
-      background:rgba(10,10,10,0.88);
-      padding:0 2rem;height:60px;display:flex;align-items:center;gap:1rem
+    /* --- Sticky Top Bar --- */
+    .top-bar {
+      position: sticky; top: 0; z-index: 100;
+      background: #0d0d0d; padding: 1rem 2rem;
+      display: flex; justify-content: space-between; align-items: center; gap: 1rem; border-bottom: 1px solid #222;
     }
-    .emblem{
-      width:36px;height:36px;background:var(--gold);
-      border-radius:var(--radius);flex-shrink:0;
-      display:flex;align-items:center;justify-content:center;
-      font-weight:700;color:#0a0a0a;font-size:1.1rem;letter-spacing:0.5px
-    }
-    .brand-title{font-family:Georgia,serif;font-size:1rem;font-weight:700;color:var(--fg)}
-    .tag{font-size:0.65rem;color:var(--muted);text-transform:uppercase;letter-spacing:1px;padding-left:4px}
-    .cta-gold{
-      margin-left:auto;padding:6px 14px;background:var(--gold);color:#0a0a0a;
-      font-weight:700;border-radius:var(--radius);font-size:0.8rem;transition:transform .2s,bg .2s
-    }
-    .cta-gold:hover{transform:translateY(-1px);background:#f2c14e}
-
-    /* ---------- Split Editorial Hero ---------- */
-    .hero{
-      position:relative;min-height:520px;display:flex;align-items:center;gap:2rem;padding:2rem;
-      overflow:hidden
-    }
-    .hero-left{
-      flex:1;max-width:520px
-    }
-    .hero-heading{
-      font-family:Georgia,serif;font-size:3.5rem;font-weight:800;line-height:1.1;color:var(--fg);margin-bottom:.5rem
-    }
-    .hero-sub{
-      font-size:1.15rem;color:var(--muted);margin-bottom:1.5rem
-    }
-    .hero-right{
-      flex:1;position:relative;background:url('https://images.unsplash.com/photo-1581091042221-f93c6fd6137e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
-      min-height:420px;border-radius:var(--radius);
-    }
-    .hero-right::after{
-      content:'';position:absolute;inset:0;
-      background:linear-gradient(180deg,rgba(10,10,10,0.85) 0%,rgba(10,10,10,0.55) 70%,rgba(10,10,10,0.3) 100%);
+    .top-bar .logo { font-size: 1.5rem; font-weight: bold; color: #d4af37; }
+    .top-bar .tag { color: #888; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.1em; }
+    .top-bar .cta-unlock {
+      background: #d4af37; color: #0a0a0a; border: none;
+      padding: 0.6rem 1.2rem; border-radius: 4px; font-weight: 600; font-size: 0.85rem;
     }
 
-    /* ---------- AI Workflow Pipeline ---------- */
-    .pipeline{
-      position:absolute;bottom:2rem;left:2rem;background:var(--dark);border-radius:var(--radius);padding:1.2rem 1.5rem;
-      font-size:0.75rem;color:var(--muted);display:flex;align-items:center;gap:.8rem;flex-wrap:wrap;
-      width:min(340px,100%)
+    /* --- Hero Section --- */
+    .hero {
+      position: relative; overflow: hidden; margin: -1rem -1rem 2rem; border-bottom: 1px solid #eee;
     }
-    .pipeline .dot{
-      width:8px;height:8px;background:var(--gold);border-radius:50%;flex-shrink:0
+    .hero .hero-content {
+      display: grid; grid-template-columns: 1fr 1fr; height: 60vh; max-height: 700px; min-height: 400px; gap: 0;
     }
-    .pipeline .step{
-      font-family:Georgia,serif;color:var(--gold);font-size:0.8rem;padding:.4rem .8rem;
-      background:rgba(212,175,55,.12);border-radius:var(--radius);border:1px solid rgba(212,175,55,.3)
+    .hero .hero-left {
+      padding: 3rem; display: flex; flex-direction: column; justify-content: center;
+    }
+    .hero .hero-left h1 {
+      font-size: 3.5rem; font-weight: 400; line-height: 1.1; margin-bottom: 1rem; color: #fff;
+    }
+    .hero .hero-left p {
+      font-size: 1.25rem; opacity: 0.85; max-width: 90%; color: #ddd;
+    }
+    .hero .hero-left a {
+      margin-top: 2rem; padding: 0.8rem 1.5rem; background: #d4af37; color: #0a0a0a;
+      border-radius: 4px; font-weight: 600; text-decoration: none; font-size: 1rem;
+    }
+    .hero .hero-right {
+      position: relative; background: url('https://images.unsplash.com/photo-1552664734-6ddbedd4fe9b?auto=format&fit=crop&w=1600&q=80') center/cover; background-color: #0a0a0a;
+    }
+    .hero .pipeline-card {
+      position: absolute; bottom: 2rem; left: 2rem;
+      background: rgba(13,13,13,0.85); padding: 1.5rem 2rem; border-radius: 8px; max-width: 320px;
+    }
+    .hero .pipeline-card h3 {
+      font-size: 1.1rem; margin-bottom: 1rem; color: #d4af37; font-family: "Georgia", "Times New Roman", serif;
+    }
+    .hero .pipeline-card .steps {
+      display: flex; gap: 1rem; margin-bottom: 1rem; font-size: 0.85rem; color: #888;
+    }
+    .hero .pipeline-card .steps div {
+      flex: 1; background: #1a1a1a; padding: 0.8rem; border-radius: 6px; text-align: center;
+    }
+    .hero .pipeline-card .steps div div { font-size: 1.2rem; font-weight: bold; color: #d4af37; }
+    .hero .pipeline-card .run-sim-btn {
+      width: 100%; padding: 0.7rem; background: #d4af37; color: #0a0a0a; border: none;
+      border-radius: 4px; font-weight: 600; font-size: 0.9rem; margin-top: 1rem;
     }
 
-    /* ---------- ROI & Revenue Recovery Calculator ---------- */
-    .calculator{
-      max-width:720px;margin:4rem auto;padding:0 2rem
+    /* --- ROI Calculator --- */
+    .calculator { max-width: 1100px; margin: -1rem auto 2rem; padding: 2rem 1rem; }
+    .calculator h2 { font-size: 2rem; margin-bottom: 1.5rem; font-family: "Georgia", "Times New Roman", serif; }
+    .calc-form {
+      background: #f8f8f8; padding: 2rem; border-radius: 8; margin-bottom: 2rem;
     }
-    .calculator h2{
-      font-family:Georgia,serif;font-size:1.8rem;margin-bottom:1.5rem;color:var(--fg)
+    .calc-form div { margin-bottom: 1rem; }
+    .calc-form label { display: block; margin-bottom: 0.5rem; font-size: 0.9rem; }
+    .calc-form input, .calc-form input[type="range"] {
+      width: 100%; padding: 0.6rem; border: 1px solid #ddd; border-radius: 4; font-size: 1rem;
     }
-    .row{margin-bottom:1.2rem;display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
-    .row label{
-      min-width:140px;font-size:0.85rem;color:var(--muted)
+    .calc-form input[type="range"] { accent-color: #d4af37; }
+    .calc-form .result {
+      background: #0a0a0a; color: #d4af37; padding: 1.5rem; border-radius: 8; margin-top: 1rem; font-size: 1.1rem;
     }
-    .row input,.row select{
-      flex:1;padding:.6rem .8rem;border:1px solid var(--muted);border-radius:var(--radius);background:var(--bg);color:var(--fg)
+    .calc-form .result div { float: left; width: 50%; }
+
+    /* --- Conversion CTA Banner --- */
+    .cta-banner {
+      background: #0a0a0a; padding: 2rem; text-align: center; border-top: 1px solid #222; border-bottom: 1px solid #222;
     }
-    .range-wrap{flex:1;min-width:200px}
-    .range-wrap input{
-      width:100%;height:6px;-webkit-appearance:none;background:rgba(255,255,255,.1);border-radius:3px;position:relative
-    }
-    .range-wrap input::-webkit-slider-thumb{
-      -webkit-appearance:none;width:18px;height:18px;background:var(--gold);border-radius:50%;cursor:pointer;transition:transform .2s
-    }
-    .range-wrap input::-webkit-slider-thumb:hover{transform:scale(1.2)}
-    .results{
-      margin-top:1.5rem;padding-top:1.5rem;border-top:1px solid var(--muted);
-      font-size:1.1rem;color:var(--gold)
+    .cta-banner a {
+      background: #d4af37; color: #0a0a0a; padding: 0.8rem 2rem; border-radius: 4;
+      font-size: 1.1rem; font-weight: bold; display: inline-block; text-decoration: none;
     }
 
-    /* ---------- Conversion CTA Banner ---------- */
-    .cta-banner{
-      background:linear-gradient(135deg,var(--dark) 0%,var(--bg) 100%);
-      padding:2.5rem 2rem;margin:4rem 2rem 0;text-align:center;border-radius:var(--radius)
-    }
-    .cta-banner .btn{
-      display:inline-block;padding:14px 40px;font-family:Georgia,serif;font-size:1.2rem;font-weight:700;color:#0a0a0a;background:var(--gold);border-radius:var(--radius);text-transform:uppercase;letter-spacing:1px;transition:transform .2s,bg .2s;
-      margin-top:1rem
-    }
-    .cta-banner .btn:hover{transform:translateY(-2px);background:#f2c14e}
-
-    /* ---------- Mobile ---------- */
-    @media(max-width:768px){
-      .hero{flex-direction:column;min-height:auto;padding:1rem}
-      .hero-left,.hero-right{max-width:100%}
-      .hero-heading{font-size:2.4rem}
-      .hero-right{min-height:260px}
-      .top-bar{padding:0 1rem;height:50px}
-      .cta-banner{margin:2rem auto;padding:1.5rem}
+    /* --- Responsive --- */
+    @media (max-width: 768px) {
+      .hero .hero-content { grid-template-columns: 1fr; height: auto; min-height: 300px; }
+      .hero .hero-right { height: 300px; }
     }
   </style>
 </head>
 <body>
 
-  <!-- Sticky Top Bar -->
-  <div class="top-bar">
-    <div class="emblem">TCDA</div>
-    <span class="brand-title">The Cosmetic Dental Agency</span>
-    <span class="tag">Built by Mosley</span>
-    <a href="#" class="cta-gold">Unlock — $595 USD</a>
-  </div>
+  /* --- Sticky Top Bar --- */
+  <nav class="top-bar">
+    <div class="logo">TCDA</div>
+    <div class="tag">Built by Mosley</div>
+    <button class="cta-unlock">Unlock — $595 USD</button>
+  </nav>
 
-  <!-- Split Editorial Hero -->
+  /* --- Hero Section --- */
   <section class="hero">
-    <div class="hero-left">
-      <h1 class="hero-heading">Instant Lead Qualification<br>for the Modern Cosmetic Dental Practice</h1>
-      <p class="hero-sub">The AI-powered intake and booking system that works 24/7, qualifying every visitor into a scheduled consultation before they leave your site.</p>
-      <div class="pipeline">
-        <span class="dot"></span>
-        <span class="step" id="step1">0.4s Lead Capture</span>
-        <span class="dot"></span>
-        <span class="step" id="step2">1.2s Qualification</span>
-        <span class="dot"></span>
-        <span class="step" id="step3">1.9s Booking</span>
+    <div class="hero-content">
+      <div class="hero-left">
+        <h1>Smile Design, Reimagined</h1>
+        <p>The first 24/7 AI-powered intake & booking system purpose-built for cosmetic dental clinics. Instant lead qualification, zero missed opportunities.</p>
+        <a href="#calculator">Get My ROI Analysis</a>
       </div>
-      <button class="cta-gold" onclick="runSimulation()">Run Live Simulation</button>
-    </div>
-    <div class="hero-right"></div>
-  </section>
-
-  <!-- ROI & Revenue Recovery Calculator -->
-  <section class="calculator">
-    <h2>ROI &amp; Revenue Recovery Calculator</h2>
-
-    <div class="row">
-      <label for="appointments">Monthly Appointments at Risk</label>
-      <input type="number" id="appointments" min="0" placeholder="e.g. 45">
-    </div>
-
-    <div class="row">
-      <label for="avgValue">Average Treatment Value ($)</label>
-      <input type="number" id="avgValue" min="0" placeholder="e.g. 2850">
-    </div>
-
-    <div class="range-wrap">
-      <input type="range" id="noShowRate" min="0" max="50" step="1" value="30">
-      <span id="noShowDisplay">30% No-Show Rate</span>
-    </div>
-
-    <div class="results" id="results">
-      Recovered Monthly Revenue: $0 | Hours Saved: 0 hrs
+      <div class="hero-right">
+        <div class="pipeline-card">
+          <h3>AI Workflow Pipeline</h3>
+          <div class="steps">
+            <div><div>0.4s</div>Intake</div>
+            <div><div>1.2s</div>Qualify</div>
+            <div><div>1.9s</div>Book</div>
+          </div>
+          <button class="run-sim-btn">Run Live Simulation</button>
+        </div>
+      </div>
     </div>
   </section>
 
-  <!-- Conversion CTA Banner -->
-  <div class="cta-banner">
-    <a href="https://paystack.com" target="_top" rel="noopener" class="btn">Activate Full System — 50% Deposit ($297.50 USD of $595)</a>
-  </div>
+  /* --- ROI Calculator --- -->
+  <section class="calculator" id="calculator">
+    <h2>Revenue Recovery Calculator</h2>
+    <div class="calc-form">
+      <div>
+        <label for="patientCount">Monthly Active Patients</label>
+        <input type="number" id="patientCount" min="0" step="1" placeholder="e.g. 247">
+      </div>
+      <div>
+        <label for="caseValue">Average Case Value ($)</label>
+        <input type="number" id="caseValue" min="0" step="100" placeholder="e.g. 3850">
+      </div>
+      <div>
+        <label for="recoveryRate">Recovery Rate (%)</label>
+        <input type="range" id="recoveryRate" min="0" max="50">
+        <span id="rateValue">0%</span>
+      </div>
+      <div class="result">
+        <div><strong>Recovered Monthly Revenue:</strong> <span id="recoveredRevenue">$0</span></div>
+        <div><strong>Hours Saved:</strong> <span id="hoursSaved">0</span></div>
+      </div>
+    </div>
+  </section>
 
-  <!-- Inline Vanilla JS -->
+  /* --- Conversion CTA Banner --- -->
+  <section class="cta-banner">
+    <a href="https://paystack.com" target="_top" rel="noopener">Activate Full System — 50% Deposit ($297.50 USD of $595)</a>
+  </section>
+
   <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      // --- ROI Calculator ---
-      const appointments = document.getElementById('appointments');
-      const avgValue = document.getElementById('avgValue');
-      const noShowSlider = document.getElementById('noShowRate');
-      const noShowDisplay = document.getElementById('noShowDisplay');
-      const results = document.getElementById('results');
-
-      function updateCalc() {
-        const a = parseFloat(appointments.value) || 0;
-        const v = parseFloat(avgValue.value) || 0;
-        const n = parseFloat(noShowSlider.value) / 100;
-        const recovered = a * v * n;
-        const hoursSaved = a * n * 1.5; // 1.5 hrs avg treatment time
-        results.innerHTML = `Recovered Monthly Revenue: $${recovered.toFixed(0)} | Hours Saved: ${hoursSaved.toFixed(1)} hrs`;
-        noShowDisplay.textContent = `${noShowSlider.value}% No-Show Rate`;
-      }
-      [appointments, avgValue, noShowSlider].forEach(el => el.addEventListener('input', updateCalc));
-      updateCalc();
-
-      // --- Live Simulation Button ---
-      const steps = ['step1','step2','step3'];
-      function runSimulation() {
-        let i = 0;
-        const interval = setInterval(() => {
-          document.getElementById(steps[i]).style.color = '#d4af37';
-          document.getElementById(steps[i]).style.borderColor = '#d4af37';
-          i++;
-          if(i >= steps.length) {
-            clearInterval(interval);
-            alert('Simulation Complete – Lead captured → Qualified → Booked in under 2 seconds total latency.');
-          }
-        }, 600);
-      }
+    // Pipeline Simulation Button
+    document.querySelector('.run-sim-btn').addEventListener('click', () => {
+      alert('AI Pipeline Simulation Initiated.\nStep 1: Intake — 0.4s latency\nStep 2: Qualification — 1.2s latency\nStep 3: Booking — 1.9s latency');
     });
+
+    // ROI Calculator
+    const patientCount = document.getElementById('patientCount');
+    const caseValue = document.getElementById('caseValue');
+    const recoveryRate = document.getElementById('recoveryRate');
+    const rateValue = document.getElementById('rateValue');
+    const recoveredRevenue = document.getElementById('recoveredRevenue');
+    const hoursSaved = document.getElementById('hoursSaved');
+
+    recoveryRate.addEventListener('input', () => {
+      const rate = parseFloat(recoveryRate.value);
+      rateValue.textContent = rate.toFixed(1) + '%';
+      const patients = parseFloat(patientCount.value) || 0;
+      const val = parseFloat(caseValue.value) || 0;
+      const revenue = (patients * val * rate / 100).toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 0 });
+      recoveredRevenue.textContent = '$' + revenue;
+      // Assume 1 hour saved per recovered case
+      const hours = (patients * rate / 100).toFixed(1);
+      hoursSaved.textContent = hours + 'h';
+    });
+
+    // Range value display on load
+    rateValue.textContent = recoveryRate.value + '%';
+    recoveryRate.dispatchEvent(new Event('input'));
   </script>
 
 </body>
