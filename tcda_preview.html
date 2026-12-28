@@ -1,162 +1,224 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#090D16" />
-  <title>TCDA — Luxury Digital &amp; AI Workflow Preview</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TCDA — 24/7 AI Cosmetic Dental Clinic</title>
   <style>
     :root {
-      --bg: #090D16;
-      --panel: #111827;
-      --panel2: #0F172A;
-      --border: rgba(255, 255, 255, 0.10);
-      --gold: #F59E0B;
-      --gold-soft: rgba(245, 158, 11, 0.14);
-      --cyan: #38BDF8;
-      --emerald: #10B981;
-      --text: #F9FAFB;
-      --muted: #9CA3AF;
+      --bg:#0a0a0a; --fg:#f5f0e8; --gold:#d4af37; --dark:#121212;
+      --muted:#888; --radius:4px;
     }
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
-    body {
-      margin: 0;
-      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.55;
-      overflow-x: hidden;
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{
+      font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+      background:var(--bg);color:var(--fg);min-height:100vh;line-height:1.6
     }
-    .nav {
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 14px 20px; background: rgba(9, 13, 22, 0.94);
-      border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 20;
+    a{text-decoration:none;color:inherit}
+    img{max-width:100%;display:block}
+
+    /* ---------- Sticky Top Bar ---------- */
+    .top-bar{
+      position:sticky;top:0;z-index:200;
+      background:rgba(10,10,10,0.88);
+      padding:0 2rem;height:60px;display:flex;align-items:center;gap:1rem
     }
-    .logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 15px; letter-spacing: 0.02em; }
-    .logo-badge {
-      width: 30px; height: 30px; border-radius: 8px; background: var(--gold); color: #090D16;
-      display: inline-flex; align-items: center; justify-content: center; font-weight: 900; font-size: 13px;
+    .emblem{
+      width:36px;height:36px;background:var(--gold);
+      border-radius:var(--radius);flex-shrink:0;
+      display:flex;align-items:center;justify-content:center;
+      font-weight:700;color:#0a0a0a;font-size:1.1rem;letter-spacing:0.5px
     }
-    .nav-cta {
-      background: var(--gold); color: #090D16; font-weight: 800; font-size: 12px;
-      padding: 9px 14px; border-radius: 8px; text-decoration: none;
+    .brand-title{font-family:Georgia,serif;font-size:1rem;font-weight:700;color:var(--fg)}
+    .tag{font-size:0.65rem;color:var(--muted);text-transform:uppercase;letter-spacing:1px;padding-left:4px}
+    .cta-gold{
+      margin-left:auto;padding:6px 14px;background:var(--gold);color:#0a0a0a;
+      font-weight:700;border-radius:var(--radius);font-size:0.8rem;transition:transform .2s,bg .2s
     }
-    .hero {
-      position: relative;
-      background: linear-gradient(110deg, rgba(9,13,22,0.95) 35%, rgba(9,13,22,0.68) 100%), url('https://unsplash.com') center/cover no-repeat;
-      padding: 44px 20px 48px;
-      border-bottom: 1px solid var(--border);
+    .cta-gold:hover{transform:translateY(-1px);background:#f2c14e}
+
+    /* ---------- Split Editorial Hero ---------- */
+    .hero{
+      position:relative;min-height:520px;display:flex;align-items:center;gap:2rem;padding:2rem;
+      overflow:hidden
     }
-    .container { max-width: 1040px; margin: 0 auto; }
-    .hero-grid { display: grid; grid-template-columns: 1fr; gap: 28px; align-items: center; }
-    @media (min-width: 840px) { .hero-grid { grid-template-columns: 1.25fr 0.95fr; } }
-    .eyebrow {
-      display: inline-flex; align-items: center; gap: 8px;
-      background: var(--gold-soft); border: 1px solid rgba(245, 158, 11, 0.35);
-      color: #FCD34D; font-size: 11px; font-weight: 700; padding: 5px 12px; border-radius: 999px; letter-spacing: 0.06em;
+    .hero-left{
+      flex:1;max-width:520px
     }
-    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--emerald); }
-    h1 {
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: clamp(30px, 5vw, 48px);
-      font-weight: 700; line-height: 1.12; margin: 14px 0; color: #FFFFFF;
+    .hero-heading{
+      font-family:Georgia,serif;font-size:3.5rem;font-weight:800;line-height:1.1;color:var(--fg);margin-bottom:.5rem
     }
-    .hero-sub { color: #D1D5DB; font-size: 16px; max-width: 560px; margin: 0 0 22px; }
-    .btn-gold {
-      display: inline-flex; align-items: center; justify-content: center;
-      background: var(--gold); color: #090D16; font-weight: 800; font-size: 15px;
-      padding: 14px 24px; border-radius: 10px; text-decoration: none; border: none; cursor: pointer;
-      transition: transform 0.18s ease, filter 0.18s ease;
+    .hero-sub{
+      font-size:1.15rem;color:var(--muted);margin-bottom:1.5rem
     }
-    .btn-gold:hover { transform: translateY(-2px); filter: brightness(1.06); }
-    .node-card {
-      background: rgba(17, 24, 39, 0.92); border: 1px solid var(--border);
-      border-radius: 16px; padding: 20px; box-shadow: 0 20px 45px rgba(0, 0, 0, 0.5);
+    .hero-right{
+      flex:1;position:relative;background:url('https://images.unsplash.com/photo-1581091042221-f93c6fd6137e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+      min-height:420px;border-radius:var(--radius);
     }
-    .node-head { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--muted); margin-bottom: 14px; }
-    .node-step {
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      background: var(--panel2); border: 1px solid var(--border); border-radius: 10px;
-      padding: 12px 14px; margin-bottom: 10px; font-size: 13px;
+    .hero-right::after{
+      content:'';position:absolute;inset:0;
+      background:linear-gradient(180deg,rgba(10,10,10,0.85) 0%,rgba(10,10,10,0.55) 70%,rgba(10,10,10,0.3) 100%);
     }
-    .lat { color: var(--gold); font-weight: 800; font-size: 13px; white-space: nowrap; }
-    .section { padding: 34px 20px; }
-    .card {
-      background: var(--panel); border: 1px solid var(--border); border-radius: 16px;
-      padding: 24px; margin-bottom: 20px;
+
+    /* ---------- AI Workflow Pipeline ---------- */
+    .pipeline{
+      position:absolute;bottom:2rem;left:2rem;background:var(--dark);border-radius:var(--radius);padding:1.2rem 1.5rem;
+      font-size:0.75rem;color:var(--muted);display:flex;align-items:center;gap:.8rem;flex-wrap:wrap;
+      width:min(340px,100%)
     }
-    .metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; margin-top: 16px; }
-    .metric-box { background: var(--panel2); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
-    .metric-lbl { font-size: 11px; color: var(--muted); font-weight: 700; letter-spacing: 0.05em; }
-    .metric-num { font-size: 28px; font-weight: 800; margin-top: 4px; }
-    input[type=range] { width: 100%; accent-color: var(--gold); margin: 12px 0; cursor: pointer; }
-    input[type=text] {
-      width: 100%; padding: 12px 14px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.18);
-      background: var(--panel2); color: #FFF; font-size: 15px; margin-top: 6px;
+    .pipeline .dot{
+      width:8px;height:8px;background:var(--gold);border-radius:50%;flex-shrink:0
+    }
+    .pipeline .step{
+      font-family:Georgia,serif;color:var(--gold);font-size:0.8rem;padding:.4rem .8rem;
+      background:rgba(212,175,55,.12);border-radius:var(--radius);border:1px solid rgba(212,175,55,.3)
+    }
+
+    /* ---------- ROI & Revenue Recovery Calculator ---------- */
+    .calculator{
+      max-width:720px;margin:4rem auto;padding:0 2rem
+    }
+    .calculator h2{
+      font-family:Georgia,serif;font-size:1.8rem;margin-bottom:1.5rem;color:var(--fg)
+    }
+    .row{margin-bottom:1.2rem;display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+    .row label{
+      min-width:140px;font-size:0.85rem;color:var(--muted)
+    }
+    .row input,.row select{
+      flex:1;padding:.6rem .8rem;border:1px solid var(--muted);border-radius:var(--radius);background:var(--bg);color:var(--fg)
+    }
+    .range-wrap{flex:1;min-width:200px}
+    .range-wrap input{
+      width:100%;height:6px;-webkit-appearance:none;background:rgba(255,255,255,.1);border-radius:3px;position:relative
+    }
+    .range-wrap input::-webkit-slider-thumb{
+      -webkit-appearance:none;width:18px;height:18px;background:var(--gold);border-radius:50%;cursor:pointer;transition:transform .2s
+    }
+    .range-wrap input::-webkit-slider-thumb:hover{transform:scale(1.2)}
+    .results{
+      margin-top:1.5rem;padding-top:1.5rem;border-top:1px solid var(--muted);
+      font-size:1.1rem;color:var(--gold)
+    }
+
+    /* ---------- Conversion CTA Banner ---------- */
+    .cta-banner{
+      background:linear-gradient(135deg,var(--dark) 0%,var(--bg) 100%);
+      padding:2.5rem 2rem;margin:4rem 2rem 0;text-align:center;border-radius:var(--radius)
+    }
+    .cta-banner .btn{
+      display:inline-block;padding:14px 40px;font-family:Georgia,serif;font-size:1.2rem;font-weight:700;color:#0a0a0a;background:var(--gold);border-radius:var(--radius);text-transform:uppercase;letter-spacing:1px;transition:transform .2s,bg .2s;
+      margin-top:1rem
+    }
+    .cta-banner .btn:hover{transform:translateY(-2px);background:#f2c14e}
+
+    /* ---------- Mobile ---------- */
+    @media(max-width:768px){
+      .hero{flex-direction:column;min-height:auto;padding:1rem}
+      .hero-left,.hero-right{max-width:100%}
+      .hero-heading{font-size:2.4rem}
+      .hero-right{min-height:260px}
+      .top-bar{padding:0 1rem;height:50px}
+      .cta-banner{margin:2rem auto;padding:1.5rem}
     }
   </style>
 </head>
 <body>
-  <nav class="nav">
-    <div class="logo"><span class="logo-badge">M</span> TCDA <span style="color:var(--muted);font-weight:500;font-size:12px;">| Built by Mosley</span></div>
-    <a class="nav-cta" href="https://checkout.paystack.com/nvz279s1yku0l3q" target="_top" rel="noopener">Unlock — $1050</a>
-  </nav>
 
-  <header class="hero">
-    <div class="container hero-grid">
-      <div>
-        <span class="eyebrow"><span class="dot"></span> VERIFIED LIVE SYSTEM // COSMETIC DENTAL CLINIC</span>
-        <h1>TCDA.<br/>Zero missed leads.<br/>Automated growth.</h1>
-        <p class="hero-sub">24/7 AI Cosmetic Dental Clinic Intake &amp; Booking Chatbot with Instant Lead Qualification</p>
-        <a class="btn-gold" href="https://checkout.paystack.com/nvz279s1yku0l3q" target="_top" rel="noopener">Activate Full System — 50% Deposit ($525.00) &rarr;</a>
-      </div>
+  <!-- Sticky Top Bar -->
+  <div class="top-bar">
+    <div class="emblem">TCDA</div>
+    <span class="brand-title">The Cosmetic Dental Agency</span>
+    <span class="tag">Built by Mosley</span>
+    <a href="#" class="cta-gold">Unlock — $595 USD</a>
+  </div>
 
-      <div class="node-card">
-        <div class="node-head"><span>LIVE WORKFLOW PIPELINE</span><span style="color:var(--emerald);font-weight:700;">&bull; Active</span></div>
-        <div class="node-step"><span>1. 24/7 AI Concierge Captures & Qualifies Inquiry</span><span class="lat">0.4s</span></div>
-        <div class="node-step"><span>2. Automated Calendar Slot Lock & Pre-Visit Form</span><span class="lat">1.2s</span></div>
-        <div class="node-step"><span>3. Instant SMS / WhatsApp Reminder & Owner Alert</span><span class="lat">1.9s</span></div>
-        <div style="margin-top:12px;">
-          <input id="leadInput" type="text" placeholder="Enter test customer name (e.g., Sarah Jenkins)" />
-          <button type="button" class="btn-gold" style="width:100%;margin-top:10px;background:#1E293B;color:#F9FAFB;border:1px solid rgba(245,158,11,0.4);" onclick="runPipeline(this)">Test Instant Booking & AI Workflow</button>
-        </div>
-        <div id="pipeStatus" style="display:none;margin-top:10px;font-size:12px;color:var(--emerald);font-weight:700;"></div>
+  <!-- Split Editorial Hero -->
+  <section class="hero">
+    <div class="hero-left">
+      <h1 class="hero-heading">Instant Lead Qualification<br>for the Modern Cosmetic Dental Practice</h1>
+      <p class="hero-sub">The AI-powered intake and booking system that works 24/7, qualifying every visitor into a scheduled consultation before they leave your site.</p>
+      <div class="pipeline">
+        <span class="dot"></span>
+        <span class="step" id="step1">0.4s Lead Capture</span>
+        <span class="dot"></span>
+        <span class="step" id="step2">1.2s Qualification</span>
+        <span class="dot"></span>
+        <span class="step" id="step3">1.9s Booking</span>
       </div>
+      <button class="cta-gold" onclick="runSimulation()">Run Live Simulation</button>
     </div>
-  </header>
+    <div class="hero-right"></div>
+  </section>
 
-  <main class="section">
-    <div class="container">
-      <div class="card">
-        <h2 style="margin:0 0 6px;font-family:Georgia,serif;font-size:24px;">Interactive Revenue &amp; Time-Savings Calculator</h2>
-        <p style="margin:0 0 12px;color:var(--muted);font-size:14px;">Adjust weekly missed inquiries or manual orders to preview your monthly upside:</p>
-        <label style="font-size:14px;">Weekly Missed Inquiries / Manual Orders: <strong id="wkVal" style="color:var(--gold);font-size:18px;">15</strong></label>
-        <input type="range" min="4" max="60" value="15" oninput="const v=this.value;document.getElementById('wkVal').innerText=v;document.getElementById('moRev').innerText='$'+(v*4*285).toLocaleString();document.getElementById('moHrs').innerText=(v*2)+' hrs';" />
-        <div class="metrics">
-          <div class="metric-box"><div class="metric-lbl">MONTHLY RECOVERED REVENUE</div><div id="moRev" class="metric-num" style="color:var(--emerald);">$17,100</div></div>
-          <div class="metric-box"><div class="metric-lbl">MANUAL WORK SAVED</div><div id="moHrs" class="metric-num" style="color:var(--gold);">30 hrs</div></div>
-          <div class="metric-box"><div class="metric-lbl">OWNERSHIP MODEL</div><div class="metric-num" style="color:var(--cyan);">100% Yours</div></div>
-        </div>
-      </div>
+  <!-- ROI & Revenue Recovery Calculator -->
+  <section class="calculator">
+    <h2>ROI &amp; Revenue Recovery Calculator</h2>
 
-      <div class="card" style="border-color:rgba(245,158,11,0.45);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;">
-        <div>
-          <h3 style="margin:0 0 4px;font-family:Georgia,serif;font-size:22px;">Ready to Deploy TCDA's Full Verified System?</h3>
-          <p style="margin:0;color:var(--muted);font-size:14px;">100% Source Code Ownership &bull; Zero Recurring SaaS Fees &bull; Delivered Verified in 48 Hours</p>
-        </div>
-        <a class="btn-gold" href="https://checkout.paystack.com/nvz279s1yku0l3q" target="_top" rel="noopener">Start Build — 50% Deposit ($525.00 USD)</a>
-      </div>
+    <div class="row">
+      <label for="appointments">Monthly Appointments at Risk</label>
+      <input type="number" id="appointments" min="0" placeholder="e.g. 45">
     </div>
-  </main>
 
+    <div class="row">
+      <label for="avgValue">Average Treatment Value ($)</label>
+      <input type="number" id="avgValue" min="0" placeholder="e.g. 2850">
+    </div>
+
+    <div class="range-wrap">
+      <input type="range" id="noShowRate" min="0" max="50" step="1" value="30">
+      <span id="noShowDisplay">30% No-Show Rate</span>
+    </div>
+
+    <div class="results" id="results">
+      Recovered Monthly Revenue: $0 | Hours Saved: 0 hrs
+    </div>
+  </section>
+
+  <!-- Conversion CTA Banner -->
+  <div class="cta-banner">
+    <a href="https://paystack.com" target="_top" rel="noopener" class="btn">Activate Full System — 50% Deposit ($297.50 USD of $595)</a>
+  </div>
+
+  <!-- Inline Vanilla JS -->
   <script>
-    function runPipeline(btn) {
-      const who = (document.getElementById('leadInput').value || 'Sarah Jenkins').trim();
-      const box = document.getElementById('pipeStatus');
-      box.style.display = 'block';
-      box.innerText = '✓ Verified in 1.9s: "' + who + '" qualified, synced, and instant confirmation dispatched!';
-      btn.innerText = '✓ Pipeline Verified Live';
-    }
+    document.addEventListener('DOMContentLoaded', () => {
+      // --- ROI Calculator ---
+      const appointments = document.getElementById('appointments');
+      const avgValue = document.getElementById('avgValue');
+      const noShowSlider = document.getElementById('noShowRate');
+      const noShowDisplay = document.getElementById('noShowDisplay');
+      const results = document.getElementById('results');
+
+      function updateCalc() {
+        const a = parseFloat(appointments.value) || 0;
+        const v = parseFloat(avgValue.value) || 0;
+        const n = parseFloat(noShowSlider.value) / 100;
+        const recovered = a * v * n;
+        const hoursSaved = a * n * 1.5; // 1.5 hrs avg treatment time
+        results.innerHTML = `Recovered Monthly Revenue: $${recovered.toFixed(0)} | Hours Saved: ${hoursSaved.toFixed(1)} hrs`;
+        noShowDisplay.textContent = `${noShowSlider.value}% No-Show Rate`;
+      }
+      [appointments, avgValue, noShowSlider].forEach(el => el.addEventListener('input', updateCalc));
+      updateCalc();
+
+      // --- Live Simulation Button ---
+      const steps = ['step1','step2','step3'];
+      function runSimulation() {
+        let i = 0;
+        const interval = setInterval(() => {
+          document.getElementById(steps[i]).style.color = '#d4af37';
+          document.getElementById(steps[i]).style.borderColor = '#d4af37';
+          i++;
+          if(i >= steps.length) {
+            clearInterval(interval);
+            alert('Simulation Complete – Lead captured → Qualified → Booked in under 2 seconds total latency.');
+          }
+        }, 600);
+      }
+    });
   </script>
+
 </body>
 </html>
