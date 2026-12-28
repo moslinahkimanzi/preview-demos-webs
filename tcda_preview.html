@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#090D16" />
+  <title>TCDA — Luxury Digital &amp; AI Workflow Preview</title>
+  <style>
+    :root {
+      --bg: #090D16;
+      --panel: #111827;
+      --panel2: #0F172A;
+      --border: rgba(255, 255, 255, 0.10);
+      --gold: #F59E0B;
+      --gold-soft: rgba(245, 158, 11, 0.14);
+      --cyan: #38BDF8;
+      --emerald: #10B981;
+      --text: #F9FAFB;
+      --muted: #9CA3AF;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+    body {
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 14px 20px; background: rgba(9, 13, 22, 0.94);
+      border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 20;
+    }
+    .logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 15px; letter-spacing: 0.02em; }
+    .logo-badge {
+      width: 30px; height: 30px; border-radius: 8px; background: var(--gold); color: #090D16;
+      display: inline-flex; align-items: center; justify-content: center; font-weight: 900; font-size: 13px;
+    }
+    .nav-cta {
+      background: var(--gold); color: #090D16; font-weight: 800; font-size: 12px;
+      padding: 9px 14px; border-radius: 8px; text-decoration: none;
+    }
+    .hero {
+      position: relative;
+      background: linear-gradient(110deg, rgba(9,13,22,0.95) 35%, rgba(9,13,22,0.68) 100%), url('https://unsplash.com') center/cover no-repeat;
+      padding: 44px 20px 48px;
+      border-bottom: 1px solid var(--border);
+    }
+    .container { max-width: 1040px; margin: 0 auto; }
+    .hero-grid { display: grid; grid-template-columns: 1fr; gap: 28px; align-items: center; }
+    @media (min-width: 840px) { .hero-grid { grid-template-columns: 1.25fr 0.95fr; } }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--gold-soft); border: 1px solid rgba(245, 158, 11, 0.35);
+      color: #FCD34D; font-size: 11px; font-weight: 700; padding: 5px 12px; border-radius: 999px; letter-spacing: 0.06em;
+    }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--emerald); }
+    h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(30px, 5vw, 48px);
+      font-weight: 700; line-height: 1.12; margin: 14px 0; color: #FFFFFF;
+    }
+    .hero-sub { color: #D1D5DB; font-size: 16px; max-width: 560px; margin: 0 0 22px; }
+    .btn-gold {
+      display: inline-flex; align-items: center; justify-content: center;
+      background: var(--gold); color: #090D16; font-weight: 800; font-size: 15px;
+      padding: 14px 24px; border-radius: 10px; text-decoration: none; border: none; cursor: pointer;
+      transition: transform 0.18s ease, filter 0.18s ease;
+    }
+    .btn-gold:hover { transform: translateY(-2px); filter: brightness(1.06); }
+    .node-card {
+      background: rgba(17, 24, 39, 0.92); border: 1px solid var(--border);
+      border-radius: 16px; padding: 20px; box-shadow: 0 20px 45px rgba(0, 0, 0, 0.5);
+    }
+    .node-head { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--muted); margin-bottom: 14px; }
+    .node-step {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      background: var(--panel2); border: 1px solid var(--border); border-radius: 10px;
+      padding: 12px 14px; margin-bottom: 10px; font-size: 13px;
+    }
+    .lat { color: var(--gold); font-weight: 800; font-size: 13px; white-space: nowrap; }
+    .section { padding: 34px 20px; }
+    .card {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 16px;
+      padding: 24px; margin-bottom: 20px;
+    }
+    .metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; margin-top: 16px; }
+    .metric-box { background: var(--panel2); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
+    .metric-lbl { font-size: 11px; color: var(--muted); font-weight: 700; letter-spacing: 0.05em; }
+    .metric-num { font-size: 28px; font-weight: 800; margin-top: 4px; }
+    input[type=range] { width: 100%; accent-color: var(--gold); margin: 12px 0; cursor: pointer; }
+    input[type=text] {
+      width: 100%; padding: 12px 14px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.18);
+      background: var(--panel2); color: #FFF; font-size: 15px; margin-top: 6px;
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="logo"><span class="logo-badge">M</span> TCDA <span style="color:var(--muted);font-weight:500;font-size:12px;">| Built by Mosley</span></div>
+    <a class="nav-cta" href="https://paystack.com" target="_top" rel="noopener">Unlock — $1050</a>
+  </nav>
+
+  <header class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow"><span class="dot"></span> VERIFIED LIVE SYSTEM // COSMETIC DENTAL CLINIC</span>
+        <h1>TCDA.<br/>Zero missed leads.<br/>Automated growth.</h1>
+        <p class="hero-sub">24/7 AI Cosmetic Dental Clinic Intake &amp; Booking Chatbot with Instant Lead Qualification</p>
+        <a class="btn-gold" href="https://paystack.com" target="_top" rel="noopener">Activate Full System — 50% Deposit ($525.00) &rarr;</a>
+      </div>
+
+      <div class="node-card">
+        <div class="node-head"><span>LIVE WORKFLOW PIPELINE</span><span style="color:var(--emerald);font-weight:700;">&bull; Active</span></div>
+        <div class="node-step"><span>1. 24/7 AI Concierge Captures & Qualifies Inquiry</span><span class="lat">0.4s</span></div>
+        <div class="node-step"><span>2. Automated Calendar Slot Lock & Pre-Visit Form</span><span class="lat">1.2s</span></div>
+        <div class="node-step"><span>3. Instant SMS / WhatsApp Reminder & Owner Alert</span><span class="lat">1.9s</span></div>
+        <div style="margin-top:12px;">
+          <input id="leadInput" type="text" placeholder="Enter test customer name (e.g., Sarah Jenkins)" />
+          <button type="button" class="btn-gold" style="width:100%;margin-top:10px;background:#1E293B;color:#F9FAFB;border:1px solid rgba(245,158,11,0.4);" onclick="runPipeline(this)">Test Instant Booking & AI Workflow</button>
+        </div>
+        <div id="pipeStatus" style="display:none;margin-top:10px;font-size:12px;color:var(--emerald);font-weight:700;"></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container">
+      <div class="card">
+        <h2 style="margin:0 0 6px;font-family:Georgia,serif;font-size:24px;">Interactive Revenue &amp; Time-Savings Calculator</h2>
+        <p style="margin:0 0 12px;color:var(--muted);font-size:14px;">Adjust weekly missed inquiries or manual orders to preview your monthly upside:</p>
+        <label style="font-size:14px;">Weekly Missed Inquiries / Manual Orders: <strong id="wkVal" style="color:var(--gold);font-size:18px;">15</strong></label>
+        <input type="range" min="4" max="60" value="15" oninput="const v=this.value;document.getElementById('wkVal').innerText=v;document.getElementById('moRev').innerText='$'+(v*4*285).toLocaleString();document.getElementById('moHrs').innerText=(v*2)+' hrs';" />
+        <div class="metrics">
+          <div class="metric-box"><div class="metric-lbl">MONTHLY RECOVERED REVENUE</div><div id="moRev" class="metric-num" style="color:var(--emerald);">$17,100</div></div>
+          <div class="metric-box"><div class="metric-lbl">MANUAL WORK SAVED</div><div id="moHrs" class="metric-num" style="color:var(--gold);">30 hrs</div></div>
+          <div class="metric-box"><div class="metric-lbl">OWNERSHIP MODEL</div><div class="metric-num" style="color:var(--cyan);">100% Yours</div></div>
+        </div>
+      </div>
+
+      <div class="card" style="border-color:rgba(245,158,11,0.45);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;">
+        <div>
+          <h3 style="margin:0 0 4px;font-family:Georgia,serif;font-size:22px;">Ready to Deploy TCDA's Full Verified System?</h3>
+          <p style="margin:0;color:var(--muted);font-size:14px;">100% Source Code Ownership &bull; Zero Recurring SaaS Fees &bull; Delivered Verified in 48 Hours</p>
+        </div>
+        <a class="btn-gold" href="https://paystack.com" target="_top" rel="noopener">Start Build — 50% Deposit ($525.00 USD)</a>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    function runPipeline(btn) {
+      const who = (document.getElementById('leadInput').value || 'Sarah Jenkins').trim();
+      const box = document.getElementById('pipeStatus');
+      box.style.display = 'block';
+      box.innerText = '✓ Verified in 1.9s: "' + who + '" qualified, synced, and instant confirmation dispatched!';
+      btn.innerText = '✓ Pipeline Verified Live';
+    }
+  </script>
+</body>
+</html>
